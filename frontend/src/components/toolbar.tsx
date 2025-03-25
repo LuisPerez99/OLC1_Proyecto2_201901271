@@ -1,22 +1,55 @@
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
+import { useRef } from 'react';
 
-function ToolBar() {
+interface ToolBarProps {
+    code: string;
+    setCode: (code: string) => void;
+    setSalida: (salida: string) => void;
+}
+
+function ToolBar({ code, setCode, setSalida }: ToolBarProps) {
+
+    const fileInputRef = useRef<HTMLInputElement>(null);
 
     const nuevoArchivo = () => {
-        console.log('Nuevo Archivo');
+        setCode('');
+        setSalida('');
     }
 
-    const abrirArchivo = () => {
-        console.log('Abrir Archivo');
+    const abrirArchivo = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+
+        if (!file) {
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+            const text = e.target?.result as string;
+            setCode(text);
+        }
+        reader.readAsText(file);
     }
 
     const guardarArchivo = () => {
-        console.log('Guardar Archivo');
+        const element = document.createElement('a');
+        const file = new Blob([code], { type: 'text/plain' });
+        element.href = URL.createObjectURL(file);
+        element.download = 'archivo.txt';
+        document.body.appendChild(element);
+        element.click();
     }
 
     return (
         <>
-            <Menu as="div" className="relative inline-block text-left">
+            <input
+                id="fileInput"
+                ref={fileInputRef}
+                type="file"
+                onChange={abrirArchivo}
+                style={{ display: 'none' }}
+            />
+            <Menu as="div" className="relative inline-block text-left shadow-lg">
                 <div>
                     <MenuButton 
                         className="inline-flex w-full justify-center gap-x-1.5 border-r-white border-r-2 bg-gray-600 px-3 py-2 text-sm font-semibold text-gray-100 hover:bg-gray-50 hover:text-gray-900"
@@ -32,7 +65,7 @@ function ToolBar() {
                     <div className='py-1'>
                         <MenuItem>
                             <a  
-                                onClick={nuevoArchivo}ring-1 shadow-xs ring-gray-300 ring-inset
+                                onClick={nuevoArchivo}
                                 href="#"
                                 className="block px-4 py-2 text-sm text-gray-100 data-focus:bg-gray-100 data-focus:text-gray-900 data-focus:outline-hidden"
                             >
@@ -40,8 +73,8 @@ function ToolBar() {
                             </a>
                         </MenuItem>
                         <MenuItem>
-                            <a 
-                                onClick={abrirArchivo}
+                            <a
+                                onClick={() => fileInputRef.current?.click()}
                                 href="#"
                                 className="block px-4 py-2 text-sm text-gray-100 data-focus:bg-gray-100 data-focus:text-gray-900 data-focus:outline-hidden"
                             >
@@ -60,7 +93,7 @@ function ToolBar() {
                     </div>
                 </MenuItems>
             </ Menu>
-            <Menu as = "div" className = "relative inline-block text-left" >
+            <Menu as = "div" className = "relative inline-block text-left shadow-lg" >
                 <div>
                     <MenuButton
                         className="inline-flex w-full justify-center gap-x-1.5 bg-gray-600 px-3 py-2 text-sm font-semibold text-gray-100 hover:bg-gray-50 hover:text-gray-900"
