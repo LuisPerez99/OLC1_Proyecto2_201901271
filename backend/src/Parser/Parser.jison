@@ -130,7 +130,72 @@ INICIO :
     INSTRUCCIONES EOF   { return $1; }  |
     EOF                 { return []; }  ;
 
-INSTRUCCIONES : INSTRUCCIONES INSTRUCCION   { $$ = $1; $$.push($2); }   |
-    INSTRUCCION                           { $$ = [$1]; } ;
+INSTRUCCIONES : 
+    INSTRUCCIONES INSTRUCCION   { $$ = $1; $$.push($2); }   |
+    INSTRUCCION                 { $$ = [$1]; }              ;
+
+INSTRUCCION :
+    DECLARACION         { $$ = $1; }   |
+    ASIGNACION          { $$ = $1; }   |
+    ESCRITURA           { $$ = $1; }   |
+    CONDICIONAL         { $$ = $1; }   |
+    SEGUN               { $$ = $1; }   |
+    CICLO               { $$ = $1; }   |
+    FUNCION             { $$ = $1; }   |
+    PROCEDIMIENTO       { $$ = $1; }   |
+    EJECUTAR            { $$ = $1; }   |
+    OBJETO              { $$ = $1; }   |
+    METODO              { $$ = $1; }   |
+    IMPRIMIR            { $$ = $1; }   |
+    MINUSCULA           { $$ = $1; }   |
+    MAYUSCULA           { $$ = $1; }   |
+    LONGITUD            { $$ = $1; }   |
+    TRUNCAR             { $$ = $1; }   |
+    REDONDEAR           { $$ = $1; }   |
+    TIPO                { $$ = $1; }   ;
+
+DECLARACION :
+    PR_INGRESAR TK_IDENTIFICADOR PR_COMO TIPO PR_CON PR_VALOR EXPRESION ;
+
+
+
+EXPRESION :
+    ARITMETICAS     { $$ = $1; }   |
+    RELACIONALES    { $$ = $1; }   |
+    LOGICOS         { $$ = $1; }   |
+    AGRUPACIONES    { $$ = $1; }   |
+    TK_ENTERO           |
+    TK_DECIMAL          |
+    TK_BOOLEANO         |
+    TK_CARACTER         |
+    TK_CADENA           |
+    TK_IDENTIFICADOR    ;
+
+ARITMETICAS :
+    EXPRESION TK_SUMA EXPRESION |
+    EXPRESION TK_MENOS EXPRESION |
+    EXPRESION TK_MULTIPLICACION EXPRESION |
+    EXPRESION TK_DIVISION EXPRESION |
+    EXPRESION TK_POTENCIA EXPRESION |
+    EXPRESION TK_MODULO EXPRESION ;
+
+RELACIONALES :
+    EXPRESION TK_IGUAL EXPRESION |
+    EXPRESION TK_DIFERENTE EXPRESION |
+    EXPRESION TK_MENOR EXPRESION |
+    EXPRESION TK_MENORIGUAL EXPRESION |
+    EXPRESION TK_MAYOR EXPRESION |
+    EXPRESION TK_MAYORIGUAL EXPRESION ;
+
+LOGICOS :
+    EXPRESION TK_OR EXPRESION |
+    EXPRESION TK_AND EXPRESION |
+    TK_NOT EXPRESION ;
+
+AGRUPACIONES :
+    TK_PARIZQ EXPRESION TK_PARDER ;
+
+
+
 
 
