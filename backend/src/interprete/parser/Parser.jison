@@ -146,22 +146,23 @@ INSTRUCCIONES :
 INSTRUCCION :
     DECLARACION         { $$ = $1; }   |
     ASIGNACION          { $$ = $1; }   |
-    ESCRITURA           { $$ = $1; }   |
-    CONDICIONAL         { $$ = $1; }   |
-    SEGUN               { $$ = $1; }   |
-    CICLO               { $$ = $1; }   |
+    SI                  { $$ = $1; }   |
+    SEL_MULTIPLE        { $$ = $1; }   |
+    PARA                { $$ = $1; }   |
+    MIENTRAS            { $$ = $1; }   |
+    REPETIR             { $$ = $1; }   |
+    DETENER             { $$ = $1; }   |
+    CONTINUAR           { $$ = $1; }   |
+    RETORNO             { $$ = $1; }   |
     FUNCION             { $$ = $1; }   |
     PROCEDIMIENTO       { $$ = $1; }   |
     EJECUTAR            { $$ = $1; }   |
     OBJETO              { $$ = $1; }   |
-    METODO              { $$ = $1; }   |
+    INST_OBJETO         { $$ = $1; }   |
+    ACCESO_OBJ          { $$ = $1; }   |
+    METODO_OBJ          { $$ = $1; }   |
     IMPRIMIR            { $$ = $1; }   |
-    MINUSCULA           { $$ = $1; }   |
-    MAYUSCULA           { $$ = $1; }   |
-    LONGITUD            { $$ = $1; }   |
-    TRUNCAR             { $$ = $1; }   |
-    REDONDEAR           { $$ = $1; }   |
-    TIPO                { $$ = $1; }   |
+    DEC_LISTA           { $$ = $1; }   |
     error               { errores.push(new Error(`No se esperaba ${yytext}`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column)); } ;
 
 DECLARACION :

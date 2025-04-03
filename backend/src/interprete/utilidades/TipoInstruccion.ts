@@ -1,0 +1,22 @@
+export enum TipoInstruccion {
+    DECLARACION,
+    ASIGNACION,
+    SI,
+    SEL_MULTIPLE ,
+    PARA,
+    MIENTRAS,
+    REPETIR,
+    DETENER,
+    CONTINUAR,
+    RETORNO,
+    FUNCION,
+    PROCEDIMIENTO,
+    EJECUTAR,
+    OBJETO,
+    INST_OBJETO,
+    ACCESO_OBJ,
+    METODO_OBJ,
+    IMPRIMIR,
+    DEC_LISTA,
+}
+
