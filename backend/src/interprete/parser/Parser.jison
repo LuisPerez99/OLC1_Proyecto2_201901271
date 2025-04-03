@@ -1,5 +1,7 @@
 %{
-
+    let { errores } = require('../utilidades/Salida');
+    let { Error } = require('../error/Error');
+    let { TipoError } = require('../error/TipoError');
 %}
 
 %lex
@@ -21,11 +23,13 @@ CADENA          \"[a-zA-Z0-9_]*\"
 {COMMENT}       {}
 {COMMENTMULTI}  {}
 
-"\\n"   { return 'TK_ESCAPENEWLINE'; }
-"\\\"   { return 'TK_ESCAPEBACKSLASH'; }
-"\\""   { return 'TK_ESCAPEQUOTE'; }
-"\\t"   { return 'TK_ESCAPETAB'; }
-"\\'"   { return 'TK_ESCAPESINGLEQUOTE'; }
+// '\\n'   { return 'TK_ESCAPENEWLINE';
+//    
+// }
+// '\\\'   { return 'TK_ESCAPEBACKSLASH'; }
+// '\\''   { return 'TK_ESCAPEQUOTE'; }
+// '\\t'   { return 'TK_ESCAPETAB'; }
+// '\\''   { return 'TK_ESCAPESINGLEQUOTE'; }
 
 {ENTERO}        { return 'TK_ENTERO'; }
 {DECIMAL}       { return 'TK_DECIMAL'; }
@@ -34,83 +38,83 @@ CADENA          \"[a-zA-Z0-9_]*\"
 {CARACTER}      { return 'TK_CARACTER'; }
 {CADENA}        { return 'TK_CADENA'; }
 
-"+" { return 'TK_SUMA'; }
-"-" { return 'TK_MENOS'; }
-"*" { return 'TK_MULTIPLICACION'; }
-"/" { return 'TK_DIVISION'; }
-"^" { return 'TK_POTENCIA'; }
-"%" { return 'TK_MODULO'; }
-"->" { return 'TK_ASIGN'; }
+'+' { return 'TK_SUMA';}
+'-' { return 'TK_MENOS'; }
+'*' { return 'TK_MULTIPLICACION'; }
+'/' { return 'TK_DIVISION'; }
+'^' { return 'TK_POTENCIA'; }
+'%' { return 'TK_MODULO'; }
+'->' { return 'TK_ASIGN'; }
 
-"=="    { return 'TK_IGUAL'; }
-"!="    { return 'TK_DIFERENTE'; }
-"<"     { return 'TK_MENOR'; }
-"<="    { return 'TK_MENORIGUAL'; }
-">"     { return 'TK_MAYOR'; }
-">="    { return 'TK_MAYORIGUAL'; }
+'=='    { return 'TK_IGUAL'; }
+'!='    { return 'TK_DIFERENTE'; }
+'<'     { return 'TK_MENOR'; }
+'<='    { return 'TK_MENORIGUAL'; }
+'>'     { return 'TK_MAYOR'; }
+'>='    { return 'TK_MAYORIGUAL'; }
 
-"||"    { return 'TK_OR'; }
-"&&"    { return 'TK_AND'; }
-"!"     { return 'TK_NOT'; }
+'||'    { return 'TK_OR'; }
+'&&'    { return 'TK_AND'; }
+'!'     { return 'TK_NOT'; }
 
-"(" { return 'TK_PARIZQ'; }
-")" { return 'TK_PARDER'; }
-"," { return 'TK_COMA'; }
-"." { return 'TK_PUNTO'; }
+'(' { return 'TK_PARIZQ'; }
+')' { return 'TK_PARDER'; }
+',' { return 'TK_COMA'; }
+'.' { return 'TK_PUNTO'; }
 
-"ingresar"  { return 'PR_INGRESAR'; }
-"como"      { return 'PR_COMO'; }
-"con"       { return 'PR_CON'; }
-"valor"     { return 'PR_VALOR'; }
-"Entero"    { return 'PR_ENTERO'; }
-"Decimal"   { return 'PR_DECIMAL'; }
-"Booleano"  { return 'PR_BOOLEANO'; }
-"Caracter"  { return 'PR_CARACTER'; }
-"Cadena"    { return 'PR_CADENA'; }
-"inc"       { return 'PR_INC'; }
-"dec"       { return 'PR_DEC'; }
-"Lista"     { return 'PR_LISTA'; }
+'ingresar'  { return 'PR_INGRESAR'; }
+'como'      { return 'PR_COMO'; }
+'con'       { return 'PR_CON'; }
+'valor'     { return 'PR_VALOR'; }
+'Entero'    { return 'PR_ENTERO'; }
+'Decimal'   { return 'PR_DECIMAL'; }
+'Booleano'  { return 'PR_BOOLEANO'; }
+'Caracter'  { return 'PR_CARACTER'; }
+'Cadena'    { return 'PR_CADENA'; }
+'inc'       { return 'PR_INC'; }
+'dec'       { return 'PR_DEC'; }
+'Lista'     { return 'PR_LISTA'; }
 
-"si"                { return 'PR_SI'; }
-"entonces"          { return 'PR_ENTONCES'; }
-"de lo contrario"   { return 'PR_DELOC'; }
-"o si"              { return 'PR_OSI'; }
-"fin"               { return 'PR_FIN'; }
+'si'                { return 'PR_SI'; }
+'entonces'          { return 'PR_ENTONCES'; }
+'de lo contrario'   { return 'PR_DELOC'; }
+'o si'              { return 'PR_OSI'; }
+'fin'               { return 'PR_FIN'; }
 
-"segun"             { return 'PR_SEGUN'; }
-"hacer"             { return 'PR_HACER'; }
-"en caso de ser"    { return 'PR_ENCASO'; }
-"detener"           { return 'PR_DETENER'; }
+'segun'             { return 'PR_SEGUN'; }
+'hacer'             { return 'PR_HACER'; }
+'en caso de ser'    { return 'PR_ENCASO'; }
+'detener'           { return 'PR_DETENER'; }
 
-"para"          { return 'PR_PARA'; }
-"hasta"         { return 'PR_HASTA'; }
-"incremento"    { return 'PR_INCREMENTO'; }
-"decremento"    { return 'PR_DECREMENTO'; }
+'para'          { return 'PR_PARA'; }
+'hasta'         { return 'PR_HASTA'; }
+'incremento'    { return 'PR_INCREMENTO'; }
+'decremento'    { return 'PR_DECREMENTO'; }
 
-"mientras"  { return 'PR_MIENTRAS'; }
-"repetir"   { return 'PR_REPETIR'; }
-"hasta que" { return 'PR_HASTAQUE'; }
+'mientras'  { return 'PR_MIENTRAS'; }
+'repetir'   { return 'PR_REPETIR'; }
+'hasta que' { return 'PR_HASTAQUE'; }
 
-"detener"   { return 'PR_DETENER'; }
-"continuar" { return 'PR_CONTINUAR'; }
-"retornar"  { return 'PR_RETORNAR'; }
+'detener'   { return 'PR_DETENER'; }
+'continuar' { return 'PR_CONTINUAR'; }
+'retornar'  { return 'PR_RETORNAR'; }
 
-"funcion"       { return 'PR_FUNCION'; }
-"parametros"    { return 'PR_PARAMETROS'; }
-"procedimiento" { return 'PR_PROCEDIMIENTO'; }
-"ejecutar"      { return 'PR_EJECUTAR'; }
-"objeto"        { return 'PR_OBJETO'; }
-"metodo"        { return 'PR_METODO'; }
-"imprimir"      { return 'PR_IMPRIMIR'; }
-"nl"            { return 'PR_NL'; }
-"minuscula"     { return 'PR_MINUSCULA'; }
-"mayuscula"     { return 'PR_MAYUSCULA'; }
-"longitud"      { return 'PR_LONGITUD'; }
-"truncar"       { return 'PR_TRUNCAR'; }
-"redondear"     { return 'PR_REDONDEAR'; }
-"Tipo"          { return 'PR_TIPO'; }
+'funcion'       { return 'PR_FUNCION'; }
+'parametros'    { return 'PR_PARAMETROS'; }
+'procedimiento' { return 'PR_PROCEDIMIENTO'; }
+'ejecutar'      { return 'PR_EJECUTAR'; }
+'objeto'        { return 'PR_OBJETO'; }
+'metodo'        { return 'PR_METODO'; }
+'imprimir'      { return 'PR_IMPRIMIR'; }
+'nl'            { return 'PR_NL'; }
+'minuscula'     { return 'PR_MINUSCULA'; }
+'mayuscula'     { return 'PR_MAYUSCULA'; }
+'longitud'      { return 'PR_LONGITUD'; }
+'truncar'       { return 'PR_TRUNCAR'; }
+'redondear'     { return 'PR_REDONDEAR'; }
+'Tipo'          { return 'PR_TIPO'; }
+.               { errores.push(new Error(`Caracter no reconocido ${yytext}`, TipoError.LEXICO, yylloc.first_line, yylloc.first_column)); }
 <<EOF>>         { return 'EOF'; }
-.               { return yytext; }
 
 /lex
 
@@ -118,14 +122,15 @@ CADENA          \"[a-zA-Z0-9_]*\"
 
 %}
 
-%right 'TK_MENOS'
-%nonassoc 'TK_POTENCIA'
-%left 'TK_MULTIPLICACION' 'TK_DIVISION' 'TK_MODULO'
-%left 'TK_SUMA' 'TK_MENOS'
-%left 'TK_IGUAL' 'TK_DIFERENTE' 'TK_MENOR' 'TK_MENORIGUAL' 'TK_MAYOR' 'TK_MAYORIGUAL'
-%right 'TK_NOT'
-%left 'TK_AND'
 %left 'TK_OR'
+%left 'TK_AND'
+%right 'TK_NOT'
+%left 'TK_IGUAL' 'TK_DIFERENTE'
+%left 'TK_MENOR' 'TK_MENORIGUAL' 'TK_MAYOR' 'TK_MAYORIGUAL'
+%left 'TK_SUMA' 'TK_MENOS'
+%left 'TK_MULTIPLICACION' 'TK_DIVISION' 'TK_MODULO'
+%nonassoc 'TK_POTENCIA'
+%right 'TK_MENOS'
 
 %start INICIO
 %%
@@ -135,8 +140,8 @@ INICIO :
     EOF                 { return []; }  ;
 
 INSTRUCCIONES : 
-    INSTRUCCIONES INSTRUCCION   { $$ = $1; $$.push($2); }   |
-    INSTRUCCION                 { $$ = [$1]; }              ;
+    INSTRUCCIONES INSTRUCCION   { $$.push($2); }   |
+    INSTRUCCION                 { $$ = [$1]; }     ;
 
 INSTRUCCION :
     DECLARACION         { $$ = $1; }   |
@@ -156,11 +161,12 @@ INSTRUCCION :
     LONGITUD            { $$ = $1; }   |
     TRUNCAR             { $$ = $1; }   |
     REDONDEAR           { $$ = $1; }   |
-    TIPO                { $$ = $1; }   ;
+    TIPO                { $$ = $1; }   |
+    error               { errores.push(new Error(`No se esperaba ${yytext}`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column)); } ;
 
 DECLARACION :
-    PR_INGRESAR TK_IDENTIFICADOR PR_COMO TIPO PR_CON PR_VALOR EXPRESION |
-    PR_INGRESAR LISTA_VARIABLES PR_COMO TIPO PR_CON PR_VALOR EXPRESION ;
+    PR_INGRESAR TK_IDENTIFICADOR PR_COMO TIPO PR_CON PR_VALOR EXPRESION { $$ = $7; console.log("Declaracion de variable:", $2, "como", $4, "con valor", $7); } |
+    PR_INGRESAR LISTA_VARIABLES PR_COMO TIPO PR_CON PR_VALOR EXPRESION  { $$ = $7; console.log("Declaracion de variable: ", $2, "como", $4, "con valor", $7); } ;
 
 LISTA_VARIABLES :
     LISTA_VARIABLES TK_COMA TK_IDENTIFICADOR |
@@ -172,7 +178,7 @@ ASIGNACION :
 
 
 DEC_LISTA :
-    PR_INGRESAR PR_LISTA TK_PARIZQ EXPRESION TK_COMA TK_PARDER TK_IDENTIFICADOR TK_ASIGN EXPRESION ;
+    PR_INGRESAR PR_LISTA TK_PARIZQ EXPRESION TK_COMA TK_PARDER TK_IDENTIFICADOR TK_ASIGN TK_PARIZQ EXPRESION TK_PARDER ;
 
 SI :
     PR_SI EXPRESION PR_ENTONCES INSTRUCCIONES PR_FIN PR_SI |
