@@ -4,7 +4,7 @@ export enum Tipo {
     CADENA,
     BOOLEANO,
     CARACTER,
-    NULO,
+    NULL,
 }
 
 export type TipoRetorno = {

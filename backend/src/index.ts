@@ -1,7 +1,7 @@
 import express, { Express } from "express";
 import cors from 'cors';
 import morgan from 'morgan';
-import router from './routes/ejecutar';
+import router from './routes/routes';
 
 const app: Express = express();
 const port = process.env.PORT || 3000;
