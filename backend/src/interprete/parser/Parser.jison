@@ -7,11 +7,11 @@
 %lex
 
 UNUSED          [\s\r\t]+
-COMMENT         \/\/[^\n]*\n
-COMMENTMULTI    \/\*([^*]|\*[^/])*\*\/
+COMMENT         \/\/.*
+COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 
 ENTERO          [0-9]+\b
-DECIMAL         [0-9]+\.[0-9]+
+DECIMAL         [0-9]+\.[0-9]+\b
 BOOLEANO        true|false
 IDENTIFICADOR   [a-zA-Z_][a-zA-Z0-9_]*
 CARACTER        \'[a-zA-Z0-9_]\'
@@ -30,6 +30,19 @@ CADENA          \"[a-zA-Z0-9_]*\"
 // '\\''   { return 'TK_ESCAPEQUOTE'; }
 // '\\t'   { return 'TK_ESCAPETAB'; }
 // '\\''   { return 'TK_ESCAPESINGLEQUOTE'; }
+
+'ingresar'  { return 'PR_INGRESAR'; }
+'como'      { return 'PR_COMO'; }
+'con'       { return 'PR_CON'; }
+'valor'     { return 'PR_VALOR'; }
+'Entero'    { return 'PR_ENTERO'; }
+'Decimal'   { return 'PR_DECIMAL'; }
+'Booleano'  { return 'PR_BOOLEANO'; }
+'Caracter'  { return 'PR_CARACTER'; }
+'Cadena'    { return 'PR_CADENA'; }
+'inc'       { return 'PR_INC'; }
+'dec'       { return 'PR_DEC'; }
+'Lista'     { return 'PR_LISTA'; }
 
 {ENTERO}        { return 'TK_ENTERO'; }
 {DECIMAL}       { return 'TK_DECIMAL'; }
@@ -61,19 +74,6 @@ CADENA          \"[a-zA-Z0-9_]*\"
 ')' { return 'TK_PARDER'; }
 ',' { return 'TK_COMA'; }
 '.' { return 'TK_PUNTO'; }
-
-'ingresar'  { return 'PR_INGRESAR'; }
-'como'      { return 'PR_COMO'; }
-'con'       { return 'PR_CON'; }
-'valor'     { return 'PR_VALOR'; }
-'Entero'    { return 'PR_ENTERO'; }
-'Decimal'   { return 'PR_DECIMAL'; }
-'Booleano'  { return 'PR_BOOLEANO'; }
-'Caracter'  { return 'PR_CARACTER'; }
-'Cadena'    { return 'PR_CADENA'; }
-'inc'       { return 'PR_INC'; }
-'dec'       { return 'PR_DEC'; }
-'Lista'     { return 'PR_LISTA'; }
 
 'si'                { return 'PR_SI'; }
 'entonces'          { return 'PR_ENTONCES'; }
@@ -119,6 +119,13 @@ CADENA          \"[a-zA-Z0-9_]*\"
 /lex
 
 %{
+    const { Tipo } = require('../utilidades/Tipo');
+
+    const { Declaracion } = require('../clases/instrucciones/Declaracion');
+    // const { Asignacion } = require('../clases/instrucciones/Asignacion');
+    const { AccesoId } = require('../clases/expresiones/AccesoId');
+
+    const { Primitivo } = require('../clases/expresiones/Primitivo');
 
 %}
 
@@ -163,10 +170,13 @@ INSTRUCCION :
     METODO_OBJ          { $$ = $1; }   |
     IMPRIMIR            { $$ = $1; }   |
     DEC_LISTA           { $$ = $1; }   |
-    error               { errores.push(new Error(`No se esperaba ${yytext}`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column)); } ;
+    error               { 
+        console.log("Error de sintaxis en la línea: ", this._$.first_line, "columna: ", this._$.first_column, "no se esperaba: ", yytext);
+        errores.push(new Error(`No se esperaba ${yytext}`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column)); 
+    } ;
 
 DECLARACION :
-    PR_INGRESAR TK_IDENTIFICADOR PR_COMO TIPO PR_CON PR_VALOR EXPRESION { $$ = $7; console.log("Declaracion de variable:", $2, "como", $4, "con valor", $7); } |
+    PR_INGRESAR TK_IDENTIFICADOR PR_COMO TIPO PR_CON PR_VALOR EXPRESION { $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, $7); } |
     PR_INGRESAR LISTA_VARIABLES PR_COMO TIPO PR_CON PR_VALOR EXPRESION  { $$ = $7; console.log("Declaracion de variable: ", $2, "como", $4, "con valor", $7); } ;
 
 LISTA_VARIABLES :
@@ -271,36 +281,25 @@ DECREMENTO :
     PR_DEC TK_PARIZQ EXPRESION TK_PARDER |
     TK_IDENTIFICADOR TK_MENOS TK_MENOS ;
 
-TIPO :
-    PR_ENTERO         { $$ = $1; }   |
-    PR_DECIMAL        { $$ = $1; }   |
-    PR_BOOLEANO       { $$ = $1; }   |
-    PR_CARACTER       { $$ = $1; }   |
-    PR_CADENA         { $$ = $1; }   |
-    PR_LISTA          { $$ = $1; }   ;
-
 EXPRESION :
-    ARITMETICAS     { $$ = $1; }   |
-    RELACIONALES    { $$ = $1; }   |
-    LOGICOS         { $$ = $1; }   |
-    AGRUPACIONES    { $$ = $1; }   |
-    LISTA           { $$ = $1; }   |
-    CASTEO          { $$ = $1; }   |
-    MINUSCULA        { $$ = $1; }   |
-    MAYUSCULA    { $$ = $1; }   |
-    LONGITUD         { $$ = $1; }   |
-    TRUNCAR          { $$ = $1; }   |
-    REDONDEAR       { $$ = $1; }   |
-    TIPODATO       { $$ = $1; }   |
-    TK_ENTERO           |
-    TK_DECIMAL          |
-    TK_BOOLEANO         |
-    TK_CARACTER         |
-    TK_CADENA           |
-    TK_IDENTIFICADOR    ;
-
-CASTEO :
-    TK_PARIZQ TIPO TK_PARDER EXPRESION ;
+    ARITMETICAS         { $$ = $1; }   |
+    RELACIONALES        { $$ = $1; }   |
+    LOGICOS             { $$ = $1; }   |
+    AGRUPACIONES        { $$ = $1; }   |
+    LISTA               { $$ = $1; }   |
+    CASTEO              { $$ = $1; }   |
+    MINUSCULA           { $$ = $1; }   |
+    MAYUSCULA           { $$ = $1; }   |
+    LONGITUD            { $$ = $1; }   |
+    TRUNCAR             { $$ = $1; }   |
+    REDONDEAR           { $$ = $1; }   |
+    TIPODATO            { $$ = $1; }   |
+    TK_IDENTIFICADOR    { $$ = new AccesoId(@1.first_line, @1.first_column, $1); }                  |
+    TK_BOOLEANO         { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.BOOLEANO); }   |
+    TK_CADENA           { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.CADENA); }     |
+    TK_CARACTER         { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.CARACTER); }   |
+    TK_DECIMAL          { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.DECIMAL); }    |
+    TK_ENTERO           { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.ENTERO); }     ;
 
 ARITMETICAS :
     EXPRESION TK_SUMA EXPRESION |
@@ -348,7 +347,12 @@ LISTA :
     LISTA TK_COMA EXPRESION |
     EXPRESION ;
 
+CASTEO :
+    TK_PARIZQ TIPO TK_PARDER EXPRESION ;
 
-
-
-
+TIPO :
+    PR_ENTERO         { $$ = Tipo.ENTERO; }     |
+    PR_DECIMAL        { $$ = Tipo.DECIMAL; }    |
+    PR_BOOLEANO       { $$ = Tipo.BOOLEANO; }   |
+    PR_CARACTER       { $$ = Tipo.CARACTER; }   |
+    PR_CADENA         { $$ = Tipo.CADENA; }     ;
