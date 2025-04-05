@@ -172,15 +172,15 @@ INSTRUCCION :
     METODO_OBJ          { $$ = $1; }   |
     IMPRIMIR            { $$ = $1; }   |
     DEC_LISTA           { $$ = $1; }   |
-    // error               { 
-    //     console.log("Error de sintaxis en la línea: ", this._$.first_line, "columna: ", this._$.first_column, "no se esperaba: ", yytext);
-    //     errores.push(new Error(`No se esperaba ${yytext}`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column)); 
-    // } 
+    error               { 
+        console.log("Error de sintaxis en la línea: ", this._$.first_line, "columna: ", this._$.first_column, "no se esperaba: ", yytext);
+        errores.push(new Error(`No se esperaba ${yytext}`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column)); 
+    } 
     ;
 
 DECLARACION :
     PR_INGRESAR TK_IDENTIFICADOR PR_COMO TIPO PR_CON PR_VALOR EXPRESION { $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, $7); 
-        console.log("Declaracion de variable: ", $2, "como", $4, "con valor", $7);
+        console.log("Declaracion de variable: ", $2, "como", $4, "con valor", $7.valor);
     } |
     PR_INGRESAR LISTA_VARIABLES PR_COMO TIPO PR_CON PR_VALOR EXPRESION  { $$ = $7; console.log("Declaracion de variable: ", $2, "como", $4, "con valor", $7); } ;
 
