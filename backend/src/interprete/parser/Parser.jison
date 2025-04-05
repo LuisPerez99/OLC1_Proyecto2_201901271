@@ -35,18 +35,20 @@ CADENA          \"[a-zA-Z0-9_]*\"
 'como'      { return 'PR_COMO'; }
 'con'       { return 'PR_CON'; }
 'valor'     { return 'PR_VALOR'; }
-'Entero'    { return 'PR_ENTERO'; }
-'Decimal'   { return 'PR_DECIMAL'; }
-'Booleano'  { return 'PR_BOOLEANO'; }
-'Caracter'  { return 'PR_CARACTER'; }
-'Cadena'    { return 'PR_CADENA'; }
+'entero'    { return 'PR_ENTERO'; }
+'decimal'   { return 'PR_DECIMAL'; }
+'booleano'  { return 'PR_BOOLEANO'; }
+'caracter'  { return 'PR_CARACTER'; }
+'cadena'    { return 'PR_CADENA'; }
 'inc'       { return 'PR_INC'; }
 'dec'       { return 'PR_DEC'; }
 'Lista'     { return 'PR_LISTA'; }
 
+'verdadero'  { return 'PR_VERDADERO'; }
+'falso'      { return 'PR_FALSO'; }
+
 {ENTERO}        { return 'TK_ENTERO'; }
 {DECIMAL}       { return 'TK_DECIMAL'; }
-{BOOLEANO}      { return 'TK_BOOLEANO'; }
 {IDENTIFICADOR} { return 'TK_IDENTIFICADOR'; }
 {CARACTER}      { return 'TK_CARACTER'; }
 {CADENA}        { return 'TK_CADENA'; }
@@ -170,13 +172,16 @@ INSTRUCCION :
     METODO_OBJ          { $$ = $1; }   |
     IMPRIMIR            { $$ = $1; }   |
     DEC_LISTA           { $$ = $1; }   |
-    error               { 
-        console.log("Error de sintaxis en la línea: ", this._$.first_line, "columna: ", this._$.first_column, "no se esperaba: ", yytext);
-        errores.push(new Error(`No se esperaba ${yytext}`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column)); 
-    } ;
+    // error               { 
+    //     console.log("Error de sintaxis en la línea: ", this._$.first_line, "columna: ", this._$.first_column, "no se esperaba: ", yytext);
+    //     errores.push(new Error(`No se esperaba ${yytext}`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column)); 
+    // } 
+    ;
 
 DECLARACION :
-    PR_INGRESAR TK_IDENTIFICADOR PR_COMO TIPO PR_CON PR_VALOR EXPRESION { $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, $7); } |
+    PR_INGRESAR TK_IDENTIFICADOR PR_COMO TIPO PR_CON PR_VALOR EXPRESION { $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, $7); 
+        console.log("Declaracion de variable: ", $2, "como", $4, "con valor", $7);
+    } |
     PR_INGRESAR LISTA_VARIABLES PR_COMO TIPO PR_CON PR_VALOR EXPRESION  { $$ = $7; console.log("Declaracion de variable: ", $2, "como", $4, "con valor", $7); } ;
 
 LISTA_VARIABLES :
@@ -294,8 +299,8 @@ EXPRESION :
     TRUNCAR             { $$ = $1; }   |
     REDONDEAR           { $$ = $1; }   |
     TIPODATO            { $$ = $1; }   |
-    TK_IDENTIFICADOR    { $$ = new AccesoId(@1.first_line, @1.first_column, $1); }                  |
-    TK_BOOLEANO         { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.BOOLEANO); }   |
+    TK_IDENTIFICADOR    { $$ = new AccesoId(@1.first_line, @1.first_column, $1); }                   |
+    BOOLEANO            { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.BOOLEANO); }   |
     TK_CADENA           { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.CADENA); }     |
     TK_CARACTER         { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.CARACTER); }   |
     TK_DECIMAL          { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.DECIMAL); }    |
@@ -349,6 +354,10 @@ LISTA :
 
 CASTEO :
     TK_PARIZQ TIPO TK_PARDER EXPRESION ;
+
+BOOLEANO :
+    PR_VERDADERO { $$ = "verdadero"; } |
+    PR_FALSO     { $$ = "falso"; } ;
 
 TIPO :
     PR_ENTERO         { $$ = Tipo.ENTERO; }     |
