@@ -4,5 +4,6 @@ export enum TipoExpresion {
     RELACIONAL,
     LOGICO,
     ACCESO_ID,
-    FUNCION_NATIVA
+    FUNCION_NATIVA,
+    LISTA
 }

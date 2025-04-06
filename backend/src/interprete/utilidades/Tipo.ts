@@ -5,6 +5,7 @@ export enum Tipo {
     BOOLEANO,
     CARACTER,
     NULL,
+    LISTA
 }
 
 export type TipoRetorno = {
