@@ -128,6 +128,8 @@ CADENA          \"[a-zA-Z0-9_]*\"
     const { AccesoId } = require('../clases/expresiones/AccesoId');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
+    const { AccesoId } = require('../clases/expresiones/AccesoId');
+    const { Lista } = require('../clases/expresiones/Lista');
 
 %}
 
@@ -188,8 +190,8 @@ DECLARACION :
     } ;
 
 LISTA_VARIABLES :
-    LISTA_VARIABLES TK_COMA TK_IDENTIFICADOR |
-    TK_IDENTIFICADOR ;
+    LISTA_VARIABLES TK_COMA TK_IDENTIFICADOR { $$ = $1; $$.push($3); } |
+    TK_IDENTIFICADOR { $$ = [$1]; } ;
 
 ASIGNACION : 
     TK_IDENTIFICADOR TK_ASIGN EXPRESION |
@@ -352,8 +354,8 @@ AGRUPACIONES :
     TK_PARIZQ EXPRESION TK_PARDER ;
 
 LISTA :
-    LISTA TK_COMA EXPRESION |
-    EXPRESION ;
+    LISTA TK_COMA EXPRESION { $$ = $1; $$.push($3); } |
+    EXPRESION { $$ = [$1]; } ;
 
 CASTEO :
     TK_PARIZQ TIPO TK_PARDER EXPRESION ;

@@ -110,7 +110,10 @@ case 25:
     
 break;
 case 26:
- this.$ = $$[$0]; console.log("Declaracion de variable: ", $$[$0-5], "como", $$[$0-3], "con valor", $$[$0]); 
+ 
+        this.$ = new Declaracion(_$[$0-6].first_line, _$[$0-6].first_column, $$[$0-5], $$[$0-3], $$[$0]); 
+        console.log("Declaracion de variable: ", $$[$0-5], "como", $$[$0-3], "con valor", $$[$0]); 
+    
 break;
 case 85:
  this.$ = new AccesoId(_$[$0].first_line, _$[$0].first_column, $$[$0]); 
