@@ -106,8 +106,17 @@ case 24:
 break;
 case 25:
  
-        this.$ = new Declaracion(_$[$0-6].first_line, _$[$0-6].first_column, $$[$0-5], $$[$0-3], $$[$0]); 
-        console.log("Declaracion: ", $$[$0-5], "Tipos: ", $$[$0-3], "Valores: ", $$[$0]);
+        this.$ = new Declaracion(_$[$0-6].first_line, _$[$0-6].first_column, $$[$0-5], $$[$0-3], $$[$0]);
+        if ($$[$0-5].length === 1) {
+            console.log("Declaracion: ", $$[$0-5][0], "Tipo: ", $$[$0-3], "Valor: ", $$[$0].valor);
+        } else {
+            valores = [];
+            for (let i = 0; i < $$[$0-5].length; i++) {
+                console.log($$[$0][i])
+                valores.push($$[$0][i].valor);
+            }
+            console.log("Declaracion: ", $$[$0-5], "Tipos: ", $$[$0-3], "Valores: ", valores);
+        }
     
 break;
 case 26: case 112:

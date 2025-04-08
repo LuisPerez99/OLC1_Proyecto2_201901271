@@ -181,9 +181,19 @@ INSTRUCCION :
 
 DECLARACION :
     PR_INGRESAR LISTA_VARIABLES PR_COMO TIPO PR_CON PR_VALOR EXPRESION  { 
-        $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, $7); 
-        console.log("Declaracion: ", $2, "Tipos: ", $4, "Valores: ", $7);
-    } ;
+        $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, $7);
+        if ($2.length === 1) {
+            console.log("Declaracion: ", $2[0], "Tipo: ", $4, "Valor: ", $7.valor);
+        } else {
+            valores = [];
+            for (let i = 0; i < $2.length; i++) {
+                console.log($7[i])
+                valores.push($7[i].valor);
+            }
+            console.log("Declaracion: ", $2, "Tipos: ", $4, "Valores: ", valores);
+        }
+    } ;//|
+    // PR_INGRESAR LISTA_VARIABLES PR_COMO TIPO ;
 
 LISTA_VARIABLES :
     LISTA_VARIABLES TK_COMA TK_IDENTIFICADOR { $$ = $1; $$.push($3); } |
