@@ -125,7 +125,6 @@ CADENA          \"[a-zA-Z0-9_]*\"
 
     const { Declaracion } = require('../clases/instrucciones/Declaracion');
     // const { Asignacion } = require('../clases/instrucciones/Asignacion');
-    const { AccesoId } = require('../clases/expresiones/AccesoId');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
@@ -181,12 +180,9 @@ INSTRUCCION :
     ;
 
 DECLARACION :
-    PR_INGRESAR TK_IDENTIFICADOR PR_COMO TIPO PR_CON PR_VALOR EXPRESION { $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, $7); 
-        console.log("Declaracion de variable: ", $2, "como", $4, "con valor", $7.valor);
-    } |
     PR_INGRESAR LISTA_VARIABLES PR_COMO TIPO PR_CON PR_VALOR EXPRESION  { 
         $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, $7); 
-        console.log("Declaracion de variable: ", $2, "como", $4, "con valor", $7); 
+        console.log("Declaracion: ", $2, "Tipos: ", $4, "Valores: ", $7);
     } ;
 
 LISTA_VARIABLES :
