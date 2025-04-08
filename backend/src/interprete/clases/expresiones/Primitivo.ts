@@ -17,7 +17,7 @@ export class Primitivo extends Expresion {
             case Tipo.CADENA:
                 return { valor: this.valor.toString(), tipo: this.tipo };
             case Tipo.BOOLEANO:
-                return { valor: this.valor.toString() === 'true', tipo: this.tipo };
+                return { valor: this.valor.toString() === 'verdadero', tipo: this.tipo };
             case Tipo.CARACTER:
                 return { valor: this.valor.toString().charCodeAt(0), tipo: this.tipo };
             default:

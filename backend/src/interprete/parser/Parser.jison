@@ -11,8 +11,7 @@ COMMENT         \/\/.*
 COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 
 ENTERO          [0-9]+\b
-DECIMAL         [0-9]+\.[0-9]+\b
-BOOLEANO        true|false
+DECIMAL         [0-9]+[.][0-9]+\b
 IDENTIFICADOR   [a-zA-Z_][a-zA-Z0-9_]*
 CARACTER        \'[a-zA-Z0-9_]\'
 CADENA          \"[a-zA-Z0-9_]*\"
@@ -43,15 +42,14 @@ CADENA          \"[a-zA-Z0-9_]*\"
 'inc'       { return 'PR_INC'; }
 'dec'       { return 'PR_DEC'; }
 'Lista'     { return 'PR_LISTA'; }
+'verdadero'     { return 'PR_VERDADERO'; }
+'falso'         { return 'PR_FALSO'; }
 
-'verdadero'  { return 'PR_VERDADERO'; }
-'falso'      { return 'PR_FALSO'; }
-
-{ENTERO}        { return 'TK_ENTERO'; }
-{DECIMAL}       { return 'TK_DECIMAL'; }
 {IDENTIFICADOR} { return 'TK_IDENTIFICADOR'; }
-{CARACTER}      { return 'TK_CARACTER'; }
-{CADENA}        { return 'TK_CADENA'; }
+{CADENA}        { yytext = yytext.substr(1,yyleng - 2); return 'TK_CADENA'; }
+{CARACTER}      { yytext = yytext.substr(1,yyleng - 2); return 'TK_CARACTER'; }
+{DECIMAL}       { return 'TK_DECIMAL'; }
+{ENTERO}        { return 'TK_ENTERO'; }
 
 '+' { return 'TK_SUMA';}
 '-' { return 'TK_MENOS'; }
@@ -180,20 +178,72 @@ INSTRUCCION :
     ;
 
 DECLARACION :
-    PR_INGRESAR LISTA_VARIABLES PR_COMO TIPO PR_CON PR_VALOR EXPRESION  { 
-        $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, $7);
-        if ($2.length === 1) {
-            console.log("Declaracion: ", $2[0], "Tipo: ", $4, "Valor: ", $7.valor);
-        } else {
-            valores = [];
+    PR_INGRESAR LISTA_VARIABLES PR_COMO TIPO PR_CON PR_VALOR EXPRESION  { $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, $7); }  |
+    PR_INGRESAR LISTA_VARIABLES PR_COMO TIPO { 
+        if ($4 === 0) {
+            let valores = [];
             for (let i = 0; i < $2.length; i++) {
-                console.log($7[i])
-                valores.push($7[i].valor);
+                let valor = new Primitivo(@1.first_line, @1.first_column, 0, $4);
+                valores.push(valor);
             }
-            console.log("Declaracion: ", $2, "Tipos: ", $4, "Valores: ", valores);
+            $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valores); 
         }
-    } ;//|
-    // PR_INGRESAR LISTA_VARIABLES PR_COMO TIPO ;
+        if ($4 === 1) {
+            let valores = [];
+            for (let i = 0; i < $2.length; i++) {
+                let valor = new Primitivo(@1.first_line, @1.first_column, 0.0, $4);
+                valores.push(valor);
+            }
+            $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valores); 
+        }
+        if ($4 === 2) {
+            let valores = [];
+            for (let i = 0; i < $2.length; i++) {
+                let valor = new Primitivo(@1.first_line, @1.first_column, "", $4);
+                valores.push(valor);
+            }
+            $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valores); 
+        }
+        if ($4 === 3) {
+            let valores = [];
+            for (let i = 0; i < $2.length; i++) {
+                let valor = new Primitivo(@1.first_line, @1.first_column, 'verdadero', $4);
+                valores.push(valor);
+            }
+            $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valores); 
+        }
+        if ($4 === 4) {
+            let valores = [];
+            for (let i = 0; i < $2.length; i++) {
+                let valor = new Primitivo(@1.first_line, @1.first_column, '\u0000', $4);
+                valores.push(valor);
+            }
+            $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valores); 
+        }
+    }    |
+    PR_INGRESAR TK_IDENTIFICADOR PR_COMO TIPO PR_CON PR_VALOR EXPRESION  { $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, $7); }  |
+    PR_INGRESAR TK_IDENTIFICADOR PR_COMO TIPO  { 
+        if ($4 === 0) {
+            let valor = new Primitivo(@1.first_line, @1.first_column, 0, $4);
+            $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valor); 
+        }
+        if ($4 === 1) {
+            let valor = new Primitivo(@1.first_line, @1.first_column, 0.0, $4);
+            $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valor); 
+        }
+        if ($4 === 2) {
+            let valor = new Primitivo(@1.first_line, @1.first_column, "", $4);
+            $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valor); 
+        }
+        if ($4 === 3) {
+            let valor = new Primitivo(@1.first_line, @1.first_column, 'verdadero', $4);
+            $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valor); 
+        }
+        if ($4 === 4) {
+            let valor = new Primitivo(@1.first_line, @1.first_column, '\u0000', $4);
+            $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valor); 
+        }
+    }  ;
 
 LISTA_VARIABLES :
     LISTA_VARIABLES TK_COMA TK_IDENTIFICADOR { $$ = $1; $$.push($3); } |
@@ -311,7 +361,8 @@ EXPRESION :
     REDONDEAR           { $$ = $1; }   |
     TIPODATO            { $$ = $1; }   |
     TK_IDENTIFICADOR    { $$ = new AccesoId(@1.first_line, @1.first_column, $1); }                   |
-    BOOLEANO            { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.BOOLEANO); }   |
+    PR_VERDADERO        { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.BOOLEANO); }   |
+    PR_FALSO            { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.BOOLEANO); }   |
     TK_CADENA           { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.CADENA); }     |
     TK_CARACTER         { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.CARACTER); }   |
     TK_DECIMAL          { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.DECIMAL); }    |
