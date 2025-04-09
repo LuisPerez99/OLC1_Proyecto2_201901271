@@ -14,20 +14,21 @@ export class Asignacion extends Instruccion {
     public ejecutar(entorno: Entorno): any {
         if (typeof this.id === 'string') {
             const valor: TipoRetorno = this.valor.ejecutar(entorno);
-            console.log(`Var: ${this.id} - Valor: ${valor}`);
-            entorno.getVariable(this.id)?.setValor(valor.valor);
-            console.log(`Se asignó el valor ${valor.valor} a la variable ${this.id}`);
-        } else if (Array.isArray(this.id)) {
-            const listaValores: TipoRetorno[] = [];
-            
-            // for (const exp of this.valor.lista) {
-            //     const valor: TipoRetorno = exp.ejecutar(entorno);
-            //     listaValores.push(valor);
-            // }
+            if (valor.tipo === entorno.getVariable(this.id)?.tipo) {
+                entorno.getVariable(this.id)?.setValor(valor.valor);
+                console.log(`Valor asignado a ${this.id}: ${entorno.getVariable(this.id)?.valor}`);
+            }
+        }
+        
+        if (Array.isArray(this.id) && Array.isArray(this.valor) && (this.id.length === this.valor.length)) {
+            let listaValores: TipoRetorno[] = this.valor;
 
-            // for (let i = 0; i < this.id.length; i++) {
-            //     entorno.guardarVariable(this.id[i], listaValores[i].valor, listaValores[i].tipo, this.linea, this.columna);
-            // }
+            for (let i = 0; i < this.id.length; i++) {
+                if (listaValores[i].tipo === entorno.getVariable(this.id[i])?.tipo) {
+                    entorno.getVariable(this.id[i])?.setValor(listaValores[i].valor);
+                }
+                console.log(`Valor asignado a ${this.id[i]}: ${entorno.getVariable(this.id[i])?.valor}`);
+            }
         }
     }
 }

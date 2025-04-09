@@ -247,7 +247,7 @@ DECLARACION :
 
 ASIGNACION : 
     TK_IDENTIFICADOR TK_MENOS TK_MAYOR EXPRESION { $$ = new Asignacion(@1.first_line, @1.first_column, $1, $4) } |
-    LISTA_VARIABLES TK_ASIGN EXPRESION ;
+    LISTA_VARIABLES TK_MENOS TK_MAYOR EXPRESION { $$ = new Asignacion(@1.first_line, @1.first_column, $1, $4) } ;
 
 LISTA_VARIABLES :
     LISTA_VARIABLES TK_COMA TK_IDENTIFICADOR { $$ = $1; $$.push($3); } |
