@@ -14,7 +14,9 @@ export class Asignacion extends Instruccion {
     public ejecutar(entorno: Entorno): any {
         if (typeof this.id === 'string') {
             const valor: TipoRetorno = this.valor.ejecutar(entorno);
-            entorno.guardarVariable(this.id, valor.valor, valor.tipo, this.linea, this.columna);
+            console.log(`Var: ${this.id} - Valor: ${valor}`);
+            entorno.getVariable(this.id)?.setValor(valor.valor);
+            console.log(`Se asignó el valor ${valor.valor} a la variable ${this.id}`);
         } else if (Array.isArray(this.id)) {
             const listaValores: TipoRetorno[] = [];
             

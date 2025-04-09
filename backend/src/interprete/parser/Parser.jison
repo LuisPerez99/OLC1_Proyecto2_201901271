@@ -122,7 +122,7 @@ CADENA          \"[a-zA-Z0-9_]*\"
     const { Tipo } = require('../utilidades/Tipo');
 
     const { Declaracion } = require('../clases/instrucciones/Declaracion');
-    // const { Asignacion } = require('../clases/instrucciones/Asignacion');
+    const { Asignacion } = require('../clases/instrucciones/Asignacion');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
@@ -245,13 +245,13 @@ DECLARACION :
         }
     }  ;
 
+ASIGNACION : 
+    TK_IDENTIFICADOR TK_MENOS TK_MAYOR EXPRESION { $$ = new Asignacion(@1.first_line, @1.first_column, $1, $4) } |
+    LISTA_VARIABLES TK_ASIGN EXPRESION ;
+
 LISTA_VARIABLES :
     LISTA_VARIABLES TK_COMA TK_IDENTIFICADOR { $$ = $1; $$.push($3); } |
     TK_IDENTIFICADOR { $$ = [$1]; } ;
-
-ASIGNACION : 
-    TK_IDENTIFICADOR TK_ASIGN EXPRESION |
-    LISTA_VARIABLES TK_ASIGN EXPRESION ;
 
 
 DEC_LISTA :
