@@ -16,7 +16,6 @@ export class Asignacion extends Instruccion {
             const valor: TipoRetorno = this.valor.ejecutar(entorno);
             if (valor.tipo === entorno.getVariable(this.id)?.tipo) {
                 entorno.getVariable(this.id)?.setValor(valor.valor);
-                console.log(`Valor asignado a ${this.id}: ${entorno.getVariable(this.id)?.valor}`);
             }
         }
         
@@ -27,7 +26,6 @@ export class Asignacion extends Instruccion {
                 if (listaValores[i].tipo === entorno.getVariable(this.id[i])?.tipo) {
                     entorno.getVariable(this.id[i])?.setValor(listaValores[i].valor);
                 }
-                console.log(`Valor asignado a ${this.id[i]}: ${entorno.getVariable(this.id[i])?.valor}`);
             }
         }
     }

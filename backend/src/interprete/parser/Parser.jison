@@ -51,13 +51,14 @@ CADENA          \"[a-zA-Z0-9_]*\"
 {DECIMAL}       { return 'TK_DECIMAL'; }
 {ENTERO}        { return 'TK_ENTERO'; }
 
+'->' { return 'TK_ASIGN'; }
+
 '+' { return 'TK_SUMA';}
 '-' { return 'TK_MENOS'; }
 '*' { return 'TK_MULTIPLICACION'; }
 '/' { return 'TK_DIVISION'; }
 '^' { return 'TK_POTENCIA'; }
 '%' { return 'TK_MODULO'; }
-'->' { return 'TK_ASIGN'; }
 
 '=='    { return 'TK_IGUAL'; }
 '!='    { return 'TK_DIFERENTE'; }
@@ -138,7 +139,7 @@ CADENA          \"[a-zA-Z0-9_]*\"
 %left 'TK_SUMA' 'TK_MENOS'
 %left 'TK_MULTIPLICACION' 'TK_DIVISION' 'TK_MODULO'
 %nonassoc 'TK_POTENCIA'
-%right 'TK_MENOS'
+%right TK_NEGACIONUNARIA
 
 %start INICIO
 %%
@@ -246,8 +247,8 @@ DECLARACION :
     }  ;
 
 ASIGNACION : 
-    TK_IDENTIFICADOR TK_MENOS TK_MAYOR EXPRESION { $$ = new Asignacion(@1.first_line, @1.first_column, $1, $4) } |
-    LISTA_VARIABLES TK_MENOS TK_MAYOR EXPRESION { $$ = new Asignacion(@1.first_line, @1.first_column, $1, $4) } ;
+    TK_IDENTIFICADOR TK_ASIGN EXPRESION { $$ = new Asignacion(@1.first_line, @1.first_column, $1, $3) } |
+    LISTA_VARIABLES TK_ASIGN EXPRESION { $$ = new Asignacion(@1.first_line, @1.first_column, $1, $3) } ;
 
 LISTA_VARIABLES :
     LISTA_VARIABLES TK_COMA TK_IDENTIFICADOR { $$ = $1; $$.push($3); } |
@@ -374,7 +375,8 @@ ARITMETICAS :
     EXPRESION TK_MULTIPLICACION EXPRESION |
     EXPRESION TK_DIVISION EXPRESION |
     EXPRESION TK_POTENCIA EXPRESION |
-    EXPRESION TK_MODULO EXPRESION ;
+    EXPRESION TK_MODULO EXPRESION   |
+    TK_MENOS EXPRESION %prec TK_NEGACIONUNARIA  ;
 
 MINUSCULA :
     PR_MINUSCULA TK_PARIZQ EXPRESION TK_PARDER;
