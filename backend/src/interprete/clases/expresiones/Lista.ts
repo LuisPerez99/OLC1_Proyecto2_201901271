@@ -16,6 +16,6 @@ export class Lista extends Expresion {
             listaValores.push(valor);
         }
 
-        return { valor: listaValores, tipo: Tipo.LISTA };
+        return { valor: listaValores, tipo: Tipo.NULL };
     }
 }

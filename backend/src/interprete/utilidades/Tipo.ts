@@ -1,11 +1,10 @@
 export enum Tipo {
     ENTERO,
     DECIMAL,
-    CADENA,
     BOOLEANO,
     CARACTER,
-    NULL,
-    LISTA
+    CADENA,
+    NULL
 }
 
 export type TipoRetorno = {

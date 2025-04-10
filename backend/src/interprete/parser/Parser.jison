@@ -7,20 +7,22 @@
 %lex
 
 UNUSED          [\s\r\t]+
+CONTENIDO       ([^\n\"\\]|\\.)
+
+IDENTIFICADOR   [a-zA-Z_][a-zA-Z0-9_]*
+CADENA          \"({CONTENIDO}*)\"
+CARACTER        \'({CONTENIDO})\'
+ENTERO          [0-9]+\b
+DECIMAL         [0-9]+[.][0-9]+\b
+
 COMMENT         \/\/.*
 COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 
-ENTERO          [0-9]+\b
-DECIMAL         [0-9]+[.][0-9]+\b
-IDENTIFICADOR   [a-zA-Z_][a-zA-Z0-9_]*
-CARACTER        \'[a-zA-Z0-9_]\'
-CADENA          \"[a-zA-Z0-9_]*\"
-
 %%
 \n              {}
-{UNUSED}        {}
 {COMMENT}       {}
 {COMMENTMULTI}  {}
+{UNUSED}        {}
 
 // '\\n'   { return 'TK_ESCAPENEWLINE';
 //    
@@ -128,6 +130,7 @@ CADENA          \"[a-zA-Z0-9_]*\"
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
     const { Lista } = require('../clases/expresiones/Lista');
+    const { Aritmetica } = require('../clases/expresiones/Aritmetica');
 
 %}
 
@@ -172,6 +175,7 @@ INSTRUCCION :
     METODO_OBJ          { $$ = $1; }   |
     IMPRIMIR            { $$ = $1; }   |
     DEC_LISTA           { $$ = $1; }   |
+    EXPRESION           { $$ = $1; }   |
     error               { 
         console.log("Error de sintaxis en la línea: ", this._$.first_line, "columna: ", this._$.first_column, "no se esperaba: ", yytext);
         errores.push(new Error(`No se esperaba ${yytext}`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column)); 
@@ -370,7 +374,7 @@ EXPRESION :
     TK_ENTERO           { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.ENTERO); }     ;
 
 ARITMETICAS :
-    EXPRESION TK_SUMA EXPRESION |
+    EXPRESION TK_SUMA EXPRESION { $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '+', $3); } |
     EXPRESION TK_MENOS EXPRESION |
     EXPRESION TK_MULTIPLICACION EXPRESION |
     EXPRESION TK_DIVISION EXPRESION |

@@ -11,7 +11,7 @@ import {
     modulo,
     negUnaria } from "../../utilidades/OperacionDominante";
 
-export class Aritmetico extends Expresion {
+export class Aritmetica extends Expresion {
     private tipo: Tipo = Tipo.NULL;
     constructor(linea: number, columna: number, public exp1: Expresion, public signo: string, public exp2: Expresion) {
         super(linea, columna, TipoExpresion.ARITMETICO);
@@ -33,13 +33,44 @@ export class Aritmetico extends Expresion {
 
         if (this.tipo !== Tipo.NULL) {
             if (this.tipo === Tipo.ENTERO) {
+                console.log(`Suma de enteros: ${valor1.valor} + ${valor2.valor}`);
+                console.log(`Tipo de resultado: ${this.tipo}`);
+                console.log(`Resultado: ${Number(valor1.valor) + Number(valor2.valor)}`);
                 return {valor: Number(valor1.valor) + Number(valor2.valor), tipo: this.tipo};
             }
             if (this.tipo === Tipo.DECIMAL) {
+                console.log(`Suma de enteros: ${valor1.valor} + ${valor2.valor}`);
+                console.log(`Tipo de resultado: ${this.tipo}`);
+                console.log(`Resultado: ${Number(valor1.valor) + Number(valor2.valor)}`);
                 return {valor: Number(valor1.valor) + Number(valor2.valor), tipo: this.tipo};
             }
             if (this.tipo === Tipo.CADENA) {
+                console.log(`Suma de cadenas: ${valor1.valor} + ${valor2.valor}`);
+                console.log(`Tipo de resultado: ${this.tipo}`);
+                console.log(`Resultado: ${String(valor1.valor) + String(valor2.valor)}`);
                 return {valor: String(valor1.valor) + String(valor2.valor), tipo: this.tipo};
+            }
+        }
+        return {valor: valor1.valor && valor2.valor, tipo: this.tipo};
+    }
+
+    resta (entorno: Entorno): TipoRetorno {
+        const valor1: TipoRetorno = this.exp1.ejecutar(entorno);
+        const valor2: TipoRetorno = this.exp2.ejecutar(entorno);
+        this.tipo = resta[valor1.tipo][valor2.tipo];
+
+        if (this.tipo !== Tipo.NULL) {
+            if (this.tipo === Tipo.ENTERO) {
+                console.log(`Resta de enteros: ${valor1.valor} - ${valor2.valor}`);
+                console.log(`Tipo de resultado: ${this.tipo}`);
+                console.log(`Resultado: ${Number(valor1.valor) - Number(valor2.valor)}`);
+                return {valor: Number(valor1.valor) - Number(valor2.valor), tipo: this.tipo};
+            }
+            if (this.tipo === Tipo.DECIMAL) {
+                console.log(`Resta de enteros: ${valor1.valor} - ${valor2.valor}`);
+                console.log(`Tipo de resultado: ${this.tipo}`);
+                console.log(`Resultado: ${Number(valor1.valor) - Number(valor2.valor)}`);
+                return {valor: Number(valor1.valor) - Number(valor2.valor), tipo: this.tipo};
             }
         }
         return {valor: valor1.valor && valor2.valor, tipo: this.tipo};
