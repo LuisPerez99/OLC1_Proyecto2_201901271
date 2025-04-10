@@ -8,8 +8,7 @@ import {
     multiplicacion,
     division,
     potencia,
-    modulo,
-    negUnaria } from "../../utilidades/OperacionDominante";
+    modulo } from "../../utilidades/OperacionDominante";
 
 export class Aritmetica extends Expresion {
     private tipo: Tipo = Tipo.NULL;
@@ -22,7 +21,10 @@ export class Aritmetica extends Expresion {
             case '+':
                 return this.suma(entorno);
             case '-':
-                return this.resta(entorno);
+                if (this.exp1 !== undefined) {
+                    return this.resta(entorno);
+                }
+                return this.negUnaria(entorno);
             case '*':
                 return this.multiplicacion(entorno);
             case '/':
@@ -124,5 +126,18 @@ export class Aritmetica extends Expresion {
             }
         }
         return {valor: valor1.valor && valor2.valor, tipo: this.tipo};
+    }
+
+    negUnaria (entorno: Entorno): TipoRetorno {
+        const valor1: TipoRetorno = this.exp2.ejecutar(entorno);
+        this.tipo = valor1.tipo;
+
+        if (this.tipo === Tipo.ENTERO || this.tipo === Tipo.DECIMAL) {
+            console.log(`Negacion unaria de: ${valor1.valor}`);
+            console.log(`Tipo de resultado: ${this.tipo}`);
+            console.log(`Resultado: ${-Number(valor1.valor)}`);
+            return {valor: -Number(valor1.valor), tipo: this.tipo};
+        }
+        return {valor: 'NULL', tipo: Tipo.NULL};
     }
 }

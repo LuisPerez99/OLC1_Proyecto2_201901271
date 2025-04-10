@@ -47,11 +47,3 @@ export const modulo: Tipo[][] = [
     [Tipo.NULL,   Tipo.NULL,   Tipo.NULL,   Tipo.NULL, Tipo.NULL],
     [Tipo.NULL,   Tipo.NULL,   Tipo.NULL,   Tipo.NULL, Tipo.NULL],
 ]
-
-export const negUnaria: Tipo[][] = [
-    [Tipo.ENTERO, Tipo.ENTERO, Tipo.NULL, Tipo.NULL, Tipo.NULL],
-    [Tipo.DECIMAL, Tipo.DECIMAL, Tipo.NULL, Tipo.NULL, Tipo.NULL],
-    [Tipo.NULL,   Tipo.NULL,   Tipo.NULL,   Tipo.NULL, Tipo.NULL],
-    [Tipo.NULL,   Tipo.NULL,   Tipo.NULL,   Tipo.NULL, Tipo.NULL],
-    [Tipo.NULL,   Tipo.NULL,   Tipo.NULL,   Tipo.NULL, Tipo.NULL],
-]

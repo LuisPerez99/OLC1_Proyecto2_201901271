@@ -378,9 +378,9 @@ ARITMETICAS :
     EXPRESION TK_MENOS EXPRESION { $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '-', $3); } |
     EXPRESION TK_MULTIPLICACION EXPRESION { $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '*', $3); } |
     EXPRESION TK_DIVISION EXPRESION {  $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '/', $3); } |
-    EXPRESION TK_POTENCIA EXPRESION |
-    EXPRESION TK_MODULO EXPRESION   |
-    TK_MENOS EXPRESION %prec TK_NEGACIONUNARIA  ;
+    EXPRESION TK_POTENCIA EXPRESION { $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '^', $3); } |
+    EXPRESION TK_MODULO EXPRESION   { $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '%', $3); } |
+    TK_MENOS EXPRESION %prec TK_NEGACIONUNARIA  { $$ = new Aritmetica(@1.first_line, @1.first_column, undefined, $1, $2); } ;
 
 MINUSCULA :
     PR_MINUSCULA TK_PARIZQ EXPRESION TK_PARDER;
