@@ -21,6 +21,12 @@ export class Aritmetica extends Expresion {
         switch(this.signo) {
             case '+':
                 return this.suma(entorno);
+            case '-':
+                return this.resta(entorno);
+            case '*':
+                return this.multiplicacion(entorno);
+            case '/':
+                return this.division(entorno);
             default:
                 throw new Error(`Error: Operador '${this.signo}' no reconocido.`);
         }
@@ -71,6 +77,50 @@ export class Aritmetica extends Expresion {
                 console.log(`Tipo de resultado: ${this.tipo}`);
                 console.log(`Resultado: ${Number(valor1.valor) - Number(valor2.valor)}`);
                 return {valor: Number(valor1.valor) - Number(valor2.valor), tipo: this.tipo};
+            }
+        }
+        return {valor: valor1.valor && valor2.valor, tipo: this.tipo};
+    }
+
+    multiplicacion (entorno: Entorno): TipoRetorno {
+        const valor1: TipoRetorno = this.exp1.ejecutar(entorno);
+        const valor2: TipoRetorno = this.exp2.ejecutar(entorno);
+        this.tipo = multiplicacion[valor1.tipo][valor2.tipo];
+
+        if (this.tipo !== Tipo.NULL) {
+            if (this.tipo === Tipo.ENTERO) {
+                console.log(`Multiplicacion de enteros: ${valor1.valor} * ${valor2.valor}`);
+                console.log(`Tipo de resultado: ${this.tipo}`);
+                console.log(`Resultado: ${Number(valor1.valor) * Number(valor2.valor)}`);
+                return {valor: Number(valor1.valor) * Number(valor2.valor), tipo: this.tipo};
+            }
+            if (this.tipo === Tipo.DECIMAL) {
+                console.log(`Multiplicacion de enteros: ${valor1.valor} * ${valor2.valor}`);
+                console.log(`Tipo de resultado: ${this.tipo}`);
+                console.log(`Resultado: ${Number(valor1.valor) * Number(valor2.valor)}`);
+                return {valor: Number(valor1.valor) * Number(valor2.valor), tipo: this.tipo};
+            }
+        }
+        return {valor: valor1.valor && valor2.valor, tipo: this.tipo};
+    }
+
+    division (entorno: Entorno): TipoRetorno {
+        const valor1: TipoRetorno = this.exp1.ejecutar(entorno);
+        const valor2: TipoRetorno = this.exp2.ejecutar(entorno);
+        this.tipo = division[valor1.tipo][valor2.tipo];
+
+        if (this.tipo !== Tipo.NULL) {
+            if (this.tipo === Tipo.ENTERO) {
+                console.log(`Division de enteros: ${valor1.valor} / ${valor2.valor}`);
+                console.log(`Tipo de resultado: ${this.tipo}`);
+                console.log(`Resultado: ${Number(valor1.valor) / Number(valor2.valor)}`);
+                return {valor: Number(valor1.valor) / Number(valor2.valor), tipo: this.tipo};
+            }
+            if (this.tipo === Tipo.DECIMAL) {
+                console.log(`Division de enteros: ${valor1.valor} / ${valor2.valor}`);
+                console.log(`Tipo de resultado: ${this.tipo}`);
+                console.log(`Resultado: ${Number(valor1.valor) / Number(valor2.valor)}`);
+                return {valor: Number(valor1.valor) / Number(valor2.valor), tipo: this.tipo};
             }
         }
         return {valor: valor1.valor && valor2.valor, tipo: this.tipo};

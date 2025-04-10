@@ -375,9 +375,9 @@ EXPRESION :
 
 ARITMETICAS :
     EXPRESION TK_SUMA EXPRESION { $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '+', $3); } |
-    EXPRESION TK_MENOS EXPRESION |
-    EXPRESION TK_MULTIPLICACION EXPRESION |
-    EXPRESION TK_DIVISION EXPRESION |
+    EXPRESION TK_MENOS EXPRESION { $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '-', $3); } |
+    EXPRESION TK_MULTIPLICACION EXPRESION { $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '*', $3); } |
+    EXPRESION TK_DIVISION EXPRESION {  $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '/', $3); } |
     EXPRESION TK_POTENCIA EXPRESION |
     EXPRESION TK_MODULO EXPRESION   |
     TK_MENOS EXPRESION %prec TK_NEGACIONUNARIA  ;

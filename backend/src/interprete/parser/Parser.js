@@ -202,6 +202,15 @@ break;
 case 95:
  this.$ = new Aritmetica(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2], '+', $$[$0]); 
 break;
+case 96:
+ this.$ = new Aritmetica(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2], '-', $$[$0]); 
+break;
+case 97:
+ this.$ = new Aritmetica(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2], '*', $$[$0]); 
+break;
+case 98:
+  this.$ = new Aritmetica(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2], '/', $$[$0]); 
+break;
 case 121:
  this.$ = "verdadero"; 
 break;

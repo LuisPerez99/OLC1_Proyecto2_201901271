@@ -17,18 +17,18 @@ export const resta: Tipo[][] = [
 ]
 
 export const multiplicacion: Tipo[][] = [
-    [Tipo.ENTERO, Tipo.DECIMAL, Tipo.ENTERO, Tipo.NULL, Tipo.NULL],
-    [Tipo.DECIMAL, Tipo.DECIMAL, Tipo.DECIMAL, Tipo.NULL, Tipo.NULL],
-    [Tipo.ENTERO, Tipo.DECIMAL, Tipo.NULL,   Tipo.NULL, Tipo.NULL],
+    [Tipo.ENTERO, Tipo.DECIMAL, Tipo.NULL, Tipo.ENTERO, Tipo.NULL],
+    [Tipo.DECIMAL, Tipo.DECIMAL, Tipo.NULL, Tipo.DECIMAL, Tipo.NULL],
     [Tipo.NULL,   Tipo.NULL,   Tipo.NULL,   Tipo.NULL, Tipo.NULL],
+    [Tipo.ENTERO, Tipo.DECIMAL, Tipo.NULL,   Tipo.NULL, Tipo.NULL],
     [Tipo.NULL,   Tipo.NULL,   Tipo.NULL,   Tipo.NULL, Tipo.NULL],
 ]
 
 export const division: Tipo[][] = [
-    [Tipo.DECIMAL, Tipo.DECIMAL, Tipo.DECIMAL, Tipo.NULL, Tipo.NULL],
-    [Tipo.DECIMAL, Tipo.DECIMAL, Tipo.DECIMAL, Tipo.NULL, Tipo.NULL],
-    [Tipo.ENTERO, Tipo.DECIMAL, Tipo.NULL,   Tipo.NULL, Tipo.NULL],
+    [Tipo.DECIMAL, Tipo.DECIMAL, Tipo.NULL, Tipo.DECIMAL, Tipo.NULL],
+    [Tipo.DECIMAL, Tipo.DECIMAL, Tipo.NULL, Tipo.DECIMAL, Tipo.NULL],
     [Tipo.NULL,   Tipo.NULL,   Tipo.NULL,   Tipo.NULL, Tipo.NULL],
+    [Tipo.DECIMAL, Tipo.DECIMAL, Tipo.NULL,   Tipo.NULL, Tipo.NULL],
     [Tipo.NULL,   Tipo.NULL,   Tipo.NULL,   Tipo.NULL, Tipo.NULL],
 ]
 
