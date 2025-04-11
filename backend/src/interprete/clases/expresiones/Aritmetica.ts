@@ -29,6 +29,10 @@ export class Aritmetica extends Expresion {
                 return this.multiplicacion(entorno);
             case '/':
                 return this.division(entorno);
+            case '^':
+                return this.potencia(entorno);
+            case '%':
+                return this.modulo(entorno);
             default:
                 throw new Error(`Error: Operador '${this.signo}' no reconocido.`);
         }
@@ -139,5 +143,49 @@ export class Aritmetica extends Expresion {
             return {valor: -Number(valor1.valor), tipo: this.tipo};
         }
         return {valor: 'NULL', tipo: Tipo.NULL};
+    }
+
+    potencia (entorno: Entorno): TipoRetorno {
+        const valor1: TipoRetorno = this.exp1.ejecutar(entorno);
+        const valor2: TipoRetorno = this.exp2.ejecutar(entorno);
+        this.tipo = potencia[valor1.tipo][valor2.tipo];
+
+        if (this.tipo !== Tipo.NULL) {
+            if (this.tipo === Tipo.ENTERO) {
+                console.log(`Potencia de enteros: ${valor1.valor} ^ ${valor2.valor}`);
+                console.log(`Tipo de resultado: ${this.tipo}`);
+                console.log(`Resultado: ${Math.pow(Number(valor1.valor), Number(valor2.valor))}`);
+                return {valor: Math.pow(Number(valor1.valor), Number(valor2.valor)), tipo: this.tipo};
+            }
+            if (this.tipo === Tipo.DECIMAL) {
+                console.log(`Potencia de enteros: ${valor1.valor} ^ ${valor2.valor}`);
+                console.log(`Tipo de resultado: ${this.tipo}`);
+                console.log(`Resultado: ${Math.pow(Number(valor1.valor), Number(valor2.valor))}`);
+                return {valor: Math.pow(Number(valor1.valor), Number(valor2.valor)), tipo: this.tipo};
+            }
+        }
+        return {valor: valor1.valor && valor2.valor, tipo: this.tipo};
+    }
+
+    modulo (entorno: Entorno): TipoRetorno {
+        const valor1: TipoRetorno = this.exp1.ejecutar(entorno);
+        const valor2: TipoRetorno = this.exp2.ejecutar(entorno);
+        this.tipo = modulo[valor1.tipo][valor2.tipo];
+
+        if (this.tipo !== Tipo.NULL) {
+            if (this.tipo === Tipo.ENTERO) {
+                console.log(`Modulo de enteros: ${valor1.valor} % ${valor2.valor}`);
+                console.log(`Tipo de resultado: ${this.tipo}`);
+                console.log(`Resultado: ${Number(valor1.valor) % Number(valor2.valor)}`);
+                return {valor: Number(valor1.valor) % Number(valor2.valor), tipo: this.tipo};
+            }
+            if (this.tipo === Tipo.DECIMAL) {
+                console.log(`Modulo de enteros: ${valor1.valor} % ${valor2.valor}`);
+                console.log(`Tipo de resultado: ${this.tipo}`);
+                console.log(`Resultado: ${Number(valor1.valor) % Number(valor2.valor)}`);
+                return {valor: Number(valor1.valor) % Number(valor2.valor), tipo: this.tipo};
+            }
+        }
+        return {valor: valor1.valor && valor2.valor, tipo: this.tipo};
     }
 }
