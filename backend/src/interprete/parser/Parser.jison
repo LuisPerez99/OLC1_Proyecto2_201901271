@@ -131,7 +131,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { AccesoId } = require('../clases/expresiones/AccesoId');
     const { Lista } = require('../clases/expresiones/Lista');
     const { Aritmetica } = require('../clases/expresiones/Aritmetica');
-
+    const { Relacional } = require('../clases/expresiones/Relacional');
 %}
 
 %left 'TK_OR'
@@ -401,12 +401,12 @@ TIPODATO :
     PR_TIPO TK_PARIZQ EXPRESION TK_PARDER;
 
 RELACIONALES :
-    EXPRESION TK_IGUAL EXPRESION |
-    EXPRESION TK_DIFERENTE EXPRESION |
-    EXPRESION TK_MENOR EXPRESION |
-    EXPRESION TK_MENORIGUAL EXPRESION |
-    EXPRESION TK_MAYOR EXPRESION |
-    EXPRESION TK_MAYORIGUAL EXPRESION ;
+    EXPRESION TK_IGUAL EXPRESION { $$ = new Relacional(@1.first_line, @1.first_column, $1, $2, $3); }   |
+    EXPRESION TK_DIFERENTE EXPRESION { $$ = new Relacional(@1.first_line, @1.first_column, $1, $2, $3); }   |
+    EXPRESION TK_MENOR EXPRESION { $$ = new Relacional(@1.first_line, @1.first_column, $1, $2, $3); }   |
+    EXPRESION TK_MENORIGUAL EXPRESION { $$ = new Relacional(@1.first_line, @1.first_column, $1, $2, $3); }  |
+    EXPRESION TK_MAYOR EXPRESION { $$ = new Relacional(@1.first_line, @1.first_column, $1, $2, $3); }   |
+    EXPRESION TK_MAYORIGUAL EXPRESION {  $$ = new Relacional(@1.first_line, @1.first_column, $1, $2, $3); } ;
 
 LOGICOS :
     EXPRESION TK_OR EXPRESION |
