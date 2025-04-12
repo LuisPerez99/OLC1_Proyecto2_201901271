@@ -64,10 +64,10 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 
 '=='    { return 'TK_IGUAL'; }
 '!='    { return 'TK_DIFERENTE'; }
-'<'     { return 'TK_MENOR'; }
 '<='    { return 'TK_MENORIGUAL'; }
-'>'     { return 'TK_MAYOR'; }
 '>='    { return 'TK_MAYORIGUAL'; }
+'>'     { return 'TK_MAYOR'; }
+'<'     { return 'TK_MENOR'; }
 
 '||'    { return 'TK_OR'; }
 '&&'    { return 'TK_AND'; }
@@ -403,10 +403,10 @@ TIPODATO :
 RELACIONALES :
     EXPRESION TK_IGUAL EXPRESION { $$ = new Relacional(@1.first_line, @1.first_column, $1, $2, $3); }   |
     EXPRESION TK_DIFERENTE EXPRESION { $$ = new Relacional(@1.first_line, @1.first_column, $1, $2, $3); }   |
-    EXPRESION TK_MENORIGUAL EXPRESION { $$ = new Relacional(@1.first_line, @1.first_column, $1, $2, $3); }  |
-    EXPRESION TK_MAYORIGUAL EXPRESION {  $$ = new Relacional(@1.first_line, @1.first_column, $1, $2, $3); } |
     EXPRESION TK_MENOR EXPRESION { $$ = new Relacional(@1.first_line, @1.first_column, $1, $2, $3); }   |
-    EXPRESION TK_MAYOR EXPRESION { $$ = new Relacional(@1.first_line, @1.first_column, $1, $2, $3); }   ;
+    EXPRESION TK_MAYOR EXPRESION { $$ = new Relacional(@1.first_line, @1.first_column, $1, $2, $3); }   |
+    EXPRESION TK_MENORIGUAL EXPRESION { $$ = new Relacional(@1.first_line, @1.first_column, $1, $2, $3); }  |
+    EXPRESION TK_MAYORIGUAL EXPRESION {  $$ = new Relacional(@1.first_line, @1.first_column, $1, $2, $3); } ;
 
 LOGICOS :
     EXPRESION TK_OR EXPRESION |
