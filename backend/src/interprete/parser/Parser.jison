@@ -62,6 +62,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 '^' { return 'TK_POTENCIA'; }
 '%' { return 'TK_MODULO'; }
 
+
 '=='    { return 'TK_IGUAL'; }
 '!='    { return 'TK_DIFERENTE'; }
 '<='    { return 'TK_MENORIGUAL'; }
@@ -69,8 +70,8 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 '>'     { return 'TK_MAYOR'; }
 '<'     { return 'TK_MENOR'; }
 
-'||'    { return 'TK_OR'; }
 '&&'    { return 'TK_AND'; }
+'||'    { return 'TK_OR'; }
 '!'     { return 'TK_NOT'; }
 
 '(' { return 'TK_PARIZQ'; }
@@ -132,6 +133,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { Lista } = require('../clases/expresiones/Lista');
     const { Aritmetica } = require('../clases/expresiones/Aritmetica');
     const { Relacional } = require('../clases/expresiones/Relacional');
+    const { Logica } = require('../clases/expresiones/Logica');
 %}
 
 %left 'TK_OR'
@@ -409,9 +411,9 @@ RELACIONALES :
     EXPRESION TK_MAYORIGUAL EXPRESION {  $$ = new Relacional(@1.first_line, @1.first_column, $1, $2, $3); } ;
 
 LOGICOS :
-    EXPRESION TK_OR EXPRESION |
-    EXPRESION TK_AND EXPRESION |
-    TK_NOT EXPRESION ;
+    EXPRESION TK_AND EXPRESION { $$ = new Logica(@1.first_line, @1.first_column, $1, $2, $3); }  |
+    EXPRESION TK_OR EXPRESION { $$ = new Logica(@1.first_line, @1.first_column, $1, $2, $3); }  |
+    TK_NOT EXPRESION { $$ = new Logica(@1.first_line, @1.first_column, undefined, $1, $2); }  ;
 
 AGRUPACIONES :
     TK_PARIZQ EXPRESION TK_PARDER ;
