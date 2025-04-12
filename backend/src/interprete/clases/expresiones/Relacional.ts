@@ -21,11 +21,17 @@ export class Relacional extends Expresion {
     igual(entorno: Entorno): TipoRetorno {
         const valor1: TipoRetorno = this.exp1.ejecutar(entorno);
         const valor2: TipoRetorno = this.exp2.ejecutar(entorno);
+        this.tipo = Tipo.BOOLEANO;
 
-        if (valor1.tipo === valor2.tipo) {
-            return { valor: valor1.valor === valor2.valor, tipo: Tipo.BOOLEANO };
-        } else {
-            return { valor: false, tipo: Tipo.BOOLEANO };
+        if (valor1.tipo === Tipo.ENTERO || valor1.tipo === Tipo.DECIMAL || valor1.tipo === Tipo.CARACTER) {
+            if (valor2.tipo === Tipo.ENTERO || valor2.tipo === Tipo.DECIMAL || valor2.tipo === Tipo.CARACTER) {
+                return { valor: valor1.valor === valor2.valor, tipo: this.tipo };
+            }
         }
+
+        if (valor1.tipo === Tipo.CADENA && valor2.tipo === Tipo.CADENA) {
+            return { valor: valor1.valor.toString() === valor2.valor.toString(), tipo: this.tipo };
+        }
+        return { valor: 'NULL', tipo: Tipo.NULL };
     }
 }
