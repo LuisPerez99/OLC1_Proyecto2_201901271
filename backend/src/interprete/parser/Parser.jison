@@ -134,6 +134,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { Aritmetica } = require('../clases/expresiones/Aritmetica');
     const { Relacional } = require('../clases/expresiones/Relacional');
     const { Logica } = require('../clases/expresiones/Logica');
+    const { Casteo } = require('../clases/expresiones/Casteo');
 %}
 
 %left 'TK_OR'
@@ -423,7 +424,7 @@ LISTA :
     EXPRESION { $$ = [$1]; } ;
 
 CASTEO :
-    TK_PARIZQ TIPO TK_PARDER EXPRESION ;
+    TK_PARIZQ TIPO TK_PARDER EXPRESION { $$ = new Casteo(@1.first_line, @1.first_column, $2, $4); }  ;
 
 BOOLEANO :
     PR_VERDADERO { $$ = "verdadero"; } |

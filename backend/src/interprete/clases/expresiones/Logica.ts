@@ -28,10 +28,6 @@ export class Logica extends Expresion {
         this.tipo = Tipo.BOOLEANO;
 
         if (valor1.tipo === Tipo.BOOLEANO && valor2.tipo === Tipo.BOOLEANO) {
-            console.log('valor1:', valor1.valor);
-            console.log('valor2:', valor2.valor);
-            console.log('tipo:', this.tipo);
-            console.log('and:', valor1.valor && valor2.valor);
             return { valor: valor1.valor && valor2.valor, tipo: this.tipo };
         }
         return { valor: 'NULL', tipo: Tipo.NULL };
@@ -43,10 +39,6 @@ export class Logica extends Expresion {
         this.tipo = Tipo.BOOLEANO;
 
         if (valor1.tipo === Tipo.BOOLEANO && valor2.tipo === Tipo.BOOLEANO) {
-            console.log('valor1:', valor1.valor);
-            console.log('valor2:', valor2.valor);
-            console.log('tipo:', this.tipo);
-            console.log('or:', valor1.valor || valor2.valor);
             return { valor: valor1.valor || valor2.valor, tipo: this.tipo };
         }
         return { valor: 'NULL', tipo: Tipo.NULL };
@@ -57,9 +49,6 @@ export class Logica extends Expresion {
         this.tipo = Tipo.BOOLEANO;
 
         if (valor.tipo === Tipo.BOOLEANO) {
-            console.log('valor:', valor.valor);
-            console.log('tipo:', this.tipo);
-            console.log('not:', !valor.valor);
             return { valor: !valor.valor, tipo: this.tipo };
         }
         return { valor: 'NULL', tipo: Tipo.NULL };

@@ -5,5 +5,6 @@ export enum TipoExpresion {
     LOGICO,
     ACCESO_ID,
     FUNCION_NATIVA,
-    LISTA
+    LISTA,
+    CASTEO,
 }
