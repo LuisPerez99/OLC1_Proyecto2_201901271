@@ -127,10 +127,10 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 
     const { Declaracion } = require('../clases/instrucciones/Declaracion');
     const { Asignacion } = require('../clases/instrucciones/Asignacion');
+    const { DecLista } = require('../clases/instrucciones/DecLista');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
-    const { Lista } = require('../clases/expresiones/Lista');
     const { Aritmetica } = require('../clases/expresiones/Aritmetica');
     const { Relacional } = require('../clases/expresiones/Relacional');
     const { Logica } = require('../clases/expresiones/Logica');
@@ -263,7 +263,9 @@ LISTA_VARIABLES :
 
 
 DEC_LISTA :
-    PR_INGRESAR PR_LISTA TK_PARIZQ EXPRESION TK_COMA TK_PARDER TK_IDENTIFICADOR TK_ASIGN TK_PARIZQ EXPRESION TK_PARDER ;
+    PR_INGRESAR PR_LISTA TK_PARIZQ EXPRESION TK_COMA TIPO TK_PARDER TK_IDENTIFICADOR TK_ASIGN TK_PARIZQ EXPRESION TK_PARDER {
+        $$ = new DecLista(@1.first_line, @1.first_column, $4, $6, $8, $11);
+    }   ;
 
 SI :
     PR_SI EXPRESION PR_ENTONCES INSTRUCCIONES PR_FIN PR_SI |
