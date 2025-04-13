@@ -18,7 +18,7 @@ export const ejecutar = async (req: Request, res: Response) => {
         }
         var salida: string = getSalida();
         console.log("Salida:", salida);
-        res.send({ salida: entrada });
+        res.send({ salida: salida });
     } catch (error) {
         console.error("Error al ejecutar el código:", error);
         res.status(500).send({ error: "Error al ejecutar el código" });

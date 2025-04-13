@@ -47,6 +47,46 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 'verdadero'     { return 'PR_VERDADERO'; }
 'falso'         { return 'PR_FALSO'; }
 
+'imprimir'      { return 'PR_IMPRIMIR'; }
+'nl'            { return 'PR_NL'; }
+'de lo contrario'   { return 'PR_DELOC'; }
+
+'si'                { return 'PR_SI'; }
+'entonces'          { return 'PR_ENTONCES'; }
+'o si'              { return 'PR_OSI'; }
+'fin'               { return 'PR_FIN'; }
+
+'segun'             { return 'PR_SEGUN'; }
+'hacer'             { return 'PR_HACER'; }
+'en caso de ser'    { return 'PR_ENCASO'; }
+'detener'           { return 'PR_DETENER'; }
+
+'para'          { return 'PR_PARA'; }
+'hasta'         { return 'PR_HASTA'; }
+'incremento'    { return 'PR_INCREMENTO'; }
+'decremento'    { return 'PR_DECREMENTO'; }
+
+'mientras'  { return 'PR_MIENTRAS'; }
+'repetir'   { return 'PR_REPETIR'; }
+'hasta que' { return 'PR_HASTAQUE'; }
+
+'detener'   { return 'PR_DETENER'; }
+'continuar' { return 'PR_CONTINUAR'; }
+'retornar'  { return 'PR_RETORNAR'; }
+
+'funcion'       { return 'PR_FUNCION'; }
+'parametros'    { return 'PR_PARAMETROS'; }
+'procedimiento' { return 'PR_PROCEDIMIENTO'; }
+'ejecutar'      { return 'PR_EJECUTAR'; }
+'objeto'        { return 'PR_OBJETO'; }
+'metodo'        { return 'PR_METODO'; }
+'minuscula'     { return 'PR_MINUSCULA'; }
+'mayuscula'     { return 'PR_MAYUSCULA'; }
+'longitud'      { return 'PR_LONGITUD'; }
+'truncar'       { return 'PR_TRUNCAR'; }
+'redondear'     { return 'PR_REDONDEAR'; }
+'Tipo'          { return 'PR_TIPO'; }
+
 {IDENTIFICADOR} { return 'TK_IDENTIFICADOR'; }
 {CADENA}        { yytext = yytext.substr(1,yyleng - 2); return 'TK_CADENA'; }
 {CARACTER}      { yytext = yytext.substr(1,yyleng - 2); return 'TK_CARACTER'; }
@@ -79,44 +119,6 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 ',' { return 'TK_COMA'; }
 '.' { return 'TK_PUNTO'; }
 
-'si'                { return 'PR_SI'; }
-'entonces'          { return 'PR_ENTONCES'; }
-'de lo contrario'   { return 'PR_DELOC'; }
-'o si'              { return 'PR_OSI'; }
-'fin'               { return 'PR_FIN'; }
-
-'segun'             { return 'PR_SEGUN'; }
-'hacer'             { return 'PR_HACER'; }
-'en caso de ser'    { return 'PR_ENCASO'; }
-'detener'           { return 'PR_DETENER'; }
-
-'para'          { return 'PR_PARA'; }
-'hasta'         { return 'PR_HASTA'; }
-'incremento'    { return 'PR_INCREMENTO'; }
-'decremento'    { return 'PR_DECREMENTO'; }
-
-'mientras'  { return 'PR_MIENTRAS'; }
-'repetir'   { return 'PR_REPETIR'; }
-'hasta que' { return 'PR_HASTAQUE'; }
-
-'detener'   { return 'PR_DETENER'; }
-'continuar' { return 'PR_CONTINUAR'; }
-'retornar'  { return 'PR_RETORNAR'; }
-
-'funcion'       { return 'PR_FUNCION'; }
-'parametros'    { return 'PR_PARAMETROS'; }
-'procedimiento' { return 'PR_PROCEDIMIENTO'; }
-'ejecutar'      { return 'PR_EJECUTAR'; }
-'objeto'        { return 'PR_OBJETO'; }
-'metodo'        { return 'PR_METODO'; }
-'imprimir'      { return 'PR_IMPRIMIR'; }
-'nl'            { return 'PR_NL'; }
-'minuscula'     { return 'PR_MINUSCULA'; }
-'mayuscula'     { return 'PR_MAYUSCULA'; }
-'longitud'      { return 'PR_LONGITUD'; }
-'truncar'       { return 'PR_TRUNCAR'; }
-'redondear'     { return 'PR_REDONDEAR'; }
-'Tipo'          { return 'PR_TIPO'; }
 .               { errores.push(new Error(`Caracter no reconocido ${yytext}`, TipoError.LEXICO, yylloc.first_line, yylloc.first_column)); }
 <<EOF>>         { return 'EOF'; }
 
@@ -128,6 +130,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { Declaracion } = require('../clases/instrucciones/Declaracion');
     const { Asignacion } = require('../clases/instrucciones/Asignacion');
     const { DecLista } = require('../clases/instrucciones/DecLista');
+    const { Imprimir } = require('../clases/instrucciones/Imprimir');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
@@ -180,7 +183,6 @@ INSTRUCCION :
     METODO_OBJ          { $$ = $1; }   |
     IMPRIMIR            { $$ = $1; }   |
     DEC_LISTA           { $$ = $1; }   |
-    EXPRESION           { $$ = $1; }   |
     error               { 
         console.log("Error de sintaxis en la línea: ", this._$.first_line, "columna: ", this._$.first_column, "no se esperaba: ", yytext);
         errores.push(new Error(`No se esperaba ${yytext}`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column)); 
@@ -339,8 +341,8 @@ ACCESO_OBJ :
     TK_EJECUTAR TK_IDENTIFICADOR TK_PUNTO TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER ;
 
 IMPRIMIR :
-    PR_IMPRIMIR EXPRESION |
-    PR_IMPRIMIR PR_NL EXPRESION ;
+    PR_IMPRIMIR EXPRESION { $$ = new Imprimir(@1.first_line, @1.first_column, $2, false); }   |
+    PR_IMPRIMIR PR_NL EXPRESION { $$ = new Imprimir(@1.first_line, @1.first_column, $3, true); }   |;
 
 
 LISTA_PARAMETROS :
@@ -373,7 +375,7 @@ EXPRESION :
     TK_CARACTER                     { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.CARACTER); }   |
     TK_DECIMAL                      { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.DECIMAL); }    |
     TK_ENTERO                       { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.ENTERO); }     |
-    TK_PARIZQ EXPRESION TK_PARIZQ   { $$ = $2; }   ;
+    TK_PARIZQ EXPRESION TK_PARDER   { $$ = $2; }   ;
 
 ARITMETICAS :
     EXPRESION TK_SUMA EXPRESION { $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '+', $3); } |

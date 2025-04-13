@@ -35,17 +35,18 @@ export class Relacional extends Expresion {
 
         if (valor1.tipo === Tipo.ENTERO || valor1.tipo === Tipo.DECIMAL || valor1.tipo === Tipo.CARACTER) {
             if (valor2.tipo === Tipo.ENTERO || valor2.tipo === Tipo.DECIMAL || valor2.tipo === Tipo.CARACTER) {
-                console.log('Comparando:', valor1.valor, '==', valor2.valor);
-                console.log('Resultado:', valor1.valor === valor2.valor);
                 return { valor: valor1.valor === valor2.valor, tipo: this.tipo };
             }
         }
 
         if (valor1.tipo === Tipo.CADENA && valor2.tipo === Tipo.CADENA) {
-            console.log('Comparando:', valor1.valor, '==', valor2.valor);
-            console.log('Resultado:', valor1.valor.toString() === valor2.valor.toString());
             return { valor: valor1.valor.toString() === valor2.valor.toString(), tipo: this.tipo };
         }
+
+        if (valor1.tipo === Tipo.BOOLEANO && valor2.tipo === Tipo.BOOLEANO) {
+            return { valor: valor1.valor === valor2.valor, tipo: this.tipo };
+        }
+
         return { valor: 'NULL', tipo: Tipo.NULL };
     }
 
@@ -56,15 +57,14 @@ export class Relacional extends Expresion {
 
         if (valor1.tipo === Tipo.ENTERO || valor1.tipo === Tipo.DECIMAL || valor1.tipo === Tipo.CARACTER) {
             if (valor2.tipo === Tipo.ENTERO || valor2.tipo === Tipo.DECIMAL || valor2.tipo === Tipo.CARACTER) {
-                console.log('Comparando:', valor1.valor, '!=', valor2.valor);
-                console.log('Resultado:', valor1.valor !== valor2.valor);
                 return { valor: valor1.valor !== valor2.valor, tipo: this.tipo };
             }
         }
         if (valor1.tipo === Tipo.CADENA && valor2.tipo === Tipo.CADENA) {
-            console.log('Comparando:', valor1.valor, '!=', valor2.valor);
-            console.log('Resultado:', valor1.valor.toString() !== valor2.valor.toString());
             return { valor: valor1.valor.toString() !== valor2.valor.toString(), tipo: this.tipo };
+        }
+        if (valor1.tipo === Tipo.BOOLEANO && valor2.tipo === Tipo.BOOLEANO) {
+            return { valor: valor1.valor !== valor2.valor, tipo: this.tipo };
         }
         return { valor: 'NULL', tipo: Tipo.NULL };
     }
@@ -76,17 +76,17 @@ export class Relacional extends Expresion {
 
         if (valor1.tipo === Tipo.ENTERO || valor1.tipo === Tipo.DECIMAL || valor1.tipo === Tipo.CARACTER) {
             if (valor2.tipo === Tipo.ENTERO || valor2.tipo === Tipo.DECIMAL || valor2.tipo === Tipo.CARACTER) {
-                console.log('Comparando:', valor1.valor, '<=', valor2.valor);
-                console.log('Resultado:', valor1.valor <= valor2.valor);
                 return { valor: valor1.valor <= valor2.valor, tipo: this.tipo };
             }
         }
 
         if (valor1.tipo === Tipo.CADENA && valor2.tipo === Tipo.CADENA) {
-            console.log('Comparando:', valor1.valor, '<=', valor2.valor);
-            console.log('Resultado:', valor1.valor.toString() <= valor2.valor.toString());
             return { valor: valor1.valor.toString() <= valor2.valor.toString(), tipo: this.tipo };
         }
+        if (valor1.tipo === Tipo.BOOLEANO && valor2.tipo === Tipo.BOOLEANO) {
+            return { valor: valor1.valor <= valor2.valor, tipo: this.tipo };
+        }
+
         return { valor: 'NULL', tipo: Tipo.NULL };
     }
 
@@ -97,14 +97,15 @@ export class Relacional extends Expresion {
 
         if (valor1.tipo === Tipo.ENTERO || valor1.tipo === Tipo.DECIMAL || valor1.tipo === Tipo.CARACTER) {
             if (valor2.tipo === Tipo.ENTERO || valor2.tipo === Tipo.DECIMAL || valor2.tipo === Tipo.CARACTER) {
-                console.log('Comparando:', valor1.valor, '>=', valor2.valor);
-                console.log('Resultado:', valor1.valor >= valor2.valor);
                 return { valor: valor1.valor >= valor2.valor, tipo: this.tipo };
             }
         }
 
         if (valor1.tipo === Tipo.CADENA && valor2.tipo === Tipo.CADENA) {
             return { valor: valor1.valor.toString() >= valor2.valor.toString(), tipo: this.tipo };
+        }
+        if (valor1.tipo === Tipo.BOOLEANO && valor2.tipo === Tipo.BOOLEANO) {
+            return { valor: valor1.valor >= valor2.valor, tipo: this.tipo };
         }
         return { valor: 'NULL', tipo: Tipo.NULL };
     }
@@ -116,16 +117,16 @@ export class Relacional extends Expresion {
 
         if (valor1.tipo === Tipo.ENTERO || valor1.tipo === Tipo.DECIMAL || valor1.tipo === Tipo.CARACTER) {
             if (valor2.tipo === Tipo.ENTERO || valor2.tipo === Tipo.DECIMAL || valor2.tipo === Tipo.CARACTER) {
-                console.log('Comparando:', valor1.valor, '>', valor2.valor);
-                console.log('Resultado:', valor1.valor > valor2.valor);
                 return { valor: valor1.valor > valor2.valor, tipo: this.tipo };
             }
         }
 
         if (valor1.tipo === Tipo.CADENA && valor2.tipo === Tipo.CADENA) {
-            console.log('Comparando:', valor1.valor, '>', valor2.valor);
-            console.log('Resultado:', valor1.valor.toString() > valor2.valor.toString());
             return { valor: valor1.valor.toString() > valor2.valor.toString(), tipo: this.tipo };
+        }
+
+        if (valor1.tipo === Tipo.BOOLEANO && valor2.tipo === Tipo.BOOLEANO) {
+            return { valor: valor1.valor > valor2.valor, tipo: this.tipo };
         }
         return { valor: 'NULL', tipo: Tipo.NULL };
     }
@@ -137,16 +138,16 @@ export class Relacional extends Expresion {
 
         if (valor1.tipo === Tipo.ENTERO || valor1.tipo === Tipo.DECIMAL || valor1.tipo === Tipo.CARACTER) {
             if (valor2.tipo === Tipo.ENTERO || valor2.tipo === Tipo.DECIMAL || valor2.tipo === Tipo.CARACTER) {
-                console.log('Comparando:', valor1.valor, '<', valor2.valor);
-                console.log('Resultado:', valor1.valor < valor2.valor);
                 return { valor: valor1.valor < valor2.valor, tipo: this.tipo };
             }
         }
 
         if (valor1.tipo === Tipo.CADENA && valor2.tipo === Tipo.CADENA) {
-            console.log('Comparando:', valor1.valor, '<', valor2.valor);
-            console.log('Resultado:', valor1.valor.toString() < valor2.valor.toString());
             return { valor: valor1.valor.toString() < valor2.valor.toString(), tipo: this.tipo };
+        }
+
+        if (valor1.tipo === Tipo.BOOLEANO && valor2.tipo === Tipo.BOOLEANO) {
+            return { valor: valor1.valor < valor2.valor, tipo: this.tipo };
         }
         return { valor: 'NULL', tipo: Tipo.NULL };
     }
