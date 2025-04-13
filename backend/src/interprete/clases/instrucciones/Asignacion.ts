@@ -2,8 +2,6 @@ import { Instruccion } from "../abstractas/Instruccion";
 import { Entorno } from "../entorno/Entorno";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
-import { Primitivo } from "../expresiones/Primitivo";
-import { Lista } from "../expresiones/Lista";
 import { Expresion } from "../abstractas/Expresion";
 
 export class Asignacion extends Instruccion {
