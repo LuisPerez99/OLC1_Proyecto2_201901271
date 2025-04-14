@@ -51,6 +51,7 @@ export class Aritmetica extends Expresion {
                 return {valor: Number(valor1.valor) + Number(valor2.valor), tipo: this.tipo};
             }
             if (this.tipo === Tipo.CADENA) {
+                console.log('Tipo: ' + this.tipo);
                 return {valor: String(valor1.valor) + String(valor2.valor), tipo: this.tipo};
             }
         }
