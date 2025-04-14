@@ -355,7 +355,6 @@ PARAMETRO :
 
 
 EXPRESION :
-    TK_IDENTIFICADOR                { $$ = new AccesoId(@1.first_line, @1.first_column, $1); }                   |
     ARITMETICAS                     { $$ = $1; }   |
     RELACIONALES                    { $$ = $1; }   |
     LOGICOS                         { $$ = $1; }   |
@@ -369,6 +368,7 @@ EXPRESION :
     TRUNCAR                         { $$ = $1; }   |
     REDONDEAR                       { $$ = $1; }   |
     TIPODATO                        { $$ = $1; }   |
+    TK_IDENTIFICADOR                { $$ = new AccesoId(@1.first_line, @1.first_column, $1); }                   |
     PR_VERDADERO                    { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.BOOLEANO); }   |
     PR_FALSO                        { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.BOOLEANO); }   |
     TK_CADENA                       { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.CADENA); }     |
@@ -378,7 +378,7 @@ EXPRESION :
     TK_PARIZQ EXPRESION TK_PARDER   { $$ = $2; }   ;
 
 ARITMETICAS :
-    EXPRESION TK_SUMA EXPRESION { console.log('Suma:', $1, '+', $3) $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '+', $3); } |
+    EXPRESION TK_SUMA EXPRESION { $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '+', $3); } |
     EXPRESION TK_MENOS EXPRESION { $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '-', $3); } |
     EXPRESION TK_MULTIPLICACION EXPRESION { $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '*', $3); } |
     EXPRESION TK_DIVISION EXPRESION {  $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '/', $3); } |
