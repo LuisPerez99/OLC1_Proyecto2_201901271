@@ -8,7 +8,7 @@ export class Entorno {
 
     constructor(private anterior: Entorno | null, public nombre: string) {}
 
-    public guardarVariable(id: string, valor: any, tipo: Tipo, linea: number, columna: number) {
+    public guardarVariable(id: string, valor: any, tipo: Tipo) {
         let entorno: Entorno = this;
         if (!entorno.listaId.has(id)) {
             entorno.listaId.set(id, new Simbolo(valor, id, tipo));

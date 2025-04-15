@@ -371,7 +371,7 @@ EXPRESION :
     TK_IDENTIFICADOR                { $$ = new AccesoId(@1.first_line, @1.first_column, $1); }                   |
     PR_VERDADERO                    { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.BOOLEANO); }   |
     PR_FALSO                        { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.BOOLEANO); }   |
-    TK_CADENA                       { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.CADENA); }     |
+    TK_CADENA                       { $$ = new Primitivo(@1.first_line, @1.first_1column, $1, Tipo.CADENA); }     |
     TK_CARACTER                     { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.CARACTER); }   |
     TK_DECIMAL                      { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.DECIMAL); }    |
     TK_ENTERO                       { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.ENTERO); }     |

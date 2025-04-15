@@ -199,7 +199,7 @@ case 86: case 87:
  this.$ = new Primitivo(_$[$0].first_line, _$[$0].first_column, $$[$0], Tipo.BOOLEANO); 
 break;
 case 88:
- this.$ = new Primitivo(_$[$0].first_line, _$[$0].first_column, $$[$0], Tipo.CADENA); 
+ this.$ = new Primitivo(_$[$0].first_line, _$[$0].first_1column, $$[$0], Tipo.CADENA); 
 break;
 case 89:
  this.$ = new Primitivo(_$[$0].first_line, _$[$0].first_column, $$[$0], Tipo.CARACTER); 
