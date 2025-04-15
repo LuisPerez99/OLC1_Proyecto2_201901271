@@ -13,7 +13,7 @@ export class Declaracion extends Instruccion {
         if (typeof this.id === 'string' && typeof this.tipo === 'number' && this.valor) {
             const valor: TipoRetorno = this.valor?.ejecutar(entorno);
             if (valor.tipo === this.tipo) {
-                entorno.guardarVariable(this.id, valor.valor, this.tipo, this.linea, this.columna);
+                entorno.guardarVariable(this.id, valor.valor, this.tipo);
             } else {
                 
             }
@@ -24,7 +24,7 @@ export class Declaracion extends Instruccion {
             if (this.id.length === listaValores.length) {
                 for (let i = 0; i < this.id.length; i++) {
                     if (listaValores[i].tipo === this.tipo) {
-                        entorno.guardarVariable(this.id[i], listaValores[i].valor, this.tipo, this.linea, this.columna);
+                        entorno.guardarVariable(this.id[i], listaValores[i].valor, this.tipo);
                     }
                 }
             }

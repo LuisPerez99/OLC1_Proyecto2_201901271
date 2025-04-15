@@ -47,7 +47,7 @@ export class DecLista extends Instruccion {
                 }
             }
         }
-        entorno.guardarVariable(this.id, lista, this.tipo, this.linea, this.columna);
+        entorno.guardarVariable(this.id, lista, this.tipo);
         if (dimensiones.valor == 2) {
             const lista: TipoRetorno[][] = entorno.getVariable(this.id)?.getValor();
             for (let i = 0; i < lista.length; i++) {
