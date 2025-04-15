@@ -3,6 +3,7 @@ import { Simbolo } from "../entorno/Simbolo";
 import { Entorno } from "../entorno/Entorno";
 import { TipoExpresion } from "../../utilidades/TipoExpresion";
 import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
+import { isMap } from "util/types";
 
 export class AccesoId extends Expresion {
     constructor(linea: number, columna: number, public id: string) {
@@ -11,7 +12,6 @@ export class AccesoId extends Expresion {
 
     public ejecutar(entorno: Entorno): TipoRetorno {
         const valor: Simbolo | null = entorno.getVariable(this.id);
-
         if (valor) {
             return { valor: valor.valor, tipo: valor.tipo };
         }
