@@ -13,7 +13,6 @@ export class DecLista extends Instruccion {
     public ejecutar(entorno: Entorno): any {
         const dimensiones: TipoRetorno = this.dimensiones.ejecutar(entorno);
         const lista: any | [][] | [][][] = [];
-        console.log('tipo:', this.tipo);
         
         if (this.expresiones !== null && Array.isArray(this.expresiones)) {
             if (dimensiones.valor === 1) {
@@ -50,20 +49,10 @@ export class DecLista extends Instruccion {
         entorno.guardarVariable(this.id, lista, this.tipo);
         if (dimensiones.valor == 2) {
             const lista: TipoRetorno[][] = entorno.getVariable(this.id)?.getValor();
-            for (let i = 0; i < lista.length; i++) {
-                for (let j = 0; j < lista[i].length; j++) {
-                    console.log(`contenido de la lista ${this.id}[${i}][${j}]:`, lista[i][j].valor);
-                }
-            }
-        }else if (dimensiones.valor === 3) {
+            console.log(`contenido de la lista ${this.id}:`, JSON.stringify(lista));
+        } else if (dimensiones.valor === 3) {
             const lista: TipoRetorno[][][] = entorno.getVariable(this.id)?.getValor();
-            for (let i = 0; i < lista.length; i++) {
-                for (let j = 0; j < lista[i].length; j++) {
-                    for (let k = 0; k < lista[i][j].length; k++) {
-                        console.log(`contenido de la lista ${this.id}[${i}][${j}][${k}]:`, lista[i][j][k].valor);
-                    }
-                }
-            }
+            console.log(`contenido de la lista ${this.id}:`, JSON.stringify(lista));
         } else {
             console.log(`contenido de la lista ${this.id}:`, entorno.getVariable(this.id)?.getValor());
         }

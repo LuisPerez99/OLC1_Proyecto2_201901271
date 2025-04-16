@@ -131,6 +131,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { Asignacion } = require('../clases/instrucciones/Asignacion');
     const { DecLista } = require('../clases/instrucciones/DecLista');
     const { Imprimir } = require('../clases/instrucciones/Imprimir');
+    const { Si } = require('../clases/instrucciones/Si');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
@@ -272,7 +273,7 @@ DEC_LISTA :
     }   ;
 
 SI :
-    PR_SI EXPRESION PR_ENTONCES INSTRUCCIONES PR_FIN PR_SI |
+    PR_SI EXPRESION PR_ENTONCES INSTRUCCIONES PR_FIN PR_SI { $$ = new Si(@1.first_line, @1.first_column, $2, $4); }   |
     PR_SI EXPRESION PR_ENTONCES INSTRUCCIONES PR_DELOC INSTRUCCIONES PR_FIN PR_SI |
     PR_SI EXPRESION PR_ENTONCES INSTRUCCIONES PR_OSI EXPRESION PR_ENTONCES INSTRUCCIONES PR_DELOC INSTRUCCIONES PR_FIN PR_SI ;
 

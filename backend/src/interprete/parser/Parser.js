@@ -186,6 +186,9 @@ case 33:
         this.$ = new DecLista(_$[$0-11].first_line, _$[$0-11].first_column, $$[$0-8], $$[$0-6], $$[$0-4], $$[$0-1]);
     
 break;
+case 34:
+ this.$ = new Si(_$[$0-5].first_line, _$[$0-5].first_column, $$[$0-4], $$[$0-2]); 
+break;
 case 65:
  this.$ = new Imprimir(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0], false); 
 break;
@@ -199,7 +202,7 @@ case 86: case 87:
  this.$ = new Primitivo(_$[$0].first_line, _$[$0].first_column, $$[$0], Tipo.BOOLEANO); 
 break;
 case 88:
- this.$ = new Primitivo(_$[$0].first_line, _$[$0].first_column, $$[$0], Tipo.CADENA); 
+ this.$ = new Primitivo(_$[$0].first_line, _$[$0].first_1column, $$[$0], Tipo.CADENA); 
 break;
 case 89:
  this.$ = new Primitivo(_$[$0].first_line, _$[$0].first_column, $$[$0], Tipo.CARACTER); 
@@ -538,6 +541,7 @@ _handle_error:
     const { Asignacion } = require('../clases/instrucciones/Asignacion');
     const { DecLista } = require('../clases/instrucciones/DecLista');
     const { Imprimir } = require('../clases/instrucciones/Imprimir');
+    const { Si } = require('../clases/instrucciones/Si');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');

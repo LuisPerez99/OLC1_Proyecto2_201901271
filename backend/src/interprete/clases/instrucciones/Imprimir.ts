@@ -11,12 +11,20 @@ export class Imprimir extends Instruccion {
     public ejecutar(entorno: Entorno): any {
         if (this.isNl) {
             let valor = this.expresion ? this.expresion.ejecutar(entorno) : null;
-            entorno.setPrint(valor ? valor.valor + '\n' : '\n');
+            if (Array.isArray(valor?.valor)) {
+                entorno.setPrint(valor ? JSON.stringify(valor.valor) + '\n' : '')
+            } else {
+                entorno.setPrint(valor ? valor.valor + '\n' : '\n');
+            }
         }
 
         if (!this.isNl) {
             let valor = this.expresion ? this.expresion.ejecutar(entorno) : null;
-            entorno.setPrint(valor ? valor.valor : '');
+            if (Array.isArray(valor?.valor)) {
+                entorno.setPrint(valor ? JSON.stringify(valor.valor): '')
+            } else {
+                entorno.setPrint(valor ? valor.valor : '');
+            }
         }
     }
 }
