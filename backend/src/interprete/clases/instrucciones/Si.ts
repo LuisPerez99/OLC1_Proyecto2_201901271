@@ -2,10 +2,15 @@ import { Instruccion } from "../abstractas/Instruccion";
 import { Expresion } from "../abstractas/Expresion";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { Entorno } from "../entorno/Entorno";
-import { Tipo } from "../../utilidades/Tipo";
 
 export class Si extends Instruccion {
-    constructor(linea: number, columna: number, private condicion: Expresion, private instrucciones: Instruccion | Instruccion[], private delocontrario: Instruccion | null = null) {
+    constructor(
+        linea: number,
+        columna: number,
+        private condicion: Expresion,
+        private instrucciones: Instruccion | Instruccion[],
+        private delocontrario: Instruccion | null = null
+    ) {
         super(linea, columna, TipoInstruccion.SI)
     }
 

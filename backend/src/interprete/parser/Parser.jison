@@ -54,7 +54,6 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 'si'                { return 'PR_SI'; }
 'entonces'          { return 'PR_ENTONCES'; }
 'o si'              { return 'PR_OSI'; }
-'fin'               { return 'PR_FIN'; }
 
 'segun'             { return 'PR_SEGUN'; }
 'hacer'             { return 'PR_HACER'; }
@@ -86,6 +85,8 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 'truncar'       { return 'PR_TRUNCAR'; }
 'redondear'     { return 'PR_REDONDEAR'; }
 'Tipo'          { return 'PR_TIPO'; }
+
+'fin'               { return 'PR_FIN'; }
 
 {IDENTIFICADOR} { return 'TK_IDENTIFICADOR'; }
 {CADENA}        { yytext = yytext.substr(1,yyleng - 2); return 'TK_CADENA'; }
@@ -132,6 +133,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { DecLista } = require('../clases/instrucciones/DecLista');
     const { Imprimir } = require('../clases/instrucciones/Imprimir');
     const { Si } = require('../clases/instrucciones/Si');
+    const { SelMultiple } = require('../clases/instrucciones/SelMultiple');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
@@ -272,21 +274,37 @@ DEC_LISTA :
         $$ = new DecLista(@1.first_line, @1.first_column, $4, $6, $8, $11);
     }   ;
 
+SEL_MULTIPLE :
+    PR_SEGUN EXPRESION PR_HACER LISTA_CASOS PR_FIN PR_SEGUN {
+        console.log('4:', $4);
+        $$ = new SelMultiple(@1.first_line, @1.first_column, $2, $4, null);
+    }   ;
+
+LISTA_CASOS :
+    LISTA_CASOS CASO { $$ = $1; $$.push($2); } |
+    CASO { $$ = [$1]; } ;
+
+CASO :
+    PR_DELOC PR_ENTONCES INSTRUCCIONES {
+        console.log('caso deloc');
+        $$ = {
+            condicion: null,
+            instrucciones: $3
+        };
+    }   |
+    PR_ENCASO EXPRESION PR_ENTONCES INSTRUCCIONES {
+        console.log('caso');
+        $$ = {
+            condicion: $2,
+            instrucciones: $4
+        };
+    } ;
+
 SI :
     PR_DELOC INSTRUCCIONES { $$ = $2; }   |
     PR_OSI EXPRESION PR_ENTONCES INSTRUCCIONES SI { $$ = new Si(@1.first_line, @1.first_column, $2, $4, $5); }   |
     PR_SI EXPRESION PR_ENTONCES INSTRUCCIONES SI PR_FIN PR_SI{ $$ = new Si(@1.first_line, @1.first_column, $2, $4, $5); }   |
     PR_SI EXPRESION PR_ENTONCES INSTRUCCIONES PR_FIN PR_SI { $$ = new Si(@1.first_line, @1.first_column, $2, $4, null); }   ;
-
-SEL_MULTIPLE :
-    PR_SEGUN EXPRESION PR_HACER LISTA_CASOS PR_DELOC PR_ENTONCES INSTRUCCIONES PR_DETENER PR_FIN PR_SEGUN ;
-
-LISTA_CASOS :
-    LISTA_CASOS CASO |
-    CASO ;
-
-CASO :
-    PR_ENCASO EXPRESION PR_ENTONCES INSTRUCCIONES PR_DETENER;
 
 PARA :
     PR_PARA TK_IDENTIFICADOR PR_ASIGN EXPRESION PR_HASTA EXPRESION PR_CON PR_INCREMENTO INCREMENTO PR_HACER INSTRUCCIONES PR_FIN PR_PARA |
