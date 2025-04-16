@@ -95,7 +95,7 @@ break;
 case 4: case 32: case 36: case 124:
  this.$ = [$$[$0]]; 
 break;
-case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 76: case 77: case 78: case 79: case 80: case 81: case 82: case 83: case 84: case 85: case 86: case 87: case 88:
+case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 44: case 76: case 77: case 78: case 79: case 80: case 81: case 82: case 83: case 84: case 85: case 86: case 87: case 88:
  this.$ = $$[$0]; 
 break;
 case 24:
@@ -214,7 +214,7 @@ case 38:
     
 break;
 case 39:
- this.$ = new Si(_$[$0-6].first_line, _$[$0-6].first_column, $$[$0-5], $$[$0-3], $$[$0-1]); 
+ this.$ = new Si(_$[$0-6].first_line, _$[$0-6].first_column, $$[$0-5], $$[$0-3], $$[$0-2]); 
 break;
 case 40:
  this.$ = new Si(_$[$0-7].first_line, _$[$0-7].first_column, $$[$0-6], $$[$0-4], $$[$0-2]); 
@@ -227,9 +227,6 @@ case 42:
 break;
 case 43:
  this.$ = new Si(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-2], $$[$0], null); 
-break;
-case 44:
- this.$ = { condicion: null, instrucciones: $$[$0] }; 
 break;
 case 69:
  this.$ = new Imprimir(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0], false); 

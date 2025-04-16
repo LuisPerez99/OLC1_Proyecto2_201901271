@@ -301,13 +301,14 @@ CASO :
     } ;
 
 SI :
-    PR_SI EXPRESION PR_ENTONCES INSTRUCCIONES OSI PR_FIN PR_SI { $$ = new Si(@1.first_line, @1.first_column, $2, $4, $6); }   |
+    PR_SI EXPRESION PR_ENTONCES INSTRUCCIONES OSI PR_FIN PR_SI { $$ = new Si(@1.first_line, @1.first_column, $2, $4, $5); }   |
     PR_SI EXPRESION PR_ENTONCES INSTRUCCIONES PR_DELOC INSTRUCCIONES PR_FIN PR_SI{ $$ = new Si(@1.first_line, @1.first_column, $2, $4, $6); }   |
     PR_SI EXPRESION PR_ENTONCES INSTRUCCIONES PR_FIN PR_SI { $$ = new Si(@1.first_line, @1.first_column, $2, $4, null); }   ;
+
 OSI :
     PR_OSI EXPRESION PR_ENTONCES INSTRUCCIONES OSI { $$ = new Si(@1.first_line, @1.first_column, $2, $4, $5); }   |
     PR_OSI EXPRESION PR_ENTONCES INSTRUCCIONES { $$ = new Si(@1.first_line, @1.first_column, $2, $4, null); }   |
-    PR_DELOC INSTRUCCIONES { $$ = { condicion: null, instrucciones: $2 }; }   ;
+    PR_DELOC INSTRUCCIONES { $$ = $2; }   ;
 
 PARA :
     PR_PARA TK_IDENTIFICADOR PR_ASIGN EXPRESION PR_HASTA EXPRESION PR_CON PR_INCREMENTO INCREMENTO PR_HACER INSTRUCCIONES PR_FIN PR_PARA |
