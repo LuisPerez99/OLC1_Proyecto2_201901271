@@ -187,31 +187,16 @@ case 33:
     
 break;
 case 34:
-
-        console.log('4:', $$[$0-2]);
-        this.$ = new SelMultiple(_$[$0-5].first_line, _$[$0-5].first_column, $$[$0-4], $$[$0-2], null);
-    
+ this.$ = new SelMultiple(_$[$0-5].first_line, _$[$0-5].first_column, $$[$0-4], $$[$0-2], null); 
 break;
 case 35:
  this.$ = $$[$0-1]; this.$.push($$[$0]); 
 break;
 case 37:
-
-        console.log('caso deloc');
-        this.$ = {
-            condicion: null,
-            instrucciones: $$[$0]
-        };
-    
+ this.$ = {  condicion: null, instrucciones: $$[$0] }; 
 break;
 case 38:
-
-        console.log('caso');
-        this.$ = {
-            condicion: $$[$0-2],
-            instrucciones: $$[$0]
-        };
-    
+ this.$ = { condicion: $$[$0-2], instrucciones: $$[$0] }; 
 break;
 case 39:
  this.$ = new Si(_$[$0-6].first_line, _$[$0-6].first_column, $$[$0-5], $$[$0-3], $$[$0-2]); 

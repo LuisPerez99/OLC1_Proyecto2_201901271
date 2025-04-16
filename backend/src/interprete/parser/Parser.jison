@@ -275,30 +275,15 @@ DEC_LISTA :
     }   ;
 
 SEL_MULTIPLE :
-    PR_SEGUN EXPRESION PR_HACER LISTA_CASOS PR_FIN PR_SEGUN {
-        console.log('4:', $4);
-        $$ = new SelMultiple(@1.first_line, @1.first_column, $2, $4, null);
-    }   ;
+    PR_SEGUN EXPRESION PR_HACER LISTA_CASOS PR_FIN PR_SEGUN { $$ = new SelMultiple(@1.first_line, @1.first_column, $2, $4, null); }   ;
 
 LISTA_CASOS :
     LISTA_CASOS CASO { $$ = $1; $$.push($2); } |
     CASO { $$ = [$1]; } ;
 
 CASO :
-    PR_DELOC PR_ENTONCES INSTRUCCIONES {
-        console.log('caso deloc');
-        $$ = {
-            condicion: null,
-            instrucciones: $3
-        };
-    }   |
-    PR_ENCASO EXPRESION PR_ENTONCES INSTRUCCIONES {
-        console.log('caso');
-        $$ = {
-            condicion: $2,
-            instrucciones: $4
-        };
-    } ;
+    PR_DELOC PR_ENTONCES INSTRUCCIONES { $$ = {  condicion: null, instrucciones: $3 }; }   |
+    PR_ENCASO EXPRESION PR_ENTONCES INSTRUCCIONES { $$ = { condicion: $2, instrucciones: $4 }; } ;
 
 SI :
     PR_SI EXPRESION PR_ENTONCES INSTRUCCIONES OSI PR_FIN PR_SI { $$ = new Si(@1.first_line, @1.first_column, $2, $4, $5); }   |
