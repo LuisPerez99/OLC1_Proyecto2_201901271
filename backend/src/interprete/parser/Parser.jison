@@ -134,6 +134,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { Imprimir } = require('../clases/instrucciones/Imprimir');
     const { Si } = require('../clases/instrucciones/Si');
     const { SelMultiple } = require('../clases/instrucciones/SelMultiple');
+    const { Para } = require('../clases/instrucciones/Para');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
@@ -296,8 +297,15 @@ OSI :
     PR_DELOC INSTRUCCIONES { $$ = $2; }   ;
 
 PARA :
-    PR_PARA TK_IDENTIFICADOR PR_ASIGN EXPRESION PR_HASTA EXPRESION PR_CON PR_INCREMENTO INCREMENTO PR_HACER INSTRUCCIONES PR_FIN PR_PARA |
-    PR_PARA TK_IDENTIFICADOR PR_ASIGN EXPRESION PR_HASTA EXPRESION PR_CON PR_DECREMENTO DECREMENTO PR_HACER INSTRUCCIONES PR_FIN PR_PARA ; 
+    PR_PARA VALINICIAL PR_HASTA EXPRESION PR_CON PR_INCREMENTO INCREMENTO PR_HACER INSTRUCCIONES PR_FIN PR_PARA {
+        $$ = new Para(@1.first_line, @1.first_column, $2, $4, $7, $9);
+    }   |
+    PR_PARA VALINICIAL PR_HASTA EXPRESION PR_CON PR_DECREMENTO DECREMENTO PR_HACER INSTRUCCIONES PR_FIN PR_PARA {
+        $$ = new Para(@1.first_line, @1.first_column, $2, $4, $7, $9);
+    }   ;
+
+VALINICIAL :
+    TK_IDENTIFICADOR TK_ASIGN EXPRESION { $$ = { id: $1, exp: $2 }; }   ;
 
 MIENTRAS :
     PR_MIENTRAS EXPRESION PR_HACER INSTRUCCIONES PR_FIN PR_MIENTRAS |
@@ -313,7 +321,8 @@ CONTINUAR :
     PR_CONTINUAR ;
 
 RETORNO :
-    PR_RETORNAR EXPRESION ;
+    PR_RETORNAR EXPRESION |
+    PR_RETORNAR ;
 
 FUNCION :
     PR_FUNCION TK_IDENTIFICADOR TIPO INSTRUCCIONES PR_FIN PR_FUNCION |
