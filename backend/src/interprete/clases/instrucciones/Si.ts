@@ -15,7 +15,8 @@ export class Si extends Instruccion {
     }
 
     public ejecutar(entorno: Entorno) {
-        const instrucciones = Array.isArray(this.instrucciones) ? this.instrucciones : [this.instrucciones];
+        const instrucciones: Instruccion | Instruccion[] = Array.isArray(this.instrucciones) ? this.instrucciones : [this.instrucciones];
+        const entornoLocal: Entorno = new Entorno(entorno, 'Local');
         console.log(`Instrucciones: ${instrucciones}`);
         if (this.condicion !== undefined) {
             const condicion = this.condicion.ejecutar(entorno);
@@ -23,14 +24,14 @@ export class Si extends Instruccion {
             if (condicion.valor) {
                 for (const instruccion of instrucciones) {
                     console.log(`Ejecutando instrucción: ${instruccion}`);
-                    instruccion.ejecutar(entorno);
+                    instruccion.ejecutar(entornoLocal);
                 }
             } else {
                 if (this.delocontrario !== null) {
                     const instruccionesDelocontrario = Array.isArray(this.delocontrario) ? this.delocontrario : [this.delocontrario];
                     for (const instruccion of instruccionesDelocontrario) {
                         console.log(`Ejecutando instrucción de lo contrario: ${instruccion}`);
-                        instruccion.ejecutar(entorno);
+                        instruccion.ejecutar(entornoLocal);
                     }
                 }
             }

@@ -16,6 +16,7 @@ export class SelMultiple extends Instruccion {
 
     public ejecutar(entorno: Entorno) {
         const valor: TipoRetorno = this.valor.ejecutar(entorno);
+        const entornoLocal: Entorno = new Entorno(entorno, 'Local');
 
         for (const caso of this.casos) {
             if (caso.condicion) {
@@ -23,14 +24,14 @@ export class SelMultiple extends Instruccion {
                 
                 if (condicion.valor === valor.valor) {
                     for (const instruccion of caso.instrucciones) {
-                        instruccion.ejecutar(entorno);
+                        instruccion.ejecutar(entornoLocal);
                     }
                     return;
                 }
                 continue;
             }
             for (const instruccion of caso.instrucciones) {
-                instruccion.ejecutar(entorno);
+                instruccion.ejecutar(entornoLocal);
             }
         }
     }
