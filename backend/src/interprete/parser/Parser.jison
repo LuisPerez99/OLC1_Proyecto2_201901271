@@ -297,15 +297,14 @@ OSI :
     PR_DELOC INSTRUCCIONES { $$ = $2; }   ;
 
 PARA :
-    PR_PARA VALINICIAL PR_HASTA EXPRESION PR_CON PR_INCREMENTO INCREMENTO PR_HACER INSTRUCCIONES PR_FIN PR_PARA {
-        $$ = new Para(@1.first_line, @1.first_column, $2, $4, $7, $9);
+    PR_PARA TK_IDENTIFICADOR TK_ASIGN EXPRESION PR_HASTA EXPRESION PR_CON PR_INCREMENTO INCREMENTO PR_HACER INSTRUCCIONES PR_FIN PR_PARA {
+        const vInicial = new Declaracion(@1.first_line, @1.first_column, $2, Tipo.ENTERO, $4);
+        $$ = new Para(@1.first_line, @1.first_column, vInicial, $4, $7, $9);
     }   |
-    PR_PARA VALINICIAL PR_HASTA EXPRESION PR_CON PR_DECREMENTO DECREMENTO PR_HACER INSTRUCCIONES PR_FIN PR_PARA {
-        $$ = new Para(@1.first_line, @1.first_column, $2, $4, $7, $9);
+    PR_PARA TK_IDENTIFICADOR TK_ASIGN EXPRESION PR_HASTA EXPRESION PR_CON PR_DECREMENTO DECREMENTO PR_HACER INSTRUCCIONES PR_FIN PR_PARA {
+        const vInicial = new Declaracion(@1.first_line, @1.first_column, $2, Tipo.ENTERO, $4);
+        $$ = new Para(@1.first_line, @1.first_column, vInicial, $4, $7, $9);
     }   ;
-
-VALINICIAL :
-    TK_IDENTIFICADOR TK_ASIGN EXPRESION { $$ = { id: $1, exp: $2 }; }   ;
 
 MIENTRAS :
     PR_MIENTRAS EXPRESION PR_HACER INSTRUCCIONES PR_FIN PR_MIENTRAS |

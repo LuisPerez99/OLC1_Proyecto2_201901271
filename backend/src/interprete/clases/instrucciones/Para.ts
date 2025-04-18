@@ -6,15 +6,14 @@ import { Expresion } from "../abstractas/Expresion";
 import { Declaracion } from "./Declaracion";
 
 export class Para extends Instruccion {
-    constructor(linea: number, columna: number, private valInicial: any, private valFinal: Expresion, private incremento: Expresion, private instrucciones: Instruccion[]) {
+    constructor(linea: number, columna: number, private valInicial: Instruccion, private valFinal: Expresion, private incremento: Expresion, private instrucciones: Instruccion[]) {
         super(linea, columna, TipoInstruccion.PARA);
     }
 
     public ejecutar(entorno: Entorno) {
         const entornoLocal: Entorno = new Entorno(entorno, 'Local');
-        const decInicial: Instruccion = new Declaracion(this.linea, this.columna, this.valInicial.id, this.valInicial.tipo, this.valInicial.valor);
+        console.log(`valInicial: ${JSON.stringify(this.valInicial)}`);
         this.valInicial.ejecutar(entornoLocal);
-        console.log(`valor inicial: ${entornoLocal.getVariable}`);
-
+        console.log(`valor inicial: ${entorno}`);
     }
 }

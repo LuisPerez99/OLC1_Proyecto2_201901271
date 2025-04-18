@@ -13,7 +13,11 @@ export class Declaracion extends Instruccion {
         if (typeof this.id === 'string' && typeof this.tipo === 'number' && this.valor) {
             const valor: TipoRetorno = this.valor?.ejecutar(entorno);
             if (valor.tipo === this.tipo) {
+                console.log(valor.valor);
+                console.log(valor.tipo);
+                console.log(entorno.nombre);
                 entorno.guardarVariable(this.id, valor.valor, this.tipo);
+                console.log(entorno.getVariable(this.id)?.id);
             } else {
                 
             }
