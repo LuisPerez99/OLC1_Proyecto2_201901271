@@ -1,19 +1,23 @@
 import { Expresion } from "../abstractas/Expresion";
 import { Entorno } from "../entorno/Entorno";
 import { Tipo, TipoRetorno } from "../../utilidades/Tipo"
-import { TipoExpresion } from "../../utilidades/TipoExpresion";
+import { Instruccion } from "../abstractas/Instruccion";
+import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 
-export class Decremento extends Expresion {
+export class Decremento extends Instruccion {
     constructor(linea: number, columna: number, public exp: Expresion) {
-        super(linea, columna, TipoExpresion.PRIMITIVO);
+        super(linea, columna, TipoInstruccion.DECREMENTO);
     }
 
-    public ejecutar(entorno: Entorno): TipoRetorno {
+    public ejecutar(entorno: Entorno) {
         const valor: TipoRetorno = this.exp.ejecutar(entorno);
 
         if (valor.tipo === Tipo.ENTERO || valor.tipo === Tipo.DECIMAL) {
             const nuevoValor = Number(valor.valor) - 1;
-            return { valor: nuevoValor, tipo: valor.tipo };
+            if ('id' in this.exp && typeof this.exp.id === 'string') {
+                const id: string = this.exp.id;
+                entorno.setVariable(id, nuevoValor, valor.tipo);
+            }
         } else {
             throw new Error(`Error: No se puede incrementar el valor de tipo ${valor.tipo}`);
         }

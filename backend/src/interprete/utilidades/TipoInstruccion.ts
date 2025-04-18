@@ -18,5 +18,7 @@ export enum TipoInstruccion {
     METODO_OBJ,
     IMPRIMIR,
     DEC_LISTA,
+    INCREMENTO,
+    DECREMENTO,
 }
 

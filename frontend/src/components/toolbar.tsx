@@ -22,6 +22,11 @@ function ToolBar({ code, setCode, setSalida }: ToolBarProps) {
         if (!file) {
             return;
         }
+    
+        if (file.name.split('.').pop() !== 'ci') {
+            alert('Debe ser un archivo .ci');
+            return;
+        }
 
         const reader = new FileReader();
         reader.onload = async (e) => {
@@ -35,7 +40,7 @@ function ToolBar({ code, setCode, setSalida }: ToolBarProps) {
         const element = document.createElement('a');
         const file = new Blob([code], { type: 'text/plain' });
         element.href = URL.createObjectURL(file);
-        element.download = 'archivo.txt';
+        element.download = 'archivo.ci';
         document.body.appendChild(element);
         element.click();
     }

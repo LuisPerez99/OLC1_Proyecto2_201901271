@@ -41,9 +41,9 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 'booleano'  { return 'PR_BOOLEANO'; }
 'caracter'  { return 'PR_CARACTER'; }
 'cadena'    { return 'PR_CADENA'; }
+'Lista'     { return 'PR_LISTA'; }
 'inc'       { return 'PR_INC'; }
 'dec'       { return 'PR_DEC'; }
-'Lista'     { return 'PR_LISTA'; }
 'verdadero'     { return 'PR_VERDADERO'; }
 'falso'         { return 'PR_FALSO'; }
 
@@ -187,6 +187,8 @@ INSTRUCCION :
     METODO_OBJ          { $$ = $1; }   |
     IMPRIMIR            { $$ = $1; }   |
     DEC_LISTA           { $$ = $1; }   |
+    INCREMENTO          { $$ = $1; }   |
+    DECREMENTO          { $$ = $1; }   |
     error               { 
         console.log("Error de sintaxis en la línea: ", this._$.first_line, "columna: ", this._$.first_column, "no se esperaba: ", yytext);
         errores.push(new Error(`No se esperaba ${yytext}`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column)); 
@@ -370,13 +372,18 @@ PARAMETRO :
     TK_IDENTIFICADOR TIPO |
     TK_IDENTIFICADOR ;
 
+INCREMENTO :
+    PR_INC TK_PARIZQ EXPRESION TK_PARDER { $$ = new Incremento(@1.first_line, @1.first_column, $3); } |
+    TK_IDENTIFICADOR TK_SUMA TK_SUMA ;
+
+DECREMENTO :
+    PR_DEC TK_PARIZQ EXPRESION TK_PARDER { $$ = new Decremento(@1.first_line, @1.first_column, $3); } |
+    TK_IDENTIFICADOR TK_MENOS TK_MENOS ;
 
 EXPRESION :
     ARITMETICAS                     { $$ = $1; }   |
     RELACIONALES                    { $$ = $1; }   |
     LOGICOS                         { $$ = $1; }   |
-    INCREMENTO                      { $$ = $1; }   |
-    DECREMENTO                      { $$ = $1; }   |
     LISTA                           { $$ = $1; }   |
     CASTEO                          { $$ = $1; }   |
     MINUSCULA                       { $$ = $1; }   |
@@ -403,13 +410,6 @@ ARITMETICAS :
     EXPRESION TK_MODULO EXPRESION   { $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '%', $3); } |
     TK_MENOS EXPRESION %prec TK_NEGACIONUNARIA  { $$ = new Aritmetica(@1.first_line, @1.first_column, undefined, $1, $2); } ;
 
-INCREMENTO :
-    PR_INC TK_PARIZQ EXPRESION TK_PARDER { $$ = new Incremento(@1.first_line, @1.first_column, $3); } |
-    TK_IDENTIFICADOR TK_SUMA TK_SUMA ;
-
-DECREMENTO :
-    PR_DEC TK_PARIZQ EXPRESION TK_PARDER { $$ = new Decremento(@1.first_line, @1.first_column, $3); } |
-    TK_IDENTIFICADOR TK_MENOS TK_MENOS ;
 
 MINUSCULA :
     PR_MINUSCULA TK_PARIZQ EXPRESION TK_PARDER;
