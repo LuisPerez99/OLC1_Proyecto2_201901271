@@ -7,7 +7,7 @@ import { Declaracion } from "./Declaracion";
 import { Simbolo } from "../entorno/Simbolo";
 
 export class Para extends Instruccion {
-    constructor(linea: number, columna: number, private valInicial: Instruccion, private valFinal: Expresion, private incremento: Expresion, private instrucciones: Instruccion[]) {
+    constructor(linea: number, columna: number, private valInicial: Instruccion, private valFinal: Expresion, private incremento: Instruccion, private inc: boolean, private instrucciones: Instruccion[]) {
         super(linea, columna, TipoInstruccion.PARA);
     }
 
@@ -25,24 +25,48 @@ export class Para extends Instruccion {
 
         if (valInicial) {
             const valFinal: TipoRetorno = this.valFinal.ejecutar(entornoLocal);
-            const incremento: TipoRetorno = this.incremento.ejecutar(entornoLocal);
             let valor: number = valInicial.valor;
             let valorFinal: number = valFinal.valor;
-            let incrementoValor: number = incremento.valor;
             let tipo: Tipo = valFinal.tipo;
             
             console.log(`valor final: ${JSON.stringify(valFinal)}`);
-            console.log(`incremento: ${JSON.stringify(incremento)}`);
-            if (tipo === Tipo.ENTERO) {
-                while (valor <= valorFinal) {
-                    for (const instruccion of this.instrucciones) {
-                        const resultado: any = instruccion.ejecutar(entornoLocal);
-                    }
-                    valor += incrementoValor;
-                    entornoLocal.setVariable(id, valor, Tipo.ENTERO);
-                    console.log(`valor incrementado: ${valor}`);
-                }
+            console.log(`Instrucciones: ${JSON.stringify(this.instrucciones)}`);
+            if (this.inc) {
+                this.incrementar(tipo, valor, valorFinal, entornoLocal, id);
+            }
+
+            if (!this.inc) {
+                this.decrementar(tipo, valor, valorFinal, entornoLocal, id);
             }
         }
     }
+
+    incrementar(tipo: Tipo, valor: number, valorFinal: number, entorno: Entorno, id: string) {
+        if (tipo === Tipo.ENTERO && this.inc) {
+            while (valor <= valorFinal) {
+                for (const instruccion of this.instrucciones) {
+                    instruccion.ejecutar(entorno);
+                }
+                this.incremento.ejecutar(entorno);
+                valor = entorno.getVariable(id)?.valor;
+                entorno.setVariable(id, valor, Tipo.ENTERO);
+                console.log(`valor incrementado: ${entorno.getVariable(id)?.valor}`);
+            }
+        }
+    }
+
+    decrementar(tipo: Tipo, valor: number, valorFinal: number, entorno: Entorno, id: string) {
+        if (tipo === Tipo.ENTERO && !this.inc) {
+            while (valor >= valorFinal) {
+                for (const instruccion of this.instrucciones) {
+                    instruccion.ejecutar(entorno);
+                }
+                this.incremento.ejecutar(entorno);
+                valor = entorno.getVariable(id)?.valor;
+                entorno.setVariable(id, valor, Tipo.ENTERO);
+                console.log(`valor decrementado: ${entorno.getVariable(id)?.valor}`);
+            }
+        }
+    }
+
 }

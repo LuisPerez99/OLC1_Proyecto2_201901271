@@ -213,10 +213,16 @@ break;
 case 45:
  this.$ = new Si(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-2], $$[$0], null); 
 break;
-case 47: case 48:
+case 47:
 
-        const vInicial = new Declaracion(_$[$0-12].first_line, _$[$0-12].first_column, $$[$0-11], Tipo.ENTERO, $$[$0-9]);
-        this.$ = new Para(_$[$0-12].first_line, _$[$0-12].first_column, vInicial, $$[$0-9], $$[$0-6], $$[$0-4]);
+        let vInicial = new Declaracion(_$[$0-12].first_line, _$[$0-12].first_column, $$[$0-11], Tipo.ENTERO, $$[$0-9]);
+        this.$ = new Para(_$[$0-12].first_line, _$[$0-12].first_column, vInicial, $$[$0-7], $$[$0-4], true, $$[$0-2]);
+    
+break;
+case 48:
+
+        let vInicialDec = new Declaracion(_$[$0-12].first_line, _$[$0-12].first_column, $$[$0-11], Tipo.ENTERO, $$[$0-9]);
+        this.$ = new Para(_$[$0-12].first_line, _$[$0-12].first_column, vInicialDec, $$[$0-7], $$[$0-4], false, $$[$0-2]);
     
 break;
 case 72:
@@ -228,8 +234,20 @@ break;
 case 79:
  this.$ = new Incremento(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-1]); 
 break;
+case 80:
+ 
+        let idIncremento = new AccesoId(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2]);
+        this.$ = new Incremento(_$[$0-2].first_line, _$[$0-2].first_column, idIncremento);
+    
+break;
 case 81:
  this.$ = new Decremento(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-1]); 
+break;
+case 82:
+ 
+        let idDecremento = new AccesoId(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2]);
+        this.$ = new Decremento(_$[$0-2].first_line, _$[$0-2].first_column, idDecremento); 
+    
 break;
 case 94:
  this.$ = new AccesoId(_$[$0].first_line, _$[$0].first_column, $$[$0]); 

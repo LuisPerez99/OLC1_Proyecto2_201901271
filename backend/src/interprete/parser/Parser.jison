@@ -300,12 +300,12 @@ OSI :
 
 PARA :
     PR_PARA TK_IDENTIFICADOR TK_ASIGN EXPRESION PR_HASTA EXPRESION PR_CON PR_INCREMENTO INCREMENTO PR_HACER INSTRUCCIONES PR_FIN PR_PARA {
-        const vInicial = new Declaracion(@1.first_line, @1.first_column, $2, Tipo.ENTERO, $4);
-        $$ = new Para(@1.first_line, @1.first_column, vInicial, $4, $7, $9);
+        let vInicial = new Declaracion(@1.first_line, @1.first_column, $2, Tipo.ENTERO, $4);
+        $$ = new Para(@1.first_line, @1.first_column, vInicial, $6, $9, true, $11);
     }   |
     PR_PARA TK_IDENTIFICADOR TK_ASIGN EXPRESION PR_HASTA EXPRESION PR_CON PR_DECREMENTO DECREMENTO PR_HACER INSTRUCCIONES PR_FIN PR_PARA {
-        const vInicial = new Declaracion(@1.first_line, @1.first_column, $2, Tipo.ENTERO, $4);
-        $$ = new Para(@1.first_line, @1.first_column, vInicial, $4, $7, $9);
+        let vInicialDec = new Declaracion(@1.first_line, @1.first_column, $2, Tipo.ENTERO, $4);
+        $$ = new Para(@1.first_line, @1.first_column, vInicialDec, $6, $9, false, $11);
     }   ;
 
 MIENTRAS :
@@ -374,11 +374,17 @@ PARAMETRO :
 
 INCREMENTO :
     PR_INC TK_PARIZQ EXPRESION TK_PARDER { $$ = new Incremento(@1.first_line, @1.first_column, $3); } |
-    TK_IDENTIFICADOR TK_SUMA TK_SUMA ;
+    TK_IDENTIFICADOR TK_SUMA TK_SUMA { 
+        let idIncremento = new AccesoId(@1.first_line, @1.first_column, $1);
+        $$ = new Incremento(@1.first_line, @1.first_column, idIncremento);
+    } ;
 
 DECREMENTO :
     PR_DEC TK_PARIZQ EXPRESION TK_PARDER { $$ = new Decremento(@1.first_line, @1.first_column, $3); } |
-    TK_IDENTIFICADOR TK_MENOS TK_MENOS ;
+    TK_IDENTIFICADOR TK_MENOS TK_MENOS { 
+        let idDecremento = new AccesoId(@1.first_line, @1.first_column, $1);
+        $$ = new Decremento(@1.first_line, @1.first_column, idDecremento); 
+    } ;
 
 EXPRESION :
     ARITMETICAS                     { $$ = $1; }   |
