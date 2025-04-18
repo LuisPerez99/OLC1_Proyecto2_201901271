@@ -27,6 +27,21 @@ export class Entorno {
         return null;
     }
 
+    public setVariable(id: string, valor: any, tipo: Tipo) {
+        let entorno: Entorno | null = this;
+        while (entorno != null) {
+            if (entorno.listaId.has(id)) {
+                const simbolo: Simbolo | undefined = entorno.listaId.get(id);
+                if (simbolo) {
+                    simbolo.valor = valor;
+                    simbolo.tipo = tipo;
+                    return;
+                }
+            }
+            entorno = entorno.anterior;
+        }
+    }
+
     public setPrint(print: string) {
         console.log('print:',print);
         salidasConsola.push(print);
