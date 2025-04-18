@@ -5,7 +5,6 @@ import { getSalida, limpiarSalidas, getErrores } from "../interprete/utilidades/
 export const ejecutar = async (req: Request, res: Response) => {
     const parser = require("../interprete/parser/Parser");
     const { entrada } = req.body;
-    console.log(entrada);
 
     try {
         limpiarSalidas();
@@ -17,7 +16,6 @@ export const ejecutar = async (req: Request, res: Response) => {
             instruccion.ejecutar(global);
         }
         var salida: string = getSalida();
-        console.log("Salida:", salida);
         res.send({ salida: salida });
     } catch (error) {
         console.error("Error al ejecutar el código:", error);

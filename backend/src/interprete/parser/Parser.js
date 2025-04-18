@@ -215,14 +215,28 @@ case 45:
 break;
 case 47:
 
-        let vInicial = new Declaracion(_$[$0-12].first_line, _$[$0-12].first_column, $$[$0-11], Tipo.ENTERO, $$[$0-9]);
-        this.$ = new Para(_$[$0-12].first_line, _$[$0-12].first_column, vInicial, $$[$0-7], $$[$0-4], true, $$[$0-2]);
+        this.$ = new Para(
+            _$[$0-12].first_line,
+            _$[$0-12].first_column,
+            new Declaracion(_$[$0-12].first_line, _$[$0-12].first_column, $$[$0-11], Tipo.ENTERO, $$[$0-9]),
+            $$[$0-7],
+            $$[$0-4],
+            true,
+            $$[$0-2]
+        );
     
 break;
 case 48:
 
-        let vInicialDec = new Declaracion(_$[$0-12].first_line, _$[$0-12].first_column, $$[$0-11], Tipo.ENTERO, $$[$0-9]);
-        this.$ = new Para(_$[$0-12].first_line, _$[$0-12].first_column, vInicialDec, $$[$0-7], $$[$0-4], false, $$[$0-2]);
+        this.$ = new Para(
+            _$[$0-12].first_line,
+            _$[$0-12].first_column,
+            new Declaracion(_$[$0-12].first_line, _$[$0-12].first_column, $$[$0-11], Tipo.ENTERO, $$[$0-9]),
+            $$[$0-7],
+            $$[$0-4],
+            false,
+            $$[$0-2]
+        );
     
 break;
 case 72:
@@ -235,18 +249,16 @@ case 79:
  this.$ = new Incremento(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-1]); 
 break;
 case 80:
- 
-        let idIncremento = new AccesoId(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2]);
-        this.$ = new Incremento(_$[$0-2].first_line, _$[$0-2].first_column, idIncremento);
+
+        this.$ = new Incremento(_$[$0-2].first_line, _$[$0-2].first_column, new AccesoId(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2]));
     
 break;
 case 81:
  this.$ = new Decremento(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-1]); 
 break;
 case 82:
- 
-        let idDecremento = new AccesoId(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2]);
-        this.$ = new Decremento(_$[$0-2].first_line, _$[$0-2].first_column, idDecremento); 
+
+        this.$ = new Decremento(_$[$0-2].first_line, _$[$0-2].first_column, new AccesoId(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2])); 
     
 break;
 case 94:

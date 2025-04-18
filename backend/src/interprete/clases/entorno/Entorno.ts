@@ -43,7 +43,6 @@ export class Entorno {
     }
 
     public setPrint(print: string) {
-        console.log('print:',print);
         salidasConsola.push(print);
     }
 }

@@ -300,12 +300,26 @@ OSI :
 
 PARA :
     PR_PARA TK_IDENTIFICADOR TK_ASIGN EXPRESION PR_HASTA EXPRESION PR_CON PR_INCREMENTO INCREMENTO PR_HACER INSTRUCCIONES PR_FIN PR_PARA {
-        let vInicial = new Declaracion(@1.first_line, @1.first_column, $2, Tipo.ENTERO, $4);
-        $$ = new Para(@1.first_line, @1.first_column, vInicial, $6, $9, true, $11);
+        $$ = new Para(
+            @1.first_line,
+            @1.first_column,
+            new Declaracion(@1.first_line, @1.first_column, $2, Tipo.ENTERO, $4),
+            $6,
+            $9,
+            true,
+            $11
+        );
     }   |
     PR_PARA TK_IDENTIFICADOR TK_ASIGN EXPRESION PR_HASTA EXPRESION PR_CON PR_DECREMENTO DECREMENTO PR_HACER INSTRUCCIONES PR_FIN PR_PARA {
-        let vInicialDec = new Declaracion(@1.first_line, @1.first_column, $2, Tipo.ENTERO, $4);
-        $$ = new Para(@1.first_line, @1.first_column, vInicialDec, $6, $9, false, $11);
+        $$ = new Para(
+            @1.first_line,
+            @1.first_column,
+            new Declaracion(@1.first_line, @1.first_column, $2, Tipo.ENTERO, $4),
+            $6,
+            $9,
+            false,
+            $11
+        );
     }   ;
 
 MIENTRAS :
@@ -374,16 +388,14 @@ PARAMETRO :
 
 INCREMENTO :
     PR_INC TK_PARIZQ EXPRESION TK_PARDER { $$ = new Incremento(@1.first_line, @1.first_column, $3); } |
-    TK_IDENTIFICADOR TK_SUMA TK_SUMA { 
-        let idIncremento = new AccesoId(@1.first_line, @1.first_column, $1);
-        $$ = new Incremento(@1.first_line, @1.first_column, idIncremento);
+    TK_IDENTIFICADOR TK_SUMA TK_SUMA {
+        $$ = new Incremento(@1.first_line, @1.first_column, new AccesoId(@1.first_line, @1.first_column, $1));
     } ;
 
 DECREMENTO :
     PR_DEC TK_PARIZQ EXPRESION TK_PARDER { $$ = new Decremento(@1.first_line, @1.first_column, $3); } |
-    TK_IDENTIFICADOR TK_MENOS TK_MENOS { 
-        let idDecremento = new AccesoId(@1.first_line, @1.first_column, $1);
-        $$ = new Decremento(@1.first_line, @1.first_column, idDecremento); 
+    TK_IDENTIFICADOR TK_MENOS TK_MENOS {
+        $$ = new Decremento(@1.first_line, @1.first_column, new AccesoId(@1.first_line, @1.first_column, $1)); 
     } ;
 
 EXPRESION :

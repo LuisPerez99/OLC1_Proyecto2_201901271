@@ -3,7 +3,6 @@ import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
 import { Entorno } from "../entorno/Entorno";
 import { Expresion } from "../abstractas/Expresion";
-import { Declaracion } from "./Declaracion";
 import { Simbolo } from "../entorno/Simbolo";
 
 export class Para extends Instruccion {
@@ -28,9 +27,7 @@ export class Para extends Instruccion {
             let valor: number = valInicial.valor;
             let valorFinal: number = valFinal.valor;
             let tipo: Tipo = valFinal.tipo;
-            
-            console.log(`valor final: ${JSON.stringify(valFinal)}`);
-            console.log(`Instrucciones: ${JSON.stringify(this.instrucciones)}`);
+
             if (this.inc) {
                 this.incrementar(tipo, valor, valorFinal, entornoLocal, id);
             }
@@ -50,7 +47,6 @@ export class Para extends Instruccion {
                 this.incremento.ejecutar(entorno);
                 valor = entorno.getVariable(id)?.valor;
                 entorno.setVariable(id, valor, Tipo.ENTERO);
-                console.log(`valor incrementado: ${entorno.getVariable(id)?.valor}`);
             }
         }
     }
@@ -64,7 +60,6 @@ export class Para extends Instruccion {
                 this.incremento.ejecutar(entorno);
                 valor = entorno.getVariable(id)?.valor;
                 entorno.setVariable(id, valor, Tipo.ENTERO);
-                console.log(`valor decrementado: ${entorno.getVariable(id)?.valor}`);
             }
         }
     }
