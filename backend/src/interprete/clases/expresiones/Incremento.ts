@@ -10,7 +10,6 @@ export class Incremento extends Instruccion {
     }
 
     public ejecutar(entorno: Entorno) {
-        console.log(`Valor de la expresión: ${JSON.stringify(this.exp)}`);
         const valor: TipoRetorno = this.exp.ejecutar(entorno);
 
         if (valor.tipo === Tipo.ENTERO || valor.tipo === Tipo.DECIMAL) {

@@ -20,7 +20,6 @@ export class Para extends Instruccion {
         }
 
         const valInicial: Simbolo | null = entornoLocal.getVariable(id);
-        console.log(`valor inicial: ${JSON.stringify(valInicial)}`);
 
         if (valInicial) {
             const valFinal: TipoRetorno = this.valFinal.ejecutar(entornoLocal);
