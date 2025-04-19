@@ -22,34 +22,43 @@ export class Si extends Instruccion {
             const condicion = this.condicion.ejecutar(entorno);
             if (condicion.valor && condicion.valor !== "NULL") {
                 for (const instruccion of instrucciones) {
-                    console.log("Instrucción: ", instruccion.tipoInstruccion);
-                    if (instruccion.tipoInstruccion === TipoInstruccion.DETENER) {
-                        console.log("Se ha detenido la ejecución");
-                        break;
+                    const resultado: any = instruccion.ejecutar(entornoLocal);
+                    console.log(`Resultado instruccion: ${resultado}`);
+                    if (resultado !== undefined) {
+                        if (resultado.tipoInstruccion === TipoInstruccion.DETENER) {
+                            console.log(`Tipo instruccion: ${resultado.tipoInstruccion} - ${resultado.valor}`);
+                            console.log("Se ha detenido la ejecución");
+                            return { valor: "Detenido", tipo: TipoInstruccion.DETENER };
+                        }
+                        if (resultado.tipoInstruccion === TipoInstruccion.CONTINUAR) {
+                            console.log("Se ha continuado la ejecución");
+                            break;
+                        }
+                        if (resultado.tipoInstruccion === TipoInstruccion.RETORNO) {
+                            return resultado;
+                        }
                     }
-                    if (instruccion.tipoInstruccion === TipoInstruccion.CONTINUAR) {
-                        continue;
-                    }
-                    if (instruccion.tipoInstruccion === TipoInstruccion.RETORNO) {
-                        return instruccion.ejecutar(entornoLocal);
-                    }
-                    instruccion.ejecutar(entornoLocal);
                 }
             } else {
                 if (this.delocontrario !== null) {
                     const instruccionesDelocontrario = Array.isArray(this.delocontrario) ? this.delocontrario : [this.delocontrario];
                     for (const instruccion of instruccionesDelocontrario) {
-                        if (instruccion.tipoInstruccion === TipoInstruccion.DETENER) {
-                            console.log("Se ha detenido la ejecución");
-                            break;
+                        const resultado: any = instruccion.ejecutar(entornoLocal);
+                        console.log(`Resultado instruccion: ${JSON.stringify(resultado)}`);
+                        if (resultado !== undefined) {
+                            if (resultado.tipoInstruccion === TipoInstruccion.DETENER) {
+                                console.log(`Tipo instruccion: ${resultado.tipoInstruccion} - ${resultado.valor}`);
+                                console.log("Se ha detenido la ejecución");
+                                return { valor: "Detenido", tipo: TipoInstruccion.DETENER };
+                            }
+                            if (resultado.tipoInstruccion === TipoInstruccion.CONTINUAR) {
+                                console.log("Se ha continuado la ejecución");
+                                break;
+                            }
+                            if (resultado.tipoInstruccion === TipoInstruccion.RETORNO) {
+                                return resultado;
+                            }
                         }
-                        if (instruccion.tipoInstruccion === TipoInstruccion.CONTINUAR) {
-                            continue;
-                        }
-                        if (instruccion.tipoInstruccion === TipoInstruccion.RETORNO) {
-                            return instruccion.ejecutar(entornoLocal);
-                        }
-                        instruccion.ejecutar(entornoLocal);
                     }
                 }
             }
