@@ -137,6 +137,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { Para } = require('../clases/instrucciones/Para');
     const { Mientras } = require('../clases/instrucciones/Mientras');
     const { Repetir } = require('../clases/instrucciones/Repetir');
+    const { Detener } = require('../clases/instrucciones/Detener');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
@@ -331,7 +332,7 @@ REPETIR :
     PR_REPETIR INSTRUCCIONES PR_HASTA PR_QUE EXPRESION { $$ = new Repetir(@1.first_line, @1.first_column, $5, $2); }   ;
 
 DETENER :
-    PR_DETENER ;
+    PR_DETENER { $$ = new Detener(@1.first_line, @1.first_column); }   ;
 
 CONTINUAR :
     PR_CONTINUAR ;

@@ -20,6 +20,16 @@ export class Mientras extends Instruccion {
             }
 
             for (const instruccion of this.instrucciones) {
+                if (instruccion.tipoInstruccion === TipoInstruccion.DETENER) {
+                    console.log("Se ha detenido la ejecución");
+                    break;
+                }
+                if (instruccion.tipoInstruccion === TipoInstruccion.CONTINUAR) {
+                    continue;
+                }
+                if (instruccion.tipoInstruccion === TipoInstruccion.RETORNO) {
+                    return instruccion.ejecutar(entornoLocal);
+                }
                 instruccion.ejecutar(entornoLocal);
             }
         }

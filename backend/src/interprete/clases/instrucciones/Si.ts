@@ -22,12 +22,33 @@ export class Si extends Instruccion {
             const condicion = this.condicion.ejecutar(entorno);
             if (condicion.valor && condicion.valor !== "NULL") {
                 for (const instruccion of instrucciones) {
+                    console.log("Instrucción: ", instruccion.tipoInstruccion);
+                    if (instruccion.tipoInstruccion === TipoInstruccion.DETENER) {
+                        console.log("Se ha detenido la ejecución");
+                        break;
+                    }
+                    if (instruccion.tipoInstruccion === TipoInstruccion.CONTINUAR) {
+                        continue;
+                    }
+                    if (instruccion.tipoInstruccion === TipoInstruccion.RETORNO) {
+                        return instruccion.ejecutar(entornoLocal);
+                    }
                     instruccion.ejecutar(entornoLocal);
                 }
             } else {
                 if (this.delocontrario !== null) {
                     const instruccionesDelocontrario = Array.isArray(this.delocontrario) ? this.delocontrario : [this.delocontrario];
                     for (const instruccion of instruccionesDelocontrario) {
+                        if (instruccion.tipoInstruccion === TipoInstruccion.DETENER) {
+                            console.log("Se ha detenido la ejecución");
+                            break;
+                        }
+                        if (instruccion.tipoInstruccion === TipoInstruccion.CONTINUAR) {
+                            continue;
+                        }
+                        if (instruccion.tipoInstruccion === TipoInstruccion.RETORNO) {
+                            return instruccion.ejecutar(entornoLocal);
+                        }
                         instruccion.ejecutar(entornoLocal);
                     }
                 }
