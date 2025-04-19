@@ -8,7 +8,6 @@ export class Continuar extends Instruccion {
         super(linea, columna, TipoInstruccion.CONTINUAR);
     }
     public ejecutar(entorno: Entorno): TipoRetorno {
-        console.log("Se ha continuado la ejecución");
         return { valor: "Continuar", tipo: Tipo.CADENA };
     }
 }

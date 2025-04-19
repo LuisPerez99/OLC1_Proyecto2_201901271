@@ -24,7 +24,19 @@ export class SelMultiple extends Instruccion {
                 
                 if (condicion.valor === valor.valor) {
                     for (const instruccion of caso.instrucciones) {
-                        instruccion.ejecutar(entornoLocal);
+                        const resultado: TipoRetorno | undefined = instruccion.ejecutar(entornoLocal);
+                        if (resultado !== undefined) {
+                            if (resultado.valor === "Detenido") {
+                                return { valor: "Detenido", tipo: TipoInstruccion.DETENER };
+                            }
+                            if (resultado.valor === "Continuar") {
+                                console.log("Se ha continuado la ejecución");
+                                break;
+                            }
+                            if (resultado.valor === "Retorno") {
+                                return resultado;
+                            }
+                        }
                     }
                     return;
                 }

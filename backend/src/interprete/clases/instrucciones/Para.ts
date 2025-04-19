@@ -40,8 +40,26 @@ export class Para extends Instruccion {
     incrementar(tipo: Tipo, valor: number, valorFinal: number, entorno: Entorno, id: string) {
         if (tipo === Tipo.ENTERO && this.inc) {
             while (valor <= valorFinal) {
+                console.log("Valor: ", valor);
                 for (const instruccion of this.instrucciones) {
-                    instruccion.ejecutar(entorno);
+                    const resultado: TipoRetorno | undefined = instruccion.ejecutar(entorno);
+                    if (resultado !== undefined) {
+                        console.log("Resultado: ", resultado);
+                        if (resultado.valor === 'Detenido') {
+                            return { valor: "Detenido", tipo: Tipo.CADENA };
+                        }
+                        if (resultado.valor === 'Continuar') {
+                            console.log("Se ha continuado la ejecución");
+                            this.incremento.ejecutar(entorno);
+                            valor = entorno.getVariable(id)?.valor;
+                            entorno.setVariable(id, valor, Tipo.ENTERO);
+                            console.log("Valor incrementado: ", valor);
+                            break;
+                        }
+                        if (resultado.valor === 'Retorno') {
+                            return resultado;
+                        }
+                    }
                 }
                 this.incremento.ejecutar(entorno);
                 valor = entorno.getVariable(id)?.valor;
@@ -54,7 +72,22 @@ export class Para extends Instruccion {
         if (tipo === Tipo.ENTERO && !this.inc) {
             while (valor >= valorFinal) {
                 for (const instruccion of this.instrucciones) {
-                    instruccion.ejecutar(entorno);
+                    const resultado: TipoRetorno | undefined = instruccion.ejecutar(entorno);
+                    if (resultado !== undefined) {
+                        if (resultado.valor === 'Detenido') {
+                            return { valor: "Detenido", tipo: Tipo.CADENA };
+                        }
+                        if (resultado.valor === 'Continuar') {
+                            console.log("Se ha continuado la ejecución");
+                            this.incremento.ejecutar(entorno);
+                            valor = entorno.getVariable(id)?.valor;
+                            entorno.setVariable(id, valor, Tipo.ENTERO);
+                            break;
+                        }
+                        if (resultado.valor === 'Retorno') {
+                            return resultado;
+                        }
+                    }
                 }
                 this.incremento.ejecutar(entorno);
                 valor = entorno.getVariable(id)?.valor;

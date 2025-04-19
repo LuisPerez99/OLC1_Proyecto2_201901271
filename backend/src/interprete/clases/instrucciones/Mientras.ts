@@ -25,11 +25,11 @@ export class Mientras extends Instruccion {
                     if (resultado.valor === "Detenido") {
                         return { valor: "Detenido", tipo: Tipo.CADENA };
                     }
-                    if (resultado.valor === TipoInstruccion.CONTINUAR) {
+                    if (resultado.valor === 'Continuar') {
                         console.log("Se ha continuado la ejecución");
                         break;
                     }
-                    if (resultado.valor === TipoInstruccion.RETORNO) {
+                    if (resultado.valor === 'Retorno') {
                         return resultado;
                     }
                 }

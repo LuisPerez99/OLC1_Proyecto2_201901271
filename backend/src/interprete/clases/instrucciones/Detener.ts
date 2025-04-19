@@ -8,7 +8,6 @@ export class Detener extends Instruccion {
         super(linea, columna, TipoInstruccion.DETENER);
     }
     public ejecutar(entorno: Entorno): TipoRetorno {
-        console.log("Se ha detenido la ejecución");
         return { valor: "Detenido", tipo: Tipo.CADENA };
     }
 }

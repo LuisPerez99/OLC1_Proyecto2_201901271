@@ -1,6 +1,6 @@
 import { Instruccion } from "../abstractas/Instruccion";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
-import { TipoRetorno } from "../../utilidades/Tipo";
+import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
 import { Entorno } from "../entorno/Entorno";
 import { Expresion } from "../abstractas/Expresion";
 
@@ -14,7 +14,19 @@ export class Repetir extends Instruccion {
     
         while (true) {
             for (const instruccion of this.instrucciones) {
-                instruccion.ejecutar(entornoLocal);
+                const resultado: TipoRetorno | undefined = instruccion.ejecutar(entornoLocal);
+                if (resultado !== undefined) {
+                    if (resultado.valor === "Detenido") {
+                        return { valor: "Detenido", tipo: Tipo.CADENA };
+                    }
+                    if (resultado.valor === 'Continuar') {
+                        console.log("Se ha continuado la ejecución");
+                        break;
+                    }
+                    if (resultado.valor === 'Retorno') {
+                        return resultado;
+                    }
+                }
             }
 
             const condicionResultado: TipoRetorno = this.condicion.ejecutar(entornoLocal);
