@@ -148,6 +148,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { Casteo } = require('../clases/expresiones/Casteo');
     const { Incremento } = require('../clases/expresiones/Incremento');
     const { Decremento } = require('../clases/expresiones/Decremento');
+    const { Retorno } = require('../clases/expresiones/Retorno');
 %}
 
 %left 'TK_OR'
@@ -339,8 +340,8 @@ CONTINUAR :
     PR_CONTINUAR { $$ = new Continuar(@1.first_line, @1.first_column); }   ;
 
 RETORNO :
-    PR_RETORNAR EXPRESION |
-    PR_RETORNAR ;
+    PR_RETORNAR EXPRESION { $$ = new Retorno(@1.first_line, @1.first_column, $2); }   |
+    PR_RETORNAR { $$ = new Retorno(@1.first_line, @1.first_column, null); }   ;
 
 FUNCION :
     PR_FUNCION TK_IDENTIFICADOR TIPO INSTRUCCIONES PR_FIN PR_FUNCION |

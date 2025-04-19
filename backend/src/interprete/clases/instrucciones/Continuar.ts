@@ -8,6 +8,6 @@ export class Continuar extends Instruccion {
         super(linea, columna, TipoInstruccion.CONTINUAR);
     }
     public ejecutar(entorno: Entorno): TipoRetorno {
-        return { valor: "Continuar", tipo: Tipo.CADENA };
+        return { valor: "Continuar", tipo: Tipo.NULL };
     }
 }

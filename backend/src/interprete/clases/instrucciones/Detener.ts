@@ -8,6 +8,6 @@ export class Detener extends Instruccion {
         super(linea, columna, TipoInstruccion.DETENER);
     }
     public ejecutar(entorno: Entorno): TipoRetorno {
-        return { valor: "Detenido", tipo: Tipo.CADENA };
+        return { valor: "Detenido", tipo: Tipo.NULL };
     }
 }

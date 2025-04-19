@@ -27,15 +27,13 @@ export class SelMultiple extends Instruccion {
                         const resultado: TipoRetorno | undefined = instruccion.ejecutar(entornoLocal);
                         if (resultado !== undefined) {
                             if (resultado.valor === "Detenido") {
-                                return { valor: "Detenido", tipo: TipoInstruccion.DETENER };
+                                return resultado;
                             }
                             if (resultado.valor === "Continuar") {
                                 console.log("Se ha continuado la ejecución");
-                                break;
+                                continue;
                             }
-                            if (resultado.valor === "Retorno") {
-                                return resultado;
-                            }
+                            return resultado;
                         }
                     }
                     return;

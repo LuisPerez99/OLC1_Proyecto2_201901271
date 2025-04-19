@@ -26,15 +26,13 @@ export class Si extends Instruccion {
                     const resultado: TipoRetorno | undefined = instruccion.ejecutar(entornoLocal);
                     if (resultado !== undefined) {
                         if (resultado.valor === 'Detenido') {
-                            return { valor: "Detenido", tipo: TipoInstruccion.DETENER };
+                            return resultado
                         }
                         if (resultado.valor === 'Continuar') {
                             console.log("Se ha continuado la ejecución");
-                            break;
-                        }
-                        if (resultado.valor === 'Retorno') {
                             return resultado;
                         }
+                        return resultado;
                     }
                 }
             } else {
@@ -44,15 +42,13 @@ export class Si extends Instruccion {
                         const resultado: TipoRetorno | undefined = instruccion.ejecutar(entornoLocal);
                         if (resultado !== undefined) {
                             if (resultado.valor === "Detenido") {
-                                return { valor: "Detenido", tipo: Tipo.CADENA };
+                                return resultado
                             }
                             if (resultado.valor === "Continuar") {
                                 console.log("Se ha continuado la ejecución");
-                                break;
-                            }
-                            if (resultado.valor === "Retorno") {
                                 return resultado;
                             }
+                            return resultado;
                         }
                     }
                 }

@@ -7,4 +7,5 @@ export enum TipoExpresion {
     FUNCION_NATIVA,
     LISTA,
     CASTEO,
+    RETORNO
 }
