@@ -248,6 +248,9 @@ break;
 case 51:
  this.$ = new Detener(_$[$0].first_line, _$[$0].first_column); 
 break;
+case 52:
+ this.$ = new Continuar(_$[$0].first_line, _$[$0].first_column); 
+break;
 case 71:
  this.$ = new Imprimir(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0], false); 
 break;
@@ -616,6 +619,7 @@ _handle_error:
     const { Mientras } = require('../clases/instrucciones/Mientras');
     const { Repetir } = require('../clases/instrucciones/Repetir');
     const { Detener } = require('../clases/instrucciones/Detener');
+    const { Continuar } = require('../clases/instrucciones/Continuar');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');

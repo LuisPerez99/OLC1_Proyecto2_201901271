@@ -1,7 +1,7 @@
 import { Instruccion } from "../abstractas/Instruccion";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { Entorno } from "../entorno/Entorno";
-import { TipoRetorno } from "../../utilidades/Tipo";
+import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
 import { Expresion } from "../abstractas/Expresion";
 
 export class Mientras extends Instruccion {
@@ -20,19 +20,16 @@ export class Mientras extends Instruccion {
             }
 
             for (const instruccion of this.instrucciones) {
-                const resultado: any = instruccion.ejecutar(entornoLocal);
-                // console.log(`Resultado instruccion: ${resultado}`);
+                const resultado: TipoRetorno | undefined = instruccion.ejecutar(entornoLocal);
                 if (resultado !== undefined) {
-                    if (resultado.tipoInstruccion === TipoInstruccion.DETENER) {
-                        console.log(`Tipo instruccion: ${resultado.tipoInstruccion} - ${resultado.valor}`);
-                        console.log("Se ha detenido la ejecución");
-                        return { valor: "Detenido", tipo: TipoInstruccion.DETENER };
+                    if (resultado.valor === "Detenido") {
+                        return { valor: "Detenido", tipo: Tipo.CADENA };
                     }
-                    if (resultado.tipoInstruccion === TipoInstruccion.CONTINUAR) {
+                    if (resultado.valor === TipoInstruccion.CONTINUAR) {
                         console.log("Se ha continuado la ejecución");
                         break;
                     }
-                    if (resultado.tipoInstruccion === TipoInstruccion.RETORNO) {
+                    if (resultado.valor === TipoInstruccion.RETORNO) {
                         return resultado;
                     }
                 }
