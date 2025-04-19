@@ -67,7 +67,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 
 'mientras'  { return 'PR_MIENTRAS'; }
 'repetir'   { return 'PR_REPETIR'; }
-'hasta que' { return 'PR_HASTAQUE'; }
+'que'       { return 'PR_QUE'}
 
 'detener'   { return 'PR_DETENER'; }
 'continuar' { return 'PR_CONTINUAR'; }
@@ -136,6 +136,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { SelMultiple } = require('../clases/instrucciones/SelMultiple');
     const { Para } = require('../clases/instrucciones/Para');
     const { Mientras } = require('../clases/instrucciones/Mientras');
+    const { Repetir } = require('../clases/instrucciones/Repetir');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
@@ -327,7 +328,7 @@ MIENTRAS :
     PR_MIENTRAS EXPRESION PR_HACER INSTRUCCIONES PR_FIN PR_MIENTRAS { $$ = new Mientras(@1.first_line, @1.first_column, $2, $4); }   ;
 
 REPETIR :
-    PR_REPETIR INSTRUCCIONES PR_HASTAQUE EXPRESION ;
+    PR_REPETIR INSTRUCCIONES PR_HASTA PR_QUE EXPRESION { $$ = new Repetir(@1.first_line, @1.first_column, $5, $2); }   ;
 
 DETENER :
     PR_DETENER ;

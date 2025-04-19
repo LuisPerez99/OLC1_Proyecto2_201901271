@@ -1,7 +1,7 @@
 import { Instruccion } from "../abstractas/Instruccion";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { Entorno } from "../entorno/Entorno";
-import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
+import { TipoRetorno } from "../../utilidades/Tipo";
 import { Expresion } from "../abstractas/Expresion";
 
 export class Mientras extends Instruccion {

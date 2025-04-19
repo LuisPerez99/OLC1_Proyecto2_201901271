@@ -20,8 +20,7 @@ export class Si extends Instruccion {
 
         if (this.condicion !== undefined) {
             const condicion = this.condicion.ejecutar(entorno);
-
-            if (condicion.valor) {
+            if (condicion.valor && condicion.valor !== "NULL") {
                 for (const instruccion of instrucciones) {
                     instruccion.ejecutar(entornoLocal);
                 }
