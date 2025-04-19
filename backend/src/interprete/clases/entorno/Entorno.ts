@@ -2,9 +2,11 @@ import { Simbolo } from "./Simbolo";
 import { Console } from "console";
 import { Tipo } from "../../utilidades/Tipo";
 import { salidasConsola } from "../../utilidades/Salida";
+import { Instruccion } from "../abstractas/Instruccion";
 
 export class Entorno {
     public listaId: Map<string, Simbolo> = new Map<string, Simbolo>();
+    public listaFunciones: Map<string, Instruccion> = new Map<string, Instruccion>();
 
     constructor(private anterior: Entorno | null, public nombre: string) {}
 
@@ -39,6 +41,13 @@ export class Entorno {
                 }
             }
             entorno = entorno.anterior;
+        }
+    }
+
+    public guardarFuncion(id: string, funcion: Instruccion) {
+        let entorno: Entorno = this;
+        if (!entorno.listaFunciones.has(id)) {
+            entorno.listaFunciones.set(id, funcion);
         }
     }
 

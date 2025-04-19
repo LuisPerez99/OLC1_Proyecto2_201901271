@@ -18,7 +18,7 @@ export class Declaracion extends Instruccion {
                 
             }
         }
-
+        
         if (Array.isArray(this.id) && Array.isArray(this.valor) && typeof this.tipo === 'number' && this.valor) {
             let listaValores: TipoRetorno[] = this.valor;
             if (this.id.length === listaValores.length) {

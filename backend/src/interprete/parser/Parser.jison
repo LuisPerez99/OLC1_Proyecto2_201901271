@@ -139,6 +139,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { Repetir } = require('../clases/instrucciones/Repetir');
     const { Detener } = require('../clases/instrucciones/Detener');
     const { Continuar } = require('../clases/instrucciones/Continuar');
+    const { Funcion } = require('../clases/instrucciones/Funcion');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
@@ -344,8 +345,12 @@ RETORNO :
     PR_RETORNAR { $$ = new Retorno(@1.first_line, @1.first_column, null); }   ;
 
 FUNCION :
-    PR_FUNCION TK_IDENTIFICADOR TIPO INSTRUCCIONES PR_FIN PR_FUNCION |
-    PR_FUNCION TK_IDENTIFICADOR TIPO PR_CON PR_PARAMETROS TK_PARIZQ LISTA_PARAMETROS TK_PARDER INSTRUCCIONES PR_FIN PR_FUNCION ;
+    PR_FUNCION TK_IDENTIFICADOR TIPO INSTRUCCIONES PR_FIN PR_FUNCION {
+        $$ = new Funcion(@1.first_line, @1.first_column, $2, $3, null, $4);
+    }   |
+    PR_FUNCION TK_IDENTIFICADOR TIPO PR_CON PR_PARAMETROS TK_PARIZQ LISTA_PARAMETROS TK_PARDER INSTRUCCIONES PR_FIN PR_FUNCION {
+        $$ = new Funcion(@1.first_line, @1.first_column, $2, $3, $7, $9);
+    }   ;
 
 PROCEDIMIENTO :
     PR_PROCEDIMIENTO TK_IDENTIFICADOR INSTRUCCIONES PR_FIN PR_PROCEDIMIENTO |
@@ -383,12 +388,32 @@ IMPRIMIR :
 
 
 LISTA_PARAMETROS :
-    LISTA_PARAMETROS TK_COMA PARAMETRO |
-    PARAMETRO ;
+    LISTA_PARAMETROS TK_COMA PARAMETRO { $$ = $1; $$.push($3); }  |
+    PARAMETRO { $$ = [$1]; }   ;
 
 PARAMETRO :
-    TK_IDENTIFICADOR TIPO |
-    TK_IDENTIFICADOR ;
+    TK_IDENTIFICADOR TIPO { 
+        if ($2 === 0) {
+            let valor = new Primitivo(@1.first_line, @1.first_column, 0, $2);
+            $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
+        }
+        if ($2 === 1) {
+            let valor = new Primitivo(@1.first_line, @1.first_column, 0.0, $2);
+            $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
+        }
+        if ($2 === 2) {
+            let valor = new Primitivo(@1.first_line, @1.first_column, "", $2);
+            $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
+        }
+        if ($2 === 3) {
+            let valor = new Primitivo(@1.first_line, @1.first_column, 'verdadero', $2);
+            $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
+        }
+        if ($2 === 4) {
+            let valor = new Primitivo(@1.first_line, @1.first_column, '\u0000', $2);
+            $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
+        }
+     } ;
 
 INCREMENTO :
     PR_INC TK_PARIZQ EXPRESION TK_PARDER { $$ = new Incremento(@1.first_line, @1.first_column, $3); } |
