@@ -139,7 +139,8 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { Repetir } = require('../clases/instrucciones/Repetir');
     const { Detener } = require('../clases/instrucciones/Detener');
     const { Continuar } = require('../clases/instrucciones/Continuar');
-    const { Funcion } = require('../clases/instrucciones/Funcion');
+    const { DecFuncion } = require('../clases/instrucciones/DecFuncion');
+    const { DecProcedimiento } = require('../clases/instrucciones/DecProcedimiento');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
@@ -346,15 +347,19 @@ RETORNO :
 
 FUNCION :
     PR_FUNCION TK_IDENTIFICADOR TIPO INSTRUCCIONES PR_FIN PR_FUNCION {
-        $$ = new Funcion(@1.first_line, @1.first_column, $2, $3, null, $4);
+        $$ = new DecFuncion(@1.first_line, @1.first_column, $2, $3, null, $4);
     }   |
     PR_FUNCION TK_IDENTIFICADOR TIPO PR_CON PR_PARAMETROS TK_PARIZQ LISTA_PARAMETROS TK_PARDER INSTRUCCIONES PR_FIN PR_FUNCION {
-        $$ = new Funcion(@1.first_line, @1.first_column, $2, $3, $7, $9);
+        $$ = new DecFuncion(@1.first_line, @1.first_column, $2, $3, $7, $9);
     }   ;
 
 PROCEDIMIENTO :
-    PR_PROCEDIMIENTO TK_IDENTIFICADOR INSTRUCCIONES PR_FIN PR_PROCEDIMIENTO |
-    PR_PROCEDIMIENTO TK_IDENTIFICADOR PR_CON PR_PARAMETROS TK_PARIZQ LISTA_PARAMETROS TK_PARDER INSTRUCCIONES PR_FIN PR_PROCEDIMIENTO ;
+    PR_PROCEDIMIENTO TK_IDENTIFICADOR INSTRUCCIONES PR_FIN PR_PROCEDIMIENTO {  
+        $$ = new DecProcedimiento(@1.first_line, @1.first_column, $2, null, $3);
+    }   |
+    PR_PROCEDIMIENTO TK_IDENTIFICADOR PR_CON PR_PARAMETROS TK_PARIZQ LISTA_PARAMETROS TK_PARDER INSTRUCCIONES PR_FIN PR_PROCEDIMIENTO {
+        $$ = new DecProcedimiento(@1.first_line, @1.first_column, $2, $6, $8);
+    }   ;
 
 EJECUTAR :
     PR_EJECUTAR TK_IDENTIFICADOR TK_PARIZQ TK_PARDER |

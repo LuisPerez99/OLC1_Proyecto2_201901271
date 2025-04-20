@@ -1,9 +1,9 @@
 import { Instruccion } from "../abstractas/Instruccion";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { Entorno } from "../entorno/Entorno";
-import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
+import { Tipo } from "../../utilidades/Tipo";
 
-export class Funcion extends Instruccion {
+export class DecFuncion extends Instruccion {
     constructor(linea: number, columna: number, private id: string, private tipo: Tipo, private parametros: any[], private instrucciones: Instruccion[]) {
         super(linea, columna, TipoInstruccion.FUNCION);
     }

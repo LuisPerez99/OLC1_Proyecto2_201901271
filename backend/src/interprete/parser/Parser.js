@@ -259,12 +259,22 @@ case 54:
 break;
 case 55:
 
-        this.$ = new Funcion(_$[$0-5].first_line, _$[$0-5].first_column, $$[$0-4], $$[$0-3], null, $$[$0-2]);
+        this.$ = new DecFuncion(_$[$0-5].first_line, _$[$0-5].first_column, $$[$0-4], $$[$0-3], null, $$[$0-2]);
     
 break;
 case 56:
 
-        this.$ = new Funcion(_$[$0-10].first_line, _$[$0-10].first_column, $$[$0-9], $$[$0-8], $$[$0-4], $$[$0-2]);
+        this.$ = new DecFuncion(_$[$0-10].first_line, _$[$0-10].first_column, $$[$0-9], $$[$0-8], $$[$0-4], $$[$0-2]);
+    
+break;
+case 57:
+  
+        this.$ = new DecProcedimiento(_$[$0-4].first_line, _$[$0-4].first_column, $$[$0-3], null, $$[$0-2]);
+    
+break;
+case 58:
+
+        this.$ = new DecProcedimiento(_$[$0-9].first_line, _$[$0-9].first_column, $$[$0-8], $$[$0-4], $$[$0-2]);
     
 break;
 case 71:
@@ -660,7 +670,8 @@ _handle_error:
     const { Repetir } = require('../clases/instrucciones/Repetir');
     const { Detener } = require('../clases/instrucciones/Detener');
     const { Continuar } = require('../clases/instrucciones/Continuar');
-    const { Funcion } = require('../clases/instrucciones/Funcion');
+    const { DecFuncion } = require('../clases/instrucciones/DecFuncion');
+    const { DecProcedimiento } = require('../clases/instrucciones/DecProcedimiento');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');

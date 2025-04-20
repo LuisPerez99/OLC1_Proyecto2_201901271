@@ -51,6 +51,17 @@ export class Entorno {
         }
     }
 
+    public getFuncion(id: string): Instruccion | null {
+        let entorno: Entorno | null = this;
+        while (entorno != null) {
+            if (entorno.listaFunciones.has(id)) {
+                return entorno.listaFunciones.get(id)!;
+            }
+            entorno = entorno.anterior;
+        }
+        return null;
+    }
+
     public setPrint(print: string) {
         salidasConsola.push(print);
     }
