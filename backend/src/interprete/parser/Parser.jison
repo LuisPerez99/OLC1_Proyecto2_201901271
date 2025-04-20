@@ -141,6 +141,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { Continuar } = require('../clases/instrucciones/Continuar');
     const { DecFuncion } = require('../clases/instrucciones/DecFuncion');
     const { DecProcedimiento } = require('../clases/instrucciones/DecProcedimiento');
+    const { Ejecutar } = require('../clases/instrucciones/Ejecutar');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
@@ -362,8 +363,10 @@ PROCEDIMIENTO :
     }   ;
 
 EJECUTAR :
-    PR_EJECUTAR TK_IDENTIFICADOR TK_PARIZQ TK_PARDER |
-    PR_EJECUTAR TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER ;
+    PR_EJECUTAR TK_IDENTIFICADOR TK_PARIZQ TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $2, null); }   |
+    PR_EJECUTAR TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $2, $4); }   |
+    TK_IDENTIFICADOR TK_PARIZQ TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $1, null); }   |
+    TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $1, $3); }   ;
 
 OBJETO :
     PR_OBJETO TK_IDENTIFICADOR TK_PARIZQ ATRIBUTOS TK_PARDER ;

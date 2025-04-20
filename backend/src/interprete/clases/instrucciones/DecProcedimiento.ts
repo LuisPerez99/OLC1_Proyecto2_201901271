@@ -1,7 +1,6 @@
 import { Instruccion } from "../abstractas/Instruccion";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { Entorno } from "../entorno/Entorno";
-import { Tipo } from "../../utilidades/Tipo";
 
 export class DecProcedimiento extends Instruccion {
     constructor(linea: number, columna: number, private id: string, private parametros: any[], private instrucciones: Instruccion[]) {
@@ -18,7 +17,6 @@ export class DecProcedimiento extends Instruccion {
             }
         }
         entorno.guardarFuncion(this.id, this);
-        console.log('Procedimento en el entorno: ', entorno.getFuncion(this.id));
     }
     public getId(): string {
         return this.id;
