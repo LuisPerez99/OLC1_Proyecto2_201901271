@@ -12,12 +12,7 @@ export class DecFuncion extends Instruccion {
 
     public ejecutar(entorno: Entorno) {
         this.entornoFuncion = new Entorno(entorno, 'Funcion ' + this.id);
-        if (this.parametros) {
-            for (const parametro of this.parametros) {
-                parametro.ejecutar(this.entornoFuncion);
-            }
-        }
-        
+
         entorno.guardarFuncion(this.id, this);
     }
 

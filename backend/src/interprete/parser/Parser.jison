@@ -342,18 +342,6 @@ DETENER :
 CONTINUAR :
     PR_CONTINUAR { $$ = new Continuar(@1.first_line, @1.first_column); }   ;
 
-RETORNO :
-    PR_RETORNAR EXPRESION { $$ = new Retorno(@1.first_line, @1.first_column, $2); }   |
-    PR_RETORNAR { $$ = new Retorno(@1.first_line, @1.first_column, null); }   ;
-
-FUNCION :
-    PR_FUNCION TK_IDENTIFICADOR TIPO INSTRUCCIONES PR_FIN PR_FUNCION {
-        $$ = new DecFuncion(@1.first_line, @1.first_column, $2, $3, null, $4);
-    }   |
-    PR_FUNCION TK_IDENTIFICADOR TIPO PR_CON PR_PARAMETROS TK_PARIZQ LISTA_PARAMETROS TK_PARDER INSTRUCCIONES PR_FIN PR_FUNCION {
-        $$ = new DecFuncion(@1.first_line, @1.first_column, $2, $3, $7, $9);
-    }   ;
-
 PROCEDIMIENTO :
     PR_PROCEDIMIENTO TK_IDENTIFICADOR INSTRUCCIONES PR_FIN PR_PROCEDIMIENTO {  
         $$ = new DecProcedimiento(@1.first_line, @1.first_column, $2, null, $3);
@@ -361,12 +349,6 @@ PROCEDIMIENTO :
     PR_PROCEDIMIENTO TK_IDENTIFICADOR PR_CON PR_PARAMETROS TK_PARIZQ LISTA_PARAMETROS TK_PARDER INSTRUCCIONES PR_FIN PR_PROCEDIMIENTO {
         $$ = new DecProcedimiento(@1.first_line, @1.first_column, $2, $6, $8);
     }   ;
-
-EJECUTAR :
-    PR_EJECUTAR TK_IDENTIFICADOR TK_PARIZQ TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $2, null); }   |
-    PR_EJECUTAR TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $2, $4); }   |
-    TK_IDENTIFICADOR TK_PARIZQ TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $1, null); }   |
-    TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $1, $3); }   ;
 
 OBJETO :
     PR_OBJETO TK_IDENTIFICADOR TK_PARIZQ ATRIBUTOS TK_PARDER ;
@@ -454,7 +436,9 @@ EXPRESION :
     TK_CARACTER                     { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.CARACTER); }   |
     TK_DECIMAL                      { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.DECIMAL); }    |
     TK_ENTERO                       { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.ENTERO); }     |
-    TK_PARIZQ EXPRESION TK_PARDER   { $$ = $2; }   ;
+    TK_PARIZQ EXPRESION TK_PARDER   { $$ = $2; }   |
+    EJECUTAR                        { $$ = $1; }   |
+    RETORNO                        { $$ = $1; }   ;
 
 ARITMETICAS :
     EXPRESION TK_SUMA EXPRESION { $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '+', $3); } |
@@ -507,6 +491,25 @@ CASTEO :
 BOOLEANO :
     PR_VERDADERO { $$ = "verdadero"; } |
     PR_FALSO     { $$ = "falso"; } ;
+
+FUNCION :
+    PR_FUNCION TK_IDENTIFICADOR TIPO INSTRUCCIONES PR_FIN PR_FUNCION {
+        $$ = new DecFuncion(@1.first_line, @1.first_column, $2, $3, null, $4);
+    }   |
+    PR_FUNCION TK_IDENTIFICADOR TIPO PR_CON PR_PARAMETROS TK_PARIZQ LISTA_PARAMETROS TK_PARDER INSTRUCCIONES PR_FIN PR_FUNCION {
+        $$ = new DecFuncion(@1.first_line, @1.first_column, $2, $3, $7, $9);
+
+    }   ;
+
+EJECUTAR :
+    PR_EJECUTAR TK_IDENTIFICADOR TK_PARIZQ TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $2, null); }   |
+    PR_EJECUTAR TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $2, $4); }   |
+    TK_IDENTIFICADOR TK_PARIZQ TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $1, null); }   |
+    TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $1, $3); }   ;
+
+RETORNO :
+    PR_RETORNAR EXPRESION { $$ = new Retorno(@1.first_line, @1.first_column, $2); }   |
+    PR_RETORNAR { $$ = new Retorno(@1.first_line, @1.first_column, null); }   ;
 
 TIPO :
     PR_ENTERO         { $$ = Tipo.ENTERO; }     |
