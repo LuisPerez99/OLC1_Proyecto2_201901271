@@ -10,6 +10,7 @@ export class Asignacion extends Instruccion {
     }
 
     public ejecutar(entorno: Entorno): any {
+        console.log('Lista de valores: ', this.valor);
         if (typeof this.id === 'string') {
             const valor: TipoRetorno = this.valor.ejecutar(entorno);
             if (valor.tipo === entorno.getVariable(this.id)?.tipo) {
@@ -19,8 +20,8 @@ export class Asignacion extends Instruccion {
         
         if (Array.isArray(this.id) && Array.isArray(this.valor) && (this.id.length === this.valor.length)) {
             let listaValores: TipoRetorno[] = this.valor;
-
             for (let i = 0; i < this.id.length; i++) {
+                
                 if (listaValores[i].tipo === entorno.getVariable(this.id[i])?.tipo) {
                     entorno.getVariable(this.id[i])?.setValor(listaValores[i].valor);
                 }

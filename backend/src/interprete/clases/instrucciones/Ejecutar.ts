@@ -3,6 +3,8 @@ import { Entorno } from "../entorno/Entorno";
 import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { salidasConsola } from "../../utilidades/Salida";
+import { TipoExpresion } from "../../utilidades/TipoExpresion";
+import { Expresion } from "../abstractas/Expresion";
 
 export class Ejecutar extends Instruccion {
     constructor(linea: number, columna: number, private id: string, private parametros: any[]) {
@@ -33,8 +35,12 @@ export class Ejecutar extends Instruccion {
 
                     for (const instruccion of funcion.getInstrucciones()) {
                         try {
-                            const resultado = instruccion.ejecutar(entornoFuncion);
-                            return resultado;
+                            console.log('Tipo de instruccion: ', instruccion.tipoInstruccion);
+                            const resultado: TipoRetorno | undefined = instruccion.ejecutar(entornoFuncion);
+                            if (resultado !== undefined) {
+                                console.log("Resultado de la instrucción en la funcion:", resultado);
+                                return resultado;
+                            }
                         } catch (error) {
                             if (error instanceof Error) {
                                 salidasConsola.push(`Error: ${error.message}`);

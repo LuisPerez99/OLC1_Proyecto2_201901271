@@ -39,20 +39,27 @@ export class Para extends Instruccion {
     incrementar( valor: number, valorFinal: number, entorno: Entorno, id: string) {
         while (valor <= valorFinal) {
             for (const instruccion of this.instrucciones) {
-                const resultado: TipoRetorno | undefined = instruccion.ejecutar(entorno);
-                if (resultado !== undefined) {
-                    if (resultado.valor === 'Detenido') {
+                try {
+                    const resultado: TipoRetorno | undefined = instruccion.ejecutar(entorno);
+                    if (resultado !== undefined) {
+                        if (resultado.valor === 'Detenido') {
+                            return resultado;
+                        }
+                        if (resultado.valor === 'Continuar') {
+                            this.incremento.ejecutar(entorno);
+                            valor = entorno.getVariable(id)?.valor;
+                            entorno.setVariable(id, valor, Tipo.ENTERO);
+                            console.log("Valor incrementado: ", valor);
+                            continue;
+                        }
                         return resultado;
                     }
-                    if (resultado.valor === 'Continuar') {
-                        console.log("Se ha continuado la ejecución");
-                        this.incremento.ejecutar(entorno);
-                        valor = entorno.getVariable(id)?.valor;
-                        entorno.setVariable(id, valor, Tipo.ENTERO);
-                        console.log("Valor incrementado: ", valor);
-                        continue;
+                } catch (error) {
+                    if (error instanceof Error) {
+                        console.error(`Error: ${error.message}`);
+                    } else {
+                        console.error(`Error: ${error}`);
                     }
-                    return resultado;
                 }
             }
             this.incremento.ejecutar(entorno);
@@ -64,19 +71,27 @@ export class Para extends Instruccion {
     decrementar(valor: number, valorFinal: number, entorno: Entorno, id: string) {
         while (valor >= valorFinal) {
             for (const instruccion of this.instrucciones) {
-                const resultado: TipoRetorno | undefined = instruccion.ejecutar(entorno);
-                if (resultado !== undefined) {
-                    if (resultado.valor === 'Detenido') {
+                try {
+                    const resultado: TipoRetorno | undefined = instruccion.ejecutar(entorno);
+                    if (resultado !== undefined) {
+                        if (resultado.valor === 'Detenido') {
+                            return resultado;
+                        }
+                        if (resultado.valor === 'Continuar') {
+                            console.log("Se ha continuado la ejecución");
+                            this.incremento.ejecutar(entorno);
+                            valor = entorno.getVariable(id)?.valor;
+                            entorno.setVariable(id, valor, Tipo.ENTERO);
+                            continue;
+                        }
                         return resultado;
                     }
-                    if (resultado.valor === 'Continuar') {
-                        console.log("Se ha continuado la ejecución");
-                        this.incremento.ejecutar(entorno);
-                        valor = entorno.getVariable(id)?.valor;
-                        entorno.setVariable(id, valor, Tipo.ENTERO);
-                        continue;
+                } catch (error) {
+                    if (error instanceof Error) {
+                        console.error(`Error: ${error.message}`);
+                    } else {
+                        console.error(`Error: ${error}`);
                     }
-                    return resultado;
                 }
             }
             this.incremento.ejecutar(entorno);

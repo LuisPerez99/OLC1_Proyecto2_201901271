@@ -39,16 +39,24 @@ export class Si extends Instruccion {
                 if (this.delocontrario !== null) {
                     const instruccionesDelocontrario = Array.isArray(this.delocontrario) ? this.delocontrario : [this.delocontrario];
                     for (const instruccion of instruccionesDelocontrario) {
-                        const resultado: TipoRetorno | undefined = instruccion.ejecutar(entornoLocal);
-                        if (resultado !== undefined) {
-                            if (resultado.valor === "Detenido") {
-                                return resultado
-                            }
-                            if (resultado.valor === "Continuar") {
-                                console.log("Se ha continuado la ejecución");
+                        try {
+                            const resultado: TipoRetorno | undefined = instruccion.ejecutar(entornoLocal);
+                            if (resultado !== undefined) {
+                                if (resultado.valor === "Detenido") {
+                                    return resultado
+                                }
+                                if (resultado.valor === "Continuar") {
+                                    console.log("Se ha continuado la ejecución");
+                                    return resultado;
+                                }
                                 return resultado;
                             }
-                            return resultado;
+                        } catch (error) {
+                            if (error instanceof Error) {
+                                console.log(`Error: ${error.message}`);
+                            } else {
+                                console.log(`Error: ${error}`);
+                            }
                         }
                     }
                 }

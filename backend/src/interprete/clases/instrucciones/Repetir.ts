@@ -14,16 +14,23 @@ export class Repetir extends Instruccion {
     
         while (true) {
             for (const instruccion of this.instrucciones) {
-                const resultado: TipoRetorno | undefined = instruccion.ejecutar(entornoLocal);
-                if (resultado !== undefined) {
-                    if (resultado.valor === "Detenido") {
+                try {
+                    const resultado: TipoRetorno | undefined = instruccion.ejecutar(entornoLocal);
+                    if (resultado !== undefined) {
+                        if (resultado.valor === "Detenido") {
+                            return resultado;
+                        }
+                        if (resultado.valor === 'Continuar') {
+                            continue;
+                        }
                         return resultado;
                     }
-                    if (resultado.valor === 'Continuar') {
-                        console.log("Se ha continuado la ejecución");
-                        continue;
+                } catch (error) {
+                    if (error instanceof Error) {
+                        console.error(`Error: ${error.message}`);
+                    } else {
+                        console.error(`Error: ${error}`);
                     }
-                    return resultado;
                 }
             }
 

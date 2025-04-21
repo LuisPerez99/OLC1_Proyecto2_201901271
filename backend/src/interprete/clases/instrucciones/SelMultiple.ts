@@ -24,16 +24,24 @@ export class SelMultiple extends Instruccion {
                 
                 if (condicion.valor === valor.valor) {
                     for (const instruccion of caso.instrucciones) {
-                        const resultado: TipoRetorno | undefined = instruccion.ejecutar(entornoLocal);
-                        if (resultado !== undefined) {
-                            if (resultado.valor === "Detenido") {
+                        try {
+                            const resultado: TipoRetorno | undefined = instruccion.ejecutar(entornoLocal);
+                            if (resultado !== undefined) {
+                                if (resultado.valor === "Detenido") {
+                                    return resultado;
+                                }
+                                if (resultado.valor === "Continuar") {
+                                    console.log("Se ha continuado la ejecución");
+                                    continue;
+                                }
                                 return resultado;
                             }
-                            if (resultado.valor === "Continuar") {
-                                console.log("Se ha continuado la ejecución");
-                                continue;
+                        } catch (error) {
+                            if (error instanceof Error) {
+                                console.error(`Error: ${error.message}`);
+                            } else {
+                                console.error(`Error: ${error}`);
                             }
-                            return resultado;
                         }
                     }
                     return;
