@@ -11,11 +11,7 @@ export class DecProcedimiento extends Instruccion {
 
     public ejecutar(entorno: Entorno) {
         this.entornoProcedimiento = new Entorno(entorno, 'Procedimiento ' + this.id);
-        if (this.parametros) {
-            for (const parametro of this.parametros) {
-                parametro.ejecutar(this.entornoProcedimiento);
-            }
-        }
+
         entorno.guardarFuncion(this.id, this);
     }
     public getId(): string {

@@ -502,10 +502,10 @@ FUNCION :
     }   ;
 
 EJECUTAR :
-    PR_EJECUTAR TK_IDENTIFICADOR TK_PARIZQ TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $2, null); }   |
     PR_EJECUTAR TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $2, $4); }   |
-    TK_IDENTIFICADOR TK_PARIZQ TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $1, null); }   |
-    TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $1, $3); }   ;
+    TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $1, $3); }   |
+    PR_EJECUTAR TK_IDENTIFICADOR TK_PARIZQ TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $2, null); }   |
+    TK_IDENTIFICADOR TK_PARIZQ TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $1, null); }   ;
 
 RETORNO :
     PR_RETORNAR EXPRESION { $$ = new Retorno(@1.first_line, @1.first_column, $2); }   |

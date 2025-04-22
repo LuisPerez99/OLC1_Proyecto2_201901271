@@ -20,36 +20,62 @@ export class Ejecutar extends Instruccion {
         if (funcion) {
             if (funcion.getTipoInstruccion() === TipoInstruccion.FUNCION) {
                 const entornoFuncion: Entorno = funcion.getEntornoFuncion();
-                if (entornoFuncion) {
-                    for (let i = 0; i < funcion.getParametros().length; i++) {
-                        const parametro = funcion.getParametros()[i];
-                        const valorParametro: TipoRetorno = this.parametros[i].ejecutar(entorno);
-                        if (valorParametro.tipo === parametro.tipo) {
-                            entornoFuncion.guardarVariable(parametro.id, valorParametro.valor, valorParametro.tipo);
-                        } else {
-                            salidasConsola.push(`Error: El tipo de dato del parametro ${parametro.id} no es valido`);
-                            return;
-                        }
-                        console.log('Parametro guardado:', parametro.id, '\ncon valor:', entornoFuncion.getVariable(parametro.id)?.getValor(), '\ncon tipo:', entornoFuncion.getVariable(parametro.id)?.tipo);
-                    }
+                if (funcion.getParametros() && this.parametros.length > 0) {
+                    this.saveParams(entornoFuncion, funcion);
+                    console.log('Parametros de la funcion: ', entornoFuncion.listaId);
+                }
 
-                    for (const instruccion of funcion.getInstrucciones()) {
-                        try {
-                            console.log('Tipo de instruccion: ', instruccion.tipoInstruccion);
-                            const resultado: TipoRetorno | undefined = instruccion.ejecutar(entornoFuncion);
-                            if (resultado !== undefined) {
-                                console.log("Resultado de la instrucción en la funcion:", resultado);
-                                return resultado;
-                            }
-                        } catch (error) {
-                            if (error instanceof Error) {
-                                salidasConsola.push(`Error: ${error.message}`);
-                            } else {
-                                salidasConsola.push(`Error: ${error}`);
-                            }
+                for (const instruccion of funcion.getInstrucciones()) {
+                    try {
+                        console.log('Tipo de instruccion: ', instruccion.tipoInstruccion);
+                        const resultado: TipoRetorno | undefined = instruccion.ejecutar(entornoFuncion);
+                        if (resultado !== undefined) {
+                            console.log("Resultado de la instrucción en la funcion:", resultado);
+                            return resultado;
+                        }
+                    } catch (error) {
+                        if (error instanceof Error) {
+                            salidasConsola.push(`Error: ${error.message}`);
+                        } else {
+                            salidasConsola.push(`Error: ${error}`);
                         }
                     }
                 }
+            }
+
+            if (funcion.getTipoInstruccion() === TipoInstruccion.PROCEDIMIENTO) {
+                const entornoFuncion: Entorno = funcion.getEntornoProcedimiento();
+                if (funcion.getParametros() && this.parametros.length > 0) {
+                    this.saveParams(entornoFuncion, funcion);
+                    console.log('Parametros de la funcion: ', entornoFuncion.listaId);
+                }
+
+                for (const instruccion of funcion.getInstrucciones()) {
+                    try {
+                        console.log('Tipo de instruccion: ', instruccion.tipoInstruccion);
+                        instruccion.ejecutar(entornoFuncion);
+                    } catch (error) {
+                        if (error instanceof Error) {
+                            salidasConsola.push(`Error: ${error.message}`);
+                        } else {
+                            salidasConsola.push(`Error: ${error}`);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    saveParams(entorno: Entorno, funcion: any) {
+        for (let i = 0; i < funcion.getParametros().length; i++) {
+            const parametro = funcion.getParametros()[i];
+            const valorParametro: TipoRetorno = this.parametros[i].ejecutar(entorno);
+            if (valorParametro.tipo === parametro.tipo) {
+                entorno.guardarVariable(parametro.id, valorParametro.valor, valorParametro.tipo);
+                console.log('Valor del parametro: ', entorno.getVariable(parametro.id));
+            } else {
+                salidasConsola.push(`Error: El tipo de dato del parametro ${parametro.id} no es valido`);
+                return;
             }
         }
     }
