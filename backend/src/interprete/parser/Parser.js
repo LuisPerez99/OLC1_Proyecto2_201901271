@@ -92,7 +92,7 @@ break;
 case 3:
  this.$.push($$[$0]); 
 break;
-case 4: case 34: case 38: case 69: case 119:
+case 4: case 34: case 38: case 57: case 69: case 119:
  this.$ = [$$[$0]]; 
 break;
 case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24: case 25: case 46: case 75: case 76: case 77: case 78: case 79: case 80: case 81: case 82: case 83: case 84: case 85: case 94: case 95:
@@ -189,7 +189,7 @@ break;
 case 36:
  this.$ = new SelMultiple(_$[$0-5].first_line, _$[$0-5].first_column, $$[$0-4], $$[$0-2], null); 
 break;
-case 37:
+case 37: case 56:
  this.$ = $$[$0-1]; this.$.push($$[$0]); 
 break;
 case 39:
@@ -259,6 +259,33 @@ break;
 case 54:
 
         this.$ = new DecProcedimiento(_$[$0-9].first_line, _$[$0-9].first_column, $$[$0-8], $$[$0-4], $$[$0-2]);
+    
+break;
+case 55:
+ this.$ = new DecObjeto(_$[$0-4].first_line, _$[$0-4].first_column, $$[$0-3], $$[$0-1]); 
+break;
+case 58:
+ 
+        if ($$[$0] === 0) {
+            let valor = new Primitivo(_$[$0-1].first_line, _$[$0-1].first_column, 0, $$[$0]);
+            this.$ = new Declaracion(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], $$[$0], valor); 
+        }
+        if ($$[$0] === 1) {
+            let valor = new Primitivo(_$[$0-1].first_line, _$[$0-1].first_column, 0.0, $$[$0]);
+            this.$ = new Declaracion(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], $$[$0], valor); 
+        }
+        if ($$[$0] === 2) {
+            let valor = new Primitivo(_$[$0-1].first_line, _$[$0-1].first_column, "", $$[$0]);
+            this.$ = new Declaracion(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], $$[$0], valor); 
+        }
+        if ($$[$0] === 3) {
+            let valor = new Primitivo(_$[$0-1].first_line, _$[$0-1].first_column, 'verdadero', $$[$0]);
+            this.$ = new Declaracion(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], $$[$0], valor); 
+        }
+        if ($$[$0] === 4) {
+            let valor = new Primitivo(_$[$0-1].first_line, _$[$0-1].first_column, '\u0000', $$[$0]);
+            this.$ = new Declaracion(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], $$[$0], valor); 
+        }
     
 break;
 case 65:
@@ -686,6 +713,7 @@ _handle_error:
     const { DecFuncion } = require('../clases/instrucciones/DecFuncion');
     const { DecProcedimiento } = require('../clases/instrucciones/DecProcedimiento');
     const { Ejecutar } = require('../clases/instrucciones/Ejecutar');
+    const { DecObjeto } = require('../clases/instrucciones/DecObjeto');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');

@@ -142,6 +142,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { DecFuncion } = require('../clases/instrucciones/DecFuncion');
     const { DecProcedimiento } = require('../clases/instrucciones/DecProcedimiento');
     const { Ejecutar } = require('../clases/instrucciones/Ejecutar');
+    const { DecObjeto } = require('../clases/instrucciones/DecObjeto');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
@@ -351,14 +352,35 @@ PROCEDIMIENTO :
     }   ;
 
 OBJETO :
-    PR_OBJETO TK_IDENTIFICADOR TK_PARIZQ ATRIBUTOS TK_PARDER ;
+    PR_OBJETO TK_IDENTIFICADOR TK_PARIZQ ATRIBUTOS TK_PARDER { $$ = new DecObjeto(@1.first_line, @1.first_column, $2, $4); }   ;
 
 ATRIBUTOS :
-    ATRIBUTOS ATRIBUTO |
-    ATRIBUTO ;
+    ATRIBUTOS ATRIBUTO { $$ = $1; $$.push($2); }    |
+    ATRIBUTO { $$ = [$1]; }   ;
 
 ATRIBUTO :
-    TK_IDENTIFICADOR TIPO ;
+    TK_IDENTIFICADOR TIPO { 
+        if ($2 === 0) {
+            let valor = new Primitivo(@1.first_line, @1.first_column, 0, $2);
+            $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
+        }
+        if ($2 === 1) {
+            let valor = new Primitivo(@1.first_line, @1.first_column, 0.0, $2);
+            $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
+        }
+        if ($2 === 2) {
+            let valor = new Primitivo(@1.first_line, @1.first_column, "", $2);
+            $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
+        }
+        if ($2 === 3) {
+            let valor = new Primitivo(@1.first_line, @1.first_column, 'verdadero', $2);
+            $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
+        }
+        if ($2 === 4) {
+            let valor = new Primitivo(@1.first_line, @1.first_column, '\u0000', $2);
+            $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
+        }
+    } ;
 
 METODO_OBJ :
     TK_IDENTIFICADOR TK_ASIGN PR_METODO TK_IDENTIFICADOR INSTRUCCIONES PR_FIN PR_METODO |
