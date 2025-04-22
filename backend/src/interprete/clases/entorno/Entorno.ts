@@ -7,6 +7,7 @@ import { Instruccion } from "../abstractas/Instruccion";
 export class Entorno {
     public listaId: Map<string, Simbolo> = new Map<string, Simbolo>();
     public listaFunciones: Map<string, Instruccion> = new Map<string, Instruccion>();
+    public listaObjetos: Map<string, Instruccion> = new Map<string, Instruccion>();
 
     constructor(private anterior: Entorno | null, public nombre: string) {}
 
@@ -56,6 +57,24 @@ export class Entorno {
         while (entorno != null) {
             if (entorno.listaFunciones.has(id)) {
                 return entorno.listaFunciones.get(id)!;
+            }
+            entorno = entorno.anterior;
+        }
+        return null;
+    }
+
+    public guardarObjeto(id: string, objeto: Instruccion) {
+        let entorno: Entorno = this;
+        if (!entorno.listaObjetos.has(id)) {
+            entorno.listaObjetos.set(id, objeto);
+        }
+    }
+
+    public getObjeto(id: string): Instruccion | null {
+        let entorno: Entorno | null = this;
+        while (entorno != null) {
+            if (entorno.listaObjetos.has(id)) {
+                return entorno.listaObjetos.get(id)!;
             }
             entorno = entorno.anterior;
         }

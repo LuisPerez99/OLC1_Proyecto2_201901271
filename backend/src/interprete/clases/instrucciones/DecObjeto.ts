@@ -1,0 +1,41 @@
+import { Instruccion } from "../abstractas/Instruccion";
+import { Entorno } from "../entorno/Entorno";
+import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
+
+export class DecObjeto extends Instruccion {
+    constructor(linea: number, columna: number, private id: string, private atributos: Instruccion[]) {
+        super(linea, columna, TipoInstruccion.OBJETO);
+    }
+
+    private entornoObjeto: Entorno | null = null;
+
+    public ejecutar(entorno: Entorno) {
+        this.entornoObjeto = new Entorno(entorno, 'Objeto ' + this.id);
+
+        entorno.guardarObjeto(this.id, this);
+    }
+    public getId(): string {
+        return this.id;
+    }
+    public getAtributos(): Instruccion[] {
+        return this.atributos;
+    }
+    public setAtributos(atributos: Instruccion[]) {
+        this.atributos = atributos;
+    }
+    public setId(id: string) {
+        this.id = id;
+    }
+    public getTipoInstruccion(): TipoInstruccion {
+        return this.tipoInstruccion;
+    }
+    public setTipoInstruccion(tipoInstruccion: TipoInstruccion) {
+        this.tipoInstruccion = tipoInstruccion;
+    }
+    public getEntornoObjeto(): Entorno | null {
+        return this.entornoObjeto;
+    }
+    public setEntornoObjeto(entornoObjeto: Entorno | null) {
+        this.entornoObjeto = entornoObjeto;
+    }
+}
