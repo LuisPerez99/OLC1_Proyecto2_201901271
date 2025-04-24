@@ -14,13 +14,13 @@ export class Para extends Instruccion {
         const entornoLocal: Entorno = new Entorno(entorno, 'Local');
         this.valInicial.ejecutar(entornoLocal);
         let id: string = '';
-
+        
         if ('id' in this.valInicial) {
             id = this.valInicial.id as string;
         }
-
+        
         const valInicial: Simbolo | null = entornoLocal.getVariable(id);
-
+        
         if (valInicial) {
             const valFinal: TipoRetorno = this.valFinal.ejecutar(entornoLocal);
             let valor: number = valInicial.valor;

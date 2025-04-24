@@ -7,9 +7,6 @@ export function getSalida(): string {
     var salida = "";
     for (let i = 0; i < salidasConsola.length; i++) {
         salida += salidasConsola[i];
-        if (i < salidasConsola.length - 1) {
-            salida += "\n";
-        }
     }
     if (errores.length > 0) {
         if (salida != "") {

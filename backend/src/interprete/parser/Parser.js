@@ -109,7 +109,7 @@ case 27: case 29:
 break;
 case 28:
  
-        if ($$[$0] === 0) {
+        if ($$[$0] === Tipo.ENTERO) {
             let valores = [];
             for (let i = 0; i < $$[$0-2].length; i++) {
                 let valor = new Primitivo(_$[$0-3].first_line, _$[$0-3].first_column, 0, $$[$0]);
@@ -117,7 +117,7 @@ case 28:
             }
             this.$ = new Declaracion(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-2], $$[$0], valores); 
         }
-        if ($$[$0] === 1) {
+        if ($$[$0] === Tipo.DECIMAL) {
             let valores = [];
             for (let i = 0; i < $$[$0-2].length; i++) {
                 let valor = new Primitivo(_$[$0-3].first_line, _$[$0-3].first_column, 0.0, $$[$0]);
@@ -125,7 +125,7 @@ case 28:
             }
             this.$ = new Declaracion(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-2], $$[$0], valores); 
         }
-        if ($$[$0] === 2) {
+        if ($$[$0] === Tipo.CADENA) {
             let valores = [];
             for (let i = 0; i < $$[$0-2].length; i++) {
                 let valor = new Primitivo(_$[$0-3].first_line, _$[$0-3].first_column, "", $$[$0]);
@@ -133,7 +133,7 @@ case 28:
             }
             this.$ = new Declaracion(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-2], $$[$0], valores); 
         }
-        if ($$[$0] === 3) {
+        if ($$[$0] === Tipo.BOOLEANO) {
             let valores = [];
             for (let i = 0; i < $$[$0-2].length; i++) {
                 let valor = new Primitivo(_$[$0-3].first_line, _$[$0-3].first_column, 'verdadero', $$[$0]);
@@ -141,7 +141,7 @@ case 28:
             }
             this.$ = new Declaracion(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-2], $$[$0], valores); 
         }
-        if ($$[$0] === 4) {
+        if ($$[$0] === Tipo.CARACTER) {
             let valores = [];
             for (let i = 0; i < $$[$0-2].length; i++) {
                 let valor = new Primitivo(_$[$0-3].first_line, _$[$0-3].first_column, '\u0000', $$[$0]);
@@ -153,23 +153,23 @@ case 28:
 break;
 case 30:
  
-        if ($$[$0] === 0) {
+        if ($$[$0] === Tipo.ENTERO) {
             let valor = new Primitivo(_$[$0-3].first_line, _$[$0-3].first_column, 0, $$[$0]);
             this.$ = new Declaracion(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-2], $$[$0], valor); 
         }
-        if ($$[$0] === 1) {
+        if ($$[$0] === Tipo.DECIMAL) {
             let valor = new Primitivo(_$[$0-3].first_line, _$[$0-3].first_column, 0.0, $$[$0]);
             this.$ = new Declaracion(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-2], $$[$0], valor); 
         }
-        if ($$[$0] === 2) {
+        if ($$[$0] === Tipo.CADENA) {
             let valor = new Primitivo(_$[$0-3].first_line, _$[$0-3].first_column, "", $$[$0]);
             this.$ = new Declaracion(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-2], $$[$0], valor); 
         }
-        if ($$[$0] === 3) {
+        if ($$[$0] === Tipo.BOOLEANO) {
             let valor = new Primitivo(_$[$0-3].first_line, _$[$0-3].first_column, 'verdadero', $$[$0]);
             this.$ = new Declaracion(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-2], $$[$0], valor); 
         }
-        if ($$[$0] === 4) {
+        if ($$[$0] === Tipo.CARACTER) {
             let valor = new Primitivo(_$[$0-3].first_line, _$[$0-3].first_column, '\u0000', $$[$0]);
             this.$ = new Declaracion(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-2], $$[$0], valor); 
         }
@@ -266,23 +266,23 @@ case 55:
 break;
 case 58:
  
-        if ($$[$0] === 0) {
+        if ($$[$0] === Tipo.ENTERO) {
             let valor = new Primitivo(_$[$0-1].first_line, _$[$0-1].first_column, 0, $$[$0]);
             this.$ = new Declaracion(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], $$[$0], valor); 
         }
-        if ($$[$0] === 1) {
+        if ($$[$0] === Tipo.DECIMAL) {
             let valor = new Primitivo(_$[$0-1].first_line, _$[$0-1].first_column, 0.0, $$[$0]);
             this.$ = new Declaracion(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], $$[$0], valor); 
         }
-        if ($$[$0] === 2) {
+        if ($$[$0] === Tipo.CADENA) {
             let valor = new Primitivo(_$[$0-1].first_line, _$[$0-1].first_column, "", $$[$0]);
             this.$ = new Declaracion(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], $$[$0], valor); 
         }
-        if ($$[$0] === 3) {
+        if ($$[$0] === Tipo.BOOLEANO) {
             let valor = new Primitivo(_$[$0-1].first_line, _$[$0-1].first_column, 'verdadero', $$[$0]);
             this.$ = new Declaracion(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], $$[$0], valor); 
         }
-        if ($$[$0] === 4) {
+        if ($$[$0] === Tipo.CARACTER) {
             let valor = new Primitivo(_$[$0-1].first_line, _$[$0-1].first_column, '\u0000', $$[$0]);
             this.$ = new Declaracion(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], $$[$0], valor); 
         }
@@ -296,23 +296,23 @@ case 66:
 break;
 case 70:
  
-        if ($$[$0] === 0) {
+        if ($$[$0] === Tipo.ENTERO) {
             let valor = new Primitivo(_$[$0-1].first_line, _$[$0-1].first_column, 0, $$[$0]);
             this.$ = new Declaracion(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], $$[$0], valor); 
         }
-        if ($$[$0] === 1) {
+        if ($$[$0] === Tipo.DECIMAL) {
             let valor = new Primitivo(_$[$0-1].first_line, _$[$0-1].first_column, 0.0, $$[$0]);
             this.$ = new Declaracion(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], $$[$0], valor); 
         }
-        if ($$[$0] === 2) {
+        if ($$[$0] === Tipo.CADENA) {
             let valor = new Primitivo(_$[$0-1].first_line, _$[$0-1].first_column, "", $$[$0]);
             this.$ = new Declaracion(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], $$[$0], valor); 
         }
-        if ($$[$0] === 3) {
+        if ($$[$0] === Tipo.BOOLEANO) {
             let valor = new Primitivo(_$[$0-1].first_line, _$[$0-1].first_column, 'verdadero', $$[$0]);
             this.$ = new Declaracion(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], $$[$0], valor); 
         }
-        if ($$[$0] === 4) {
+        if ($$[$0] === Tipo.CARACTER) {
             let valor = new Primitivo(_$[$0-1].first_line, _$[$0-1].first_column, '\u0000', $$[$0]);
             this.$ = new Declaracion(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], $$[$0], valor); 
         }

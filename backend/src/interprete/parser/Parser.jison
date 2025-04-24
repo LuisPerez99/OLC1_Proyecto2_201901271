@@ -207,7 +207,7 @@ INSTRUCCION :
 DECLARACION :
     PR_INGRESAR LISTA_VARIABLES PR_COMO TIPO PR_CON PR_VALOR EXPRESION  { $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, $7); }  |
     PR_INGRESAR LISTA_VARIABLES PR_COMO TIPO { 
-        if ($4 === 0) {
+        if ($4 === Tipo.ENTERO) {
             let valores = [];
             for (let i = 0; i < $2.length; i++) {
                 let valor = new Primitivo(@1.first_line, @1.first_column, 0, $4);
@@ -215,7 +215,7 @@ DECLARACION :
             }
             $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valores); 
         }
-        if ($4 === 1) {
+        if ($4 === Tipo.DECIMAL) {
             let valores = [];
             for (let i = 0; i < $2.length; i++) {
                 let valor = new Primitivo(@1.first_line, @1.first_column, 0.0, $4);
@@ -223,7 +223,7 @@ DECLARACION :
             }
             $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valores); 
         }
-        if ($4 === 2) {
+        if ($4 === Tipo.CADENA) {
             let valores = [];
             for (let i = 0; i < $2.length; i++) {
                 let valor = new Primitivo(@1.first_line, @1.first_column, "", $4);
@@ -231,7 +231,7 @@ DECLARACION :
             }
             $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valores); 
         }
-        if ($4 === 3) {
+        if ($4 === Tipo.BOOLEANO) {
             let valores = [];
             for (let i = 0; i < $2.length; i++) {
                 let valor = new Primitivo(@1.first_line, @1.first_column, 'verdadero', $4);
@@ -239,7 +239,7 @@ DECLARACION :
             }
             $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valores); 
         }
-        if ($4 === 4) {
+        if ($4 === Tipo.CARACTER) {
             let valores = [];
             for (let i = 0; i < $2.length; i++) {
                 let valor = new Primitivo(@1.first_line, @1.first_column, '\u0000', $4);
@@ -250,23 +250,23 @@ DECLARACION :
     }    |
     PR_INGRESAR TK_IDENTIFICADOR PR_COMO TIPO PR_CON PR_VALOR EXPRESION  { $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, $7); }  |
     PR_INGRESAR TK_IDENTIFICADOR PR_COMO TIPO  { 
-        if ($4 === 0) {
+        if ($4 === Tipo.ENTERO) {
             let valor = new Primitivo(@1.first_line, @1.first_column, 0, $4);
             $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valor); 
         }
-        if ($4 === 1) {
+        if ($4 === Tipo.DECIMAL) {
             let valor = new Primitivo(@1.first_line, @1.first_column, 0.0, $4);
             $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valor); 
         }
-        if ($4 === 2) {
+        if ($4 === Tipo.CADENA) {
             let valor = new Primitivo(@1.first_line, @1.first_column, "", $4);
             $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valor); 
         }
-        if ($4 === 3) {
+        if ($4 === Tipo.BOOLEANO) {
             let valor = new Primitivo(@1.first_line, @1.first_column, 'verdadero', $4);
             $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valor); 
         }
-        if ($4 === 4) {
+        if ($4 === Tipo.CARACTER) {
             let valor = new Primitivo(@1.first_line, @1.first_column, '\u0000', $4);
             $$ = new Declaracion(@1.first_line, @1.first_column, $2, $4, valor); 
         }
@@ -360,23 +360,23 @@ ATRIBUTOS :
 
 ATRIBUTO :
     TK_IDENTIFICADOR TIPO { 
-        if ($2 === 0) {
+        if ($2 === Tipo.ENTERO) {
             let valor = new Primitivo(@1.first_line, @1.first_column, 0, $2);
             $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
         }
-        if ($2 === 1) {
+        if ($2 === Tipo.DECIMAL) {
             let valor = new Primitivo(@1.first_line, @1.first_column, 0.0, $2);
             $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
         }
-        if ($2 === 2) {
+        if ($2 === Tipo.CADENA) {
             let valor = new Primitivo(@1.first_line, @1.first_column, "", $2);
             $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
         }
-        if ($2 === 3) {
+        if ($2 === Tipo.BOOLEANO) {
             let valor = new Primitivo(@1.first_line, @1.first_column, 'verdadero', $2);
             $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
         }
-        if ($2 === 4) {
+        if ($2 === Tipo.CARACTER) {
             let valor = new Primitivo(@1.first_line, @1.first_column, '\u0000', $2);
             $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
         }
@@ -405,23 +405,23 @@ LISTA_PARAMETROS :
 
 PARAMETRO :
     TK_IDENTIFICADOR TIPO { 
-        if ($2 === 0) {
+        if ($2 === Tipo.ENTERO) {
             let valor = new Primitivo(@1.first_line, @1.first_column, 0, $2);
             $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
         }
-        if ($2 === 1) {
+        if ($2 === Tipo.DECIMAL) {
             let valor = new Primitivo(@1.first_line, @1.first_column, 0.0, $2);
             $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
         }
-        if ($2 === 2) {
+        if ($2 === Tipo.CADENA) {
             let valor = new Primitivo(@1.first_line, @1.first_column, "", $2);
             $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
         }
-        if ($2 === 3) {
+        if ($2 === Tipo.BOOLEANO) {
             let valor = new Primitivo(@1.first_line, @1.first_column, 'verdadero', $2);
             $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
         }
-        if ($2 === 4) {
+        if ($2 === Tipo.CARACTER) {
             let valor = new Primitivo(@1.first_line, @1.first_column, '\u0000', $2);
             $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
         }

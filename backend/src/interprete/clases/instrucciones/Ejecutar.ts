@@ -16,7 +16,7 @@ export class Ejecutar extends Instruccion {
         console.log('-----------------------------------------------------');
         console.log('Funcion a ejecutar: ', funcion?.id);
         console.log('------------------------------------------------------');
-
+        
         if (funcion) {
             if (funcion.getTipoInstruccion() === TipoInstruccion.FUNCION) {
                 const entornoFuncion: Entorno = funcion.getEntornoFuncion();
@@ -24,7 +24,7 @@ export class Ejecutar extends Instruccion {
                     this.saveParams(entornoFuncion, funcion);
                     console.log('Parametros de la funcion: ', entornoFuncion.listaId);
                 }
-
+                
                 for (const instruccion of funcion.getInstrucciones()) {
                     try {
                         console.log('Tipo de instruccion: ', instruccion.tipoInstruccion);
@@ -47,12 +47,16 @@ export class Ejecutar extends Instruccion {
                 const entornoFuncion: Entorno = funcion.getEntornoProcedimiento();
                 if (funcion.getParametros() && this.parametros.length > 0) {
                     this.saveParams(entornoFuncion, funcion);
+                    console.log('------------------------------------------------------');
                     console.log('Parametros de la funcion: ', entornoFuncion.listaId);
+                    console.log('------------------------------------------------------');
                 }
-
+                
                 for (const instruccion of funcion.getInstrucciones()) {
                     try {
+                        console.log('------------------------------------------------------');
                         console.log('Tipo de instruccion: ', instruccion.tipoInstruccion);
+                        console.log('------------------------------------------------------');
                         instruccion.ejecutar(entornoFuncion);
                     } catch (error) {
                         if (error instanceof Error) {

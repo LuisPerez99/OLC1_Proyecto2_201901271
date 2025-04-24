@@ -13,6 +13,11 @@ export class Asignacion extends Instruccion {
         console.log('Lista de valores: ', this.valor);
         if (typeof this.id === 'string') {
             const valor: TipoRetorno = this.valor.ejecutar(entorno);
+
+            if (!entorno.getVariable(this.id)) {
+                entorno.guardarVariable(this.id, valor.valor, valor.tipo);
+            }
+
             if (valor.tipo === entorno.getVariable(this.id)?.tipo) {
                 entorno.getVariable(this.id)?.setValor(valor.valor);
             }
@@ -23,6 +28,9 @@ export class Asignacion extends Instruccion {
             for (let i = 0; i < this.id.length; i++) {
                 
                 if (listaValores[i].tipo === entorno.getVariable(this.id[i])?.tipo) {
+                    if (!entorno.getVariable(this.id[i])) {
+                        entorno.guardarVariable(this.id[i], listaValores[i].valor, listaValores[i].tipo);
+                    }
                     entorno.getVariable(this.id[i])?.setValor(listaValores[i].valor);
                 }
             }
