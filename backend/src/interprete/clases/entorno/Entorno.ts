@@ -3,11 +3,14 @@ import { Console } from "console";
 import { Tipo } from "../../utilidades/Tipo";
 import { salidasConsola } from "../../utilidades/Salida";
 import { Instruccion } from "../abstractas/Instruccion";
+import { Funcion } from "../instrucciones/Funcion";
+import { Objeto } from "../instrucciones/Objeto";
+import { Procedimiento } from "../instrucciones/Procedimiento";
 
 export class Entorno {
     public listaId: Map<string, Simbolo> = new Map<string, Simbolo>();
-    public listaFunciones: Map<string, Instruccion> = new Map<string, Instruccion>();
-    public listaObjetos: Map<string, Instruccion> = new Map<string, Instruccion>();
+    public listaFunciones: Map<string, Funcion | Procedimiento> = new Map<string, Funcion | Procedimiento>();
+    public listaObjetos: Map<string, Objeto> = new Map<string, Objeto>();
 
     constructor(private anterior: Entorno | null, public nombre: string) {}
 
@@ -45,14 +48,14 @@ export class Entorno {
         }
     }
 
-    public guardarFuncion(id: string, funcion: Instruccion) {
+    public guardarFuncion(id: string, funcion: Funcion | Procedimiento) {
         let entorno: Entorno = this;
         if (!entorno.listaFunciones.has(id)) {
             entorno.listaFunciones.set(id, funcion);
         }
     }
 
-    public getFuncion(id: string): Instruccion | null {
+    public getFuncion(id: string): Funcion | Procedimiento | null {
         let entorno: Entorno | null = this;
         while (entorno != null) {
             if (entorno.listaFunciones.has(id)) {
@@ -63,14 +66,14 @@ export class Entorno {
         return null;
     }
 
-    public guardarObjeto(id: string, objeto: Instruccion) {
+    public guardarObjeto(id: string, objeto: Objeto) {
         let entorno: Entorno = this;
         if (!entorno.listaObjetos.has(id)) {
             entorno.listaObjetos.set(id, objeto);
         }
     }
 
-    public getObjeto(id: string): Instruccion | null {
+    public getObjeto(id: string): Objeto | null {
         let entorno: Entorno | null = this;
         while (entorno != null) {
             if (entorno.listaObjetos.has(id)) {

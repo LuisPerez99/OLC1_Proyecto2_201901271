@@ -1,66 +1,47 @@
 import { Instruccion } from "../abstractas/Instruccion";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { Entorno } from "../entorno/Entorno";
-import { Tipo } from "../../utilidades/Tipo";
 
-export class DecFuncion extends Instruccion {
-    constructor(linea: number, columna: number, private id: string, private tipo: Tipo, private parametros: any[], private instrucciones: Instruccion[]) {
-        super(linea, columna, TipoInstruccion.FUNCION);
+export class Procedimiento extends Instruccion {
+    constructor(linea: number, columna: number, private id: string, private parametros: any[], private instrucciones: Instruccion[]) {
+        super(linea, columna, TipoInstruccion.PROCEDIMIENTO);
     }
 
-    private entornoFuncion: Entorno | null = null;
+    private entornoProcedimiento: Entorno | null = null;
 
     public ejecutar(entorno: Entorno) {
-        this.entornoFuncion = new Entorno(entorno, 'Funcion ' + this.id);
+        this.entornoProcedimiento = new Entorno(entorno, 'Procedimiento ' + this.id);
 
         entorno.guardarFuncion(this.id, this);
     }
-
     public getId(): string {
         return this.id;
     }
-
-    public getTipo(): Tipo {
-        return this.tipo;
-    }
-
     public getInstrucciones(): Instruccion[] {
         return this.instrucciones;
     }
-
     public getParametros(): any[] {
         return this.parametros;
     }
-
     public setParametros(parametros: any[]) {
         this.parametros = parametros;
     }
-
     public setInstrucciones(instrucciones: Instruccion[]) {
         this.instrucciones = instrucciones;
     }
-
-    public setTipo(tipo: Tipo) {
-        this.tipo = tipo;
-    }
-
     public setId(id: string) {
         this.id = id;
     }
-
     public getTipoInstruccion(): TipoInstruccion {
         return this.tipoInstruccion;
     }
-
     public setTipoInstruccion(tipoInstruccion: TipoInstruccion) {
         this.tipoInstruccion = tipoInstruccion;
     }
-
-    public getEntornoFuncion(): Entorno | null {
-        return this.entornoFuncion;
+    public getEntornoProcedimiento(): Entorno | null {
+        return this.entornoProcedimiento;
     }
-
-    public setEntornoFuncion(entornoFuncion: Entorno) {
-        this.entornoFuncion = entornoFuncion;
+    public setEntornoProcedimiento(entornoProcedimiento: Entorno | null) {
+        this.entornoProcedimiento = entornoProcedimiento;
     }
 }

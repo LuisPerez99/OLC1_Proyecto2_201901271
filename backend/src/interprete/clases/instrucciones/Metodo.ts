@@ -2,7 +2,7 @@ import { Instruccion } from "../abstractas/Instruccion";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { Entorno } from "../entorno/Entorno";
 
-export class DecMetodo extends Instruccion {
+export class Metodo extends Instruccion {
     constructor(linea: number, columna: number, private idObjeto: string, private id: string, private parametros: any[], private instrucciones: Instruccion[]) {
         super(linea, columna, TipoInstruccion.METODO_OBJ);
     }
