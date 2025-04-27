@@ -77,8 +77,8 @@ export class Ejecutar extends Instruccion {
                     console.log('------------------------------------------------------');
                     if (funcion.getTipoInstruccion() === TipoInstruccion.METODO_OBJ) {
                         const entornoFuncion: Entorno = funcion.getEntornoMetodo();
-                        console.log('params: ', this.parametros.length, ' - ', this.parametros);
                         if (funcion.getParametros()) {
+                            console.log('params: ', this.parametros.length, ' - ', this.parametros);
                             this.saveParams(entornoFuncion, funcion);
                             console.log('------------------------------------------------------');
                             console.log('Parametros de la funcion: ', entornoFuncion.listaId);

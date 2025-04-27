@@ -142,11 +142,11 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { Repetir } = require('../clases/instrucciones/Repetir');
     const { Detener } = require('../clases/instrucciones/Detener');
     const { Continuar } = require('../clases/instrucciones/Continuar');
-    const { DecFuncion } = require('../clases/instrucciones/DecFuncion');
-    const { DecProcedimiento } = require('../clases/instrucciones/DecProcedimiento');
+    const { Funcion } = require('../clases/instrucciones/Funcion');
+    const { Procedimiento } = require('../clases/instrucciones/Procedimiento');
     const { Ejecutar } = require('../clases/instrucciones/Ejecutar');
-    const { DecObjeto } = require('../clases/instrucciones/DecObjeto');
-    const { DecMetodo } = require('../clases/instrucciones/DecMetodo');
+    const { Objeto } = require('../clases/instrucciones/Objeto');
+    const { Metodo } = require('../clases/instrucciones/Metodo');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
@@ -349,14 +349,14 @@ CONTINUAR :
 
 PROCEDIMIENTO :
     PR_PROCEDIMIENTO TK_IDENTIFICADOR INSTRUCCIONES PR_FIN PR_PROCEDIMIENTO {  
-        $$ = new DecProcedimiento(@1.first_line, @1.first_column, $2, null, $3);
+        $$ = new Procedimiento(@1.first_line, @1.first_column, $2, null, $3);
     }   |
     PR_PROCEDIMIENTO TK_IDENTIFICADOR PR_CON PR_PARAMETROS TK_PARIZQ LISTA_PARAMETROS TK_PARDER INSTRUCCIONES PR_FIN PR_PROCEDIMIENTO {
-        $$ = new DecProcedimiento(@1.first_line, @1.first_column, $2, $6, $8);
+        $$ = new Procedimiento(@1.first_line, @1.first_column, $2, $6, $8);
     }   ;
 
 OBJETO :
-    PR_OBJETO TK_IDENTIFICADOR TK_PARIZQ ATRIBUTOS TK_PARDER { $$ = new DecObjeto(@1.first_line, @1.first_column, $2, $4); }   ;
+    PR_OBJETO TK_IDENTIFICADOR TK_PARIZQ ATRIBUTOS TK_PARDER { $$ = new Objeto(@1.first_line, @1.first_column, $2, $4); }   ;
 
 ATRIBUTOS :
     ATRIBUTOS ATRIBUTO { $$ = $1; $$.push($2); }    |
@@ -387,8 +387,8 @@ ATRIBUTO :
     } ;
 1
 METODO_OBJ :
-    TK_IDENTIFICADOR TK_ASIGN PR_METODO TK_IDENTIFICADOR INSTRUCCIONES PR_FIN PR_METODO { $$ = new DecMetodo(@1.first_line, @1.first_column, $1, $4, null, $5); }   |
-    TK_IDENTIFICADOR TK_ASIGN PR_METODO TK_IDENTIFICADOR PR_CON PR_PARAMETROS TK_PARIZQ LISTA_PARAMETROS TK_PARDER INSTRUCCIONES PR_FIN PR_METODO { $$ = new DecMetodo(@1.first_line, @1.first_column, $1, $4, $8, $10); }   ;
+    TK_IDENTIFICADOR TK_ASIGN PR_METODO TK_IDENTIFICADOR INSTRUCCIONES PR_FIN PR_METODO { $$ = new Metodo(@1.first_line, @1.first_column, $1, $4, null, $5); }   |
+    TK_IDENTIFICADOR TK_ASIGN PR_METODO TK_IDENTIFICADOR PR_CON PR_PARAMETROS TK_PARIZQ LISTA_PARAMETROS TK_PARDER INSTRUCCIONES PR_FIN PR_METODO { $$ = new Metodo(@1.first_line, @1.first_column, $1, $4, $8, $10); }   ;
 
 INST_OBJETO :
     PR_INGRESAR PR_OBJETO TK_IDENTIFICADOR TK_IDENTIFICADOR TK_ASIGN TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER ;
@@ -520,10 +520,10 @@ BOOLEANO :
 
 FUNCION :
     PR_FUNCION TK_IDENTIFICADOR TIPO INSTRUCCIONES PR_FIN PR_FUNCION {
-        $$ = new DecFuncion(@1.first_line, @1.first_column, $2, $3, null, $4);
+        $$ = new Funcion(@1.first_line, @1.first_column, $2, $3, null, $4);
     }   |
     PR_FUNCION TK_IDENTIFICADOR TIPO PR_CON PR_PARAMETROS TK_PARIZQ LISTA_PARAMETROS TK_PARDER INSTRUCCIONES PR_FIN PR_FUNCION {
-        $$ = new DecFuncion(@1.first_line, @1.first_column, $2, $3, $7, $9);
+        $$ = new Funcion(@1.first_line, @1.first_column, $2, $3, $7, $9);
 
     }   ;
 
