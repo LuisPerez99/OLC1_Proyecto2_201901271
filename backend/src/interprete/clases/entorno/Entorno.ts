@@ -6,11 +6,13 @@ import { Instruccion } from "../abstractas/Instruccion";
 import { Funcion } from "../instrucciones/Funcion";
 import { Objeto } from "../instrucciones/Objeto";
 import { Procedimiento } from "../instrucciones/Procedimiento";
+import { InstObjeto } from "../instrucciones/InstObjeto";
 
 export class Entorno {
     public listaId: Map<string, Simbolo> = new Map<string, Simbolo>();
     public listaFunciones: Map<string, Funcion | Procedimiento> = new Map<string, Funcion | Procedimiento>();
     public listaObjetos: Map<string, Objeto> = new Map<string, Objeto>();
+    public instanciasObjetos: Map<string, InstObjeto> = new Map<string, InstObjeto>();
 
     constructor(private anterior: Entorno | null, public nombre: string) {}
 

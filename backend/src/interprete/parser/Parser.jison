@@ -147,6 +147,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { Ejecutar } = require('../clases/instrucciones/Ejecutar');
     const { Objeto } = require('../clases/instrucciones/Objeto');
     const { Metodo } = require('../clases/instrucciones/Metodo');
+    const { InstObjeto } = require('../clases/instrucciones/InstObjeto');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
@@ -391,7 +392,10 @@ METODO_OBJ :
     TK_IDENTIFICADOR TK_ASIGN PR_METODO TK_IDENTIFICADOR PR_CON PR_PARAMETROS TK_PARIZQ LISTA_PARAMETROS TK_PARDER INSTRUCCIONES PR_FIN PR_METODO { $$ = new Metodo(@1.first_line, @1.first_column, $1, $4, $8, $10); }   ;
 
 INST_OBJETO :
-    PR_INGRESAR PR_OBJETO TK_IDENTIFICADOR TK_IDENTIFICADOR TK_ASIGN TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER ;
+    PR_INGRESAR PR_OBJETO TK_IDENTIFICADOR TK_IDENTIFICADOR TK_ASIGN TK_IDENTIFICADOR EXPRESION { 
+        console.log("lista:", $7);
+        $$ = new InstObjeto(@1.first_line, @1.first_column, $3, $4, $6, $7);
+    }   ;
 
 ACCESO_OBJ :
     TK_IDENTIFICADOR TK_PUNTO TK_IDENTIFICADOR |

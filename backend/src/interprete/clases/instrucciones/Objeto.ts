@@ -1,6 +1,7 @@
 import { Instruccion } from "../abstractas/Instruccion";
 import { Entorno } from "../entorno/Entorno";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
+import { salidasConsola } from "../../utilidades/Salida";
 
 export class Objeto extends Instruccion {
     constructor(linea: number, columna: number, private id: string, private atributos: Instruccion[]) {
@@ -12,6 +13,19 @@ export class Objeto extends Instruccion {
     public ejecutar(entorno: Entorno) {
         this.entornoObjeto = new Entorno(entorno, 'Objeto ' + this.id);
 
+        for (const atributo of this.atributos) {
+            try {
+                atributo.ejecutar(this.entornoObjeto);
+            }
+            catch (error) {
+                if (error instanceof Error) {
+                    salidasConsola.push(`Error: ${error.message}`);
+                } else {
+                    salidasConsola.push(`Error: ${error}`);
+                }
+            }
+        }
+        console.log('Entorno objeto: ', this.entornoObjeto);
         entorno.guardarObjeto(this.id, this);
     }
     public getId(): string {
