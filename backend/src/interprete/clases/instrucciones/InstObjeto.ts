@@ -3,6 +3,7 @@ import { Entorno } from "../entorno/Entorno";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { salidasConsola } from "../../utilidades/Salida";
 import { Objeto } from "./Objeto";
+import { Simbolo } from "../entorno/Simbolo";
 
 export class InstObjeto extends Instruccion {
     constructor(linea: number, columna: number, private idObjeto: string, private id: string, private parametros: any[] | any) {
@@ -16,8 +17,16 @@ export class InstObjeto extends Instruccion {
             if (entornoObjeto) {
                 const keys: MapIterator<string> = entornoObjeto.listaId.keys();
                 for (const key of keys) {
+                    let i = 0;
+                    const valor = entornoObjeto.getVariable(key);
+                    console.log(entornoObjeto.listaId.get(key));
+                    if (valor) {
+                        if (valor.tipo === this.parametros[i].tipo) {
+                            entornoObjeto.getVariable(key)?.setValor(this.parametros[i].valor);
+                        }
+                    }
+                    i++;
                 }
-                console.log(entornoObjeto.listaId.keys());
             }
         } else {
             salidasConsola.push(`Error: El objeto ${this.idObjeto} no existe.`);

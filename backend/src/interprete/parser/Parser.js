@@ -297,7 +297,7 @@ break;
 case 61:
  
         console.log("lista:", $$[$0]);
-        this.$ = new InstObjeto(_$[$0-6].first_line, _$[$0-6].first_column, $$[$0-4], $$[$0-3], $$[$0-1], $$[$0]);
+        this.$ = new InstObjeto(_$[$0-6].first_line, _$[$0-6].first_column, $$[$0-4], $$[$0-3], $$[$0]);
     
 break;
 case 65:

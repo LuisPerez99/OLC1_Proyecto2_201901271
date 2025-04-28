@@ -394,7 +394,7 @@ METODO_OBJ :
 INST_OBJETO :
     PR_INGRESAR PR_OBJETO TK_IDENTIFICADOR TK_IDENTIFICADOR TK_ASIGN TK_IDENTIFICADOR EXPRESION { 
         console.log("lista:", $7);
-        $$ = new InstObjeto(@1.first_line, @1.first_column, $3, $4, $6, $7);
+        $$ = new InstObjeto(@1.first_line, @1.first_column, $3, $4, $7);
     }   ;
 
 ACCESO_OBJ :
