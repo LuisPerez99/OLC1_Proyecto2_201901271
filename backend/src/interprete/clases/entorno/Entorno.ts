@@ -10,6 +10,7 @@ import { InstObjeto } from "../instrucciones/InstObjeto";
 
 export class Entorno {
     public listaId: Map<string, Simbolo> = new Map<string, Simbolo>();
+    public listas: Map<string, any> = new Map<string, Simbolo>();
     public listaFunciones: Map<string, Funcion | Procedimiento> = new Map<string, Funcion | Procedimiento>();
     public listaObjetos: Map<string, Objeto> = new Map<string, Objeto>();
     public instanciasObjetos: Map<string, InstObjeto> = new Map<string, InstObjeto>();
@@ -42,6 +43,39 @@ export class Entorno {
                 const simbolo: Simbolo | undefined = entorno.listaId.get(id);
                 if (simbolo) {
                     simbolo.valor = valor;
+                    simbolo.tipo = tipo;
+                    return;
+                }
+            }
+            entorno = entorno.anterior;
+        }
+    }
+
+    public guardarLista(id: string, lista: any, tipo: Tipo) {
+        let entorno: Entorno = this;
+        if (!entorno.listas.has(id)) {
+            entorno.listas.set(id, new Simbolo(lista, id, tipo));
+        }
+    }
+
+    public getLista(id: string): Simbolo | null {
+        let entorno: Entorno | null = this;
+        while (entorno != null) {
+            if (entorno.listas.has(id)) {
+                return entorno.listas.get(id)!;
+            }
+            entorno = entorno.anterior;
+        }
+        return null;
+    }
+
+    public setLista(id: string, lista: any, tipo: Tipo) {
+        let entorno: Entorno | null = this;
+        while (entorno != null) {
+            if (entorno.listas.has(id)) {
+                const simbolo: Simbolo | undefined = entorno.listas.get(id);
+                if (simbolo) {
+                    simbolo.valor = lista;
                     simbolo.tipo = tipo;
                     return;
                 }

@@ -106,13 +106,13 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 '^' { return 'TK_POTENCIA'; }
 '%' { return 'TK_MODULO'; }
 
-
 '=='    { return 'TK_IGUAL'; }
 '!='    { return 'TK_DIFERENTE'; }
 '<='    { return 'TK_MENORIGUAL'; }
 '>='    { return 'TK_MAYORIGUAL'; }
 '>'     { return 'TK_MAYOR'; }
 '<'     { return 'TK_MENOR'; }
+'='     { return 'TK_SIGNIGUAL'; }
 
 '&&'    { return 'TK_AND'; }
 '||'    { return 'TK_OR'; }
@@ -120,6 +120,8 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 
 '(' { return 'TK_PARIZQ'; }
 ')' { return 'TK_PARDER'; }
+'[' { return 'TK_CORIZQ'; }
+']' { return 'TK_CORDER'; }
 ',' { return 'TK_COMA'; }
 '.' { return 'TK_PUNTO'; }
 
@@ -201,6 +203,8 @@ INSTRUCCION :
     METODO_OBJ          { $$ = $1; }   |
     IMPRIMIR            { $$ = $1; }   |
     DEC_LISTA           { $$ = $1; }   |
+    ACCESO_LISTA        { $$ = $1; }   |
+    MOD_LISTA           { $$ = $1; }   |
     INCREMENTO          { $$ = $1; }   |
     DECREMENTO          { $$ = $1; }   |
     error               { 
@@ -290,6 +294,16 @@ DEC_LISTA :
     PR_INGRESAR PR_LISTA TK_PARIZQ EXPRESION TK_COMA TIPO TK_PARDER TK_IDENTIFICADOR TK_ASIGN TK_PARIZQ EXPRESION TK_PARDER {
         $$ = new DecLista(@1.first_line, @1.first_column, $4, $6, $8, $11);
     }   ;
+
+ACCESO_LISTA :
+    TK_IDENTIFICADOR TK_CORIZQ EXPRESION TK_CORDER TK_CORIZQ EXPRESION TK_CORDER TK_CORIZQ EXPRESION TK_CORDER  |
+    TK_IDENTIFICADOR TK_CORIZQ EXPRESION TK_CORDER TK_CORIZQ EXPRESION TK_CORDER    |
+    TK_IDENTIFICADOR TK_CORIZQ EXPRESION TK_CORDER                                  ;
+
+MOD_LISTA :
+    TK_IDENTIFICADOR TK_CORIZQ EXPRESION TK_CORDER TK_CORIZQ EXPRESION TK_CORDER TK_CORIZQ EXPRESION TK_CORDER TK_SIGNIGUAL EXPRESION   |
+    TK_IDENTIFICADOR TK_CORIZQ EXPRESION TK_CORDER TK_CORIZQ EXPRESION TK_CORDER TK_SIGNIGUAL EXPRESION   |
+    TK_IDENTIFICADOR TK_CORIZQ EXPRESION TK_CORDER TK_SIGNIGUAL EXPRESION   ;
 
 SEL_MULTIPLE :
     PR_SEGUN EXPRESION PR_HACER LISTA_CASOS PR_FIN PR_SEGUN { $$ = new SelMultiple(@1.first_line, @1.first_column, $2, $4, null); }   ;
@@ -548,4 +562,9 @@ TIPO :
     PR_DECIMAL        { $$ = Tipo.DECIMAL; }    |
     PR_BOOLEANO       { $$ = Tipo.BOOLEANO; }   |
     PR_CARACTER       { $$ = Tipo.CARACTER; }   |
-    PR_CADENA         { $$ = Tipo.CADENA; }     ;
+    PR_CADENA         { $$ = Tipo.CADENA; }     |
+    'Entero'          { $$ = Tipo.ENTERO; }     |
+    'Decimal'         { $$ = Tipo.DECIMAL; }    |
+    'Booleano'        { $$ = Tipo.BOOLEANO; }   |
+    'Caracter'        { $$ = Tipo.CARACTER; }   |
+    'Cadena'          { $$ = Tipo.CADENA; }     ;
