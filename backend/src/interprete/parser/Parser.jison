@@ -548,10 +548,10 @@ EJECUTAR :
     TK_IDENTIFICADOR TK_PARIZQ TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, null, $1, null); }   ;
 
 ACCESO_LISTA :
-    TK_IDENTIFICADOR INDICES { console.log('si'); $$ = new AccesoLista(@1.first_line, @1.first_column, $1, $2) }   ;
+    TK_IDENTIFICADOR INDICES { console.log($2); $$ = new AccesoLista(@1.first_line, @1.first_column, $1, $2) }   ;
 
 INDICES :
-    INDICES INDICE { $$ = $1; $$.push($3); } |
+    INDICES INDICE { $$ = $1; $$.push($2); } |
     INDICE { $$ = [$1]; } ;
 
 INDICE :

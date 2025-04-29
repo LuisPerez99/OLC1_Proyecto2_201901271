@@ -189,7 +189,7 @@ break;
 case 39:
  this.$ = new SelMultiple(_$[$0-5].first_line, _$[$0-5].first_column, $$[$0-4], $$[$0-2], null); 
 break;
-case 40: case 59:
+case 40: case 59: case 135:
  this.$ = $$[$0-1]; this.$.push($$[$0]); 
 break;
 case 42:
@@ -439,10 +439,7 @@ case 133:
  this.$ = new Ejecutar(_$[$0-2].first_line, _$[$0-2].first_column, null, $$[$0-2], null); 
 break;
 case 134:
- console.log('si'); this.$ = new AccesoLista(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], $$[$0]) 
-break;
-case 135:
- this.$ = $$[$0-1]; this.$.push($$[$01]); 
+ console.log($$[$0]); this.$ = new AccesoLista(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], $$[$0]) 
 break;
 case 138:
  this.$ = new Retorno(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0]); 
