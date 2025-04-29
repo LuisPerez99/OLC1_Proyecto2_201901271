@@ -5,8 +5,7 @@ import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { Expresion } from "../abstractas/Expresion";
 
 export class DecLista extends Instruccion {
-    constructor(linea: number,columna: number,public dimensiones: Expresion, public tipo: Tipo,public id: string,private expresiones: Expresion | null
-    ) {
+    constructor(linea: number,columna: number,public dimensiones: Expresion, public tipo: Tipo,public id: string,private expresiones: Expresion | null) {
         super(linea, columna, TipoInstruccion.DEC_LISTA);
     }
 
@@ -46,15 +45,15 @@ export class DecLista extends Instruccion {
                 }
             }
         }
-        entorno.guardarVariable(this.id, lista, this.tipo);
+        entorno.guardarLista(this.id, lista, this.tipo);
         if (dimensiones.valor == 2) {
-            const lista: TipoRetorno[][] = entorno.getVariable(this.id)?.getValor();
+            const lista: TipoRetorno[][] = entorno.getLista(this.id)?.getValor();
             console.log(`contenido de la lista ${this.id}:`, JSON.stringify(lista));
         } else if (dimensiones.valor === 3) {
-            const lista: TipoRetorno[][][] = entorno.getVariable(this.id)?.getValor();
+            const lista: TipoRetorno[][][] = entorno.getLista(this.id)?.getValor();
             console.log(`contenido de la lista ${this.id}:`, JSON.stringify(lista));
         } else {
-            console.log(`contenido de la lista ${this.id}:`, entorno.getVariable(this.id)?.getValor());
+            console.log(`contenido de la lista ${this.id}:`, entorno.getLista(this.id)?.getValor());
         }
     }
 }

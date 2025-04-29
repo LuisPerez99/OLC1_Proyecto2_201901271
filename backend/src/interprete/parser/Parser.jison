@@ -153,6 +153,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
+    const { AccesoLista } = require('../clases/expresiones/AccesoLista');
     const { Aritmetica } = require('../clases/expresiones/Aritmetica');
     const { Relacional } = require('../clases/expresiones/Relacional');
     const { Logica } = require('../clases/expresiones/Logica');
@@ -289,21 +290,13 @@ LISTA_VARIABLES :
     LISTA_VARIABLES TK_COMA TK_IDENTIFICADOR { $$ = $1; $$.push($3); } |
     TK_IDENTIFICADOR { $$ = [$1]; } ;
 
-
 DEC_LISTA :
     PR_INGRESAR PR_LISTA TK_PARIZQ EXPRESION TK_COMA TIPO TK_PARDER TK_IDENTIFICADOR TK_ASIGN TK_PARIZQ EXPRESION TK_PARDER {
         $$ = new DecLista(@1.first_line, @1.first_column, $4, $6, $8, $11);
     }   ;
 
-ACCESO_LISTA :
-    TK_IDENTIFICADOR TK_CORIZQ EXPRESION TK_CORDER TK_CORIZQ EXPRESION TK_CORDER TK_CORIZQ EXPRESION TK_CORDER  |
-    TK_IDENTIFICADOR TK_CORIZQ EXPRESION TK_CORDER TK_CORIZQ EXPRESION TK_CORDER    |
-    TK_IDENTIFICADOR TK_CORIZQ EXPRESION TK_CORDER                                  ;
-
 MOD_LISTA :
-    TK_IDENTIFICADOR TK_CORIZQ EXPRESION TK_CORDER TK_CORIZQ EXPRESION TK_CORDER TK_CORIZQ EXPRESION TK_CORDER TK_SIGNIGUAL EXPRESION   |
-    TK_IDENTIFICADOR TK_CORIZQ EXPRESION TK_CORDER TK_CORIZQ EXPRESION TK_CORDER TK_SIGNIGUAL EXPRESION   |
-    TK_IDENTIFICADOR TK_CORIZQ EXPRESION TK_CORDER TK_SIGNIGUAL EXPRESION   ;
+    TK_IDENTIFICADOR INDICES TK_SIGNIGUAL EXPRESION ;
 
 SEL_MULTIPLE :
     PR_SEGUN EXPRESION PR_HACER LISTA_CASOS PR_FIN PR_SEGUN { $$ = new SelMultiple(@1.first_line, @1.first_column, $2, $4, null); }   ;
@@ -400,7 +393,7 @@ ATRIBUTO :
             $$ = new Declaracion(@1.first_line, @1.first_column, $1, $2, valor); 
         }
     } ;
-1
+
 METODO_OBJ :
     TK_IDENTIFICADOR TK_ASIGN PR_METODO TK_IDENTIFICADOR INSTRUCCIONES PR_FIN PR_METODO { $$ = new Metodo(@1.first_line, @1.first_column, $1, $4, null, $5); }   |
     TK_IDENTIFICADOR TK_ASIGN PR_METODO TK_IDENTIFICADOR PR_CON PR_PARAMETROS TK_PARIZQ LISTA_PARAMETROS TK_PARDER INSTRUCCIONES PR_FIN PR_METODO { $$ = new Metodo(@1.first_line, @1.first_column, $1, $4, $8, $10); }   ;
@@ -474,6 +467,7 @@ EXPRESION :
     REDONDEAR                       { $$ = $1; }                                                                    |
     TIPODATO                        { $$ = $1; }                                                                    |
     TK_IDENTIFICADOR                { $$ = new AccesoId(@1.first_line, @1.first_column, $1); }                      |
+    ACCESO_LISTA                    { $$ = $1; }                                                                    |
     PR_VERDADERO                    { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.BOOLEANO); }      |
     PR_FALSO                        { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.BOOLEANO); }      |
     TK_CADENA                       { $$ = new Primitivo(@1.first_line, @1.first_1column, $1, Tipo.CADENA); }       |
@@ -553,6 +547,16 @@ EJECUTAR :
     TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, null, $1, $3); }   |
     TK_IDENTIFICADOR TK_PARIZQ TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, null, $1, null); }   ;
 
+ACCESO_LISTA :
+    TK_IDENTIFICADOR INDICES { console.log('si'); $$ = new AccesoLista(@1.first_line, @1.first_column, $1, $2) }   ;
+
+INDICES :
+    INDICES INDICE { $$ = $1; $$.push($3); } |
+    INDICE { $$ = [$1]; } ;
+
+INDICE :
+    TK_CORIZQ EXPRESION TK_CORDER { $$ = $2; }   ;
+
 RETORNO :
     PR_RETORNAR EXPRESION { $$ = new Retorno(@1.first_line, @1.first_column, $2); }   |
     PR_RETORNAR { $$ = new Retorno(@1.first_line, @1.first_column, null); }   ;
@@ -562,9 +566,4 @@ TIPO :
     PR_DECIMAL        { $$ = Tipo.DECIMAL; }    |
     PR_BOOLEANO       { $$ = Tipo.BOOLEANO; }   |
     PR_CARACTER       { $$ = Tipo.CARACTER; }   |
-    PR_CADENA         { $$ = Tipo.CADENA; }     |
-    'Entero'          { $$ = Tipo.ENTERO; }     |
-    'Decimal'         { $$ = Tipo.DECIMAL; }    |
-    'Booleano'        { $$ = Tipo.BOOLEANO; }   |
-    'Caracter'        { $$ = Tipo.CARACTER; }   |
-    'Cadena'          { $$ = Tipo.CADENA; }     ;
+    PR_CADENA         { $$ = Tipo.CADENA; }     ;
