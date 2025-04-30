@@ -6,8 +6,13 @@ export var errores: Error [] = [];
 export function getSalida(): string {
     var salida = "";
     for (let i = 0; i < salidasConsola.length; i++) {
-        salida += salidasConsola[i];
+        if (typeof salidasConsola[i] === "string") {
+            salida += salidasConsola[i].replace(/\\n/g, '\n');
+        } else {
+            salida += String(salidasConsola[i]);
+        }
     }
+    console.log("Salida consola: ", salida);
     if (errores.length > 0) {
         if (salida != "") {
             salida += "\n\n---------------ERRORES-------------\n";

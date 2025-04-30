@@ -24,9 +24,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 {COMMENTMULTI}  {}
 {UNUSED}        {}
 
-// '\\n'   { return 'TK_ESCAPENEWLINE';
-//    
-// }
+\\n   { return 'TK_ESCAPENEWLINE'; }
 // '\\\'   { return 'TK_ESCAPEBACKSLASH'; }
 // '\\''   { return 'TK_ESCAPEQUOTE'; }
 // '\\t'   { return 'TK_ESCAPETAB'; }

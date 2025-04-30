@@ -37,7 +37,10 @@ export class Para extends Instruccion {
     }
 
     incrementar( valor: number, valorFinal: number, entorno: Entorno, id: string) {
-        while (valor <= valorFinal) {
+        console.log('valor inicial: ', valor);
+        console.log('valor final: ', valorFinal);
+        console.log('id: ', id);
+        for (let i = valor; i <= valorFinal; i++) {
             for (const instruccion of this.instrucciones) {
                 try {
                     const resultado: TipoRetorno | undefined = instruccion.ejecutar(entorno);
@@ -69,7 +72,7 @@ export class Para extends Instruccion {
     }
 
     decrementar(valor: number, valorFinal: number, entorno: Entorno, id: string) {
-        while (valor >= valorFinal) {
+        for (let i = valor; i >= valorFinal; i--) {
             for (const instruccion of this.instrucciones) {
                 try {
                     const resultado: TipoRetorno | undefined = instruccion.ejecutar(entorno);
