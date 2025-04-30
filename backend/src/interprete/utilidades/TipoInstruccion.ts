@@ -20,5 +20,6 @@ export enum TipoInstruccion {
     DEC_LISTA,
     INCREMENTO,
     DECREMENTO,
+    MOD_LISTA,
 }
 
