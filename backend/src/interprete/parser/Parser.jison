@@ -148,6 +148,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { Objeto } = require('../clases/instrucciones/Objeto');
     const { Metodo } = require('../clases/instrucciones/Metodo');
     const { InstObjeto } = require('../clases/instrucciones/InstObjeto');
+    const { ModListas } = require('../clases/instrucciones/ModListas');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
@@ -294,7 +295,7 @@ DEC_LISTA :
     }   ;
 
 MOD_LISTA :
-    TK_IDENTIFICADOR INDICES TK_SIGNIGUAL EXPRESION ;
+    TK_IDENTIFICADOR INDICES TK_SIGNIGUAL EXPRESION { $$ = new ModListas(@1.first_line, @1.first_column, $1, $2, $4); }   ;
 
 SEL_MULTIPLE :
     PR_SEGUN EXPRESION PR_HACER LISTA_CASOS PR_FIN PR_SEGUN { $$ = new SelMultiple(@1.first_line, @1.first_column, $2, $4, null); }   ;

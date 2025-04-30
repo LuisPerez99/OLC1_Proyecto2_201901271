@@ -186,6 +186,9 @@ case 37:
         this.$ = new DecLista(_$[$0-11].first_line, _$[$0-11].first_column, $$[$0-8], $$[$0-6], $$[$0-4], $$[$0-1]);
     
 break;
+case 38:
+ this.$ = new ModListas(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-3], $$[$0-2], $$[$0]); 
+break;
 case 39:
  this.$ = new SelMultiple(_$[$0-5].first_line, _$[$0-5].first_column, $$[$0-4], $$[$0-2], null); 
 break;
@@ -737,6 +740,7 @@ _handle_error:
     const { Objeto } = require('../clases/instrucciones/Objeto');
     const { Metodo } = require('../clases/instrucciones/Metodo');
     const { InstObjeto } = require('../clases/instrucciones/InstObjeto');
+    const { ModListas } = require('../clases/instrucciones/ModListas');
 
     const { Primitivo } = require('../clases/expresiones/Primitivo');
     const { AccesoId } = require('../clases/expresiones/AccesoId');
