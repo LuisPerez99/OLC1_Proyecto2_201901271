@@ -1,3 +1,4 @@
+import { Nodo } from "../../utilidades/Nodo";
 import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
 import { TipoExpresion } from "../../utilidades/TipoExpresion";
 import { Expresion } from "../abstractas/Expresion";
@@ -15,5 +16,13 @@ export class Retorno extends Expresion {
         const valorResultado: TipoRetorno = this.valor.ejecutar(entorno);
         console.log("Valor de retorno:", valorResultado);
         return { valor: valorResultado.valor, tipo: valorResultado.tipo };
+    }
+
+    public ast(): Nodo {
+        const nodo = new Nodo("RETORNO");
+        if (this.valor !== null) {
+            nodo.pushHijo(this.valor.ast());
+        }
+        return nodo;
     }
 }

@@ -2,6 +2,7 @@ import { Expresion } from "../abstractas/Expresion";
 import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
 import { Entorno } from "../entorno/Entorno";
 import { TipoExpresion } from "../../utilidades/TipoExpresion";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class Casteo extends Expresion {
     constructor(linea: number, columna: number, public tipo: Tipo, public expresion: Expresion) {
@@ -46,5 +47,12 @@ export class Casteo extends Expresion {
         }
 
         return { tipo: Tipo.NULL, valor: null };
+    }
+
+    public ast(): Nodo {
+        const nodo = new Nodo("CASTEO");
+        nodo.pushHijo(new Nodo(this.tipo.toString()));
+        nodo.pushHijo(this.expresion.ast());
+        return nodo;
     }
 }

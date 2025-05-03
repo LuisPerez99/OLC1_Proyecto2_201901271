@@ -1,6 +1,7 @@
 import { Instruccion } from "../abstractas/Instruccion";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { Entorno } from "../entorno/Entorno";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class Procedimiento extends Instruccion {
     constructor(linea: number, columna: number, private id: string, private parametros: any[], private instrucciones: Instruccion[]) {
@@ -43,5 +44,23 @@ export class Procedimiento extends Instruccion {
     }
     public setEntornoProcedimiento(entornoProcedimiento: Entorno | null) {
         this.entornoProcedimiento = entornoProcedimiento;
+    }
+    public ast(): Nodo {
+        const nodo = new Nodo('PROCEDIMIENTO');
+        nodo.pushHijo(new Nodo(this.id));
+
+        if (this.parametros.length > 0) {
+            const parametrosNodo = new Nodo('PARAMETROS');
+            for (const parametro of this.parametros) {
+                parametrosNodo.pushHijo(parametro.ast());
+            }
+            nodo.pushHijo(parametrosNodo);
+        }
+        const instruccionesNodo = new Nodo('INSTRUCCIONES');
+        for (const instruccion of this.instrucciones) {
+            instruccionesNodo.pushHijo(instruccion.ast());
+        }
+        nodo.pushHijo(instruccionesNodo);
+        return nodo;
     }
 }

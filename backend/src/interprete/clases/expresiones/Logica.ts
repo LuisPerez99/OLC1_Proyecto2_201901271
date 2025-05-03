@@ -2,6 +2,7 @@ import { Expresion } from "../abstractas/Expresion";
 import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
 import { Entorno } from "../entorno/Entorno";
 import { TipoExpresion } from "../../utilidades/TipoExpresion";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class Logica extends Expresion {
     private tipo: Tipo = Tipo.NULL;
@@ -52,6 +53,19 @@ export class Logica extends Expresion {
             return { valor: !valor.valor, tipo: this.tipo };
         }
         return { valor: 'NULL', tipo: Tipo.NULL };
+    }
+
+    public ast(): Nodo {
+        const nodo = new Nodo('LOGICA');
+        const nodoExp1 = this.exp1.ast();
+        const nodoOperador = new Nodo(this.operador);
+        const nodoExp2 = this.exp2.ast();
+
+        nodo.pushHijo(nodoExp1);
+        nodo.pushHijo(nodoOperador);
+        nodo.pushHijo(nodoExp2);
+
+        return nodo;
     }
 }
 

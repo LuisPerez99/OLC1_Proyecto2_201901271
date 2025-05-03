@@ -3,6 +3,7 @@ import { Expresion } from "../abstractas/Expresion";
 import { Instruccion } from "../abstractas/Instruccion";
 import { Entorno } from "../entorno/Entorno";
 import { Tipo } from "../../utilidades/Tipo";
+import { Nodo } from "../../utilidades/Nodo";
 
 
 export class ModListas extends Instruccion {
@@ -57,5 +58,16 @@ export class ModListas extends Instruccion {
                 }
             }
         }
+    }
+
+    public ast(): Nodo {
+        const nodo: Nodo = new Nodo("MOD_LISTA");
+        const idNodo: Nodo = new Nodo(this.id);
+        const indiceNodo: Nodo = this.indice.ast();
+        const valorNodo: Nodo = new Nodo(this.valor);
+        nodo.pushHijo(idNodo);
+        nodo.pushHijo(indiceNodo);
+        nodo.pushHijo(valorNodo);
+        return nodo;
     }
 }

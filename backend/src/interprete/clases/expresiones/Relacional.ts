@@ -2,6 +2,7 @@ import { Expresion } from "../abstractas/Expresion";
 import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
 import { Entorno } from "../entorno/Entorno";
 import { TipoExpresion } from "../../utilidades/TipoExpresion";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class Relacional extends Expresion {
     private tipo: Tipo = Tipo.NULL;
@@ -150,5 +151,15 @@ export class Relacional extends Expresion {
             return { valor: valor1.valor < valor2.valor, tipo: this.tipo };
         }
         return { valor: 'NULL', tipo: Tipo.NULL };
+    }
+
+    public ast(): Nodo {
+        const nodo: Nodo = new Nodo('Relacional');
+        const nodoIzq: Nodo = this.exp1.ast();
+        const nodoDer: Nodo = this.exp2.ast();
+        nodo.pushHijo(nodoIzq);
+        nodo.pushHijo(new Nodo(this.operador));
+        nodo.pushHijo(nodoDer);
+        return nodo;
     }
 }

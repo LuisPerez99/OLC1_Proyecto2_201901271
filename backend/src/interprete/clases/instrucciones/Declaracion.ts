@@ -3,6 +3,7 @@ import { Instruccion } from "../abstractas/Instruccion";
 import { Entorno } from "../entorno/Entorno";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class Declaracion extends Instruccion {
     constructor(linea: number, columna: number, private id: string | string[], private tipo: Tipo | Tipo[], private valor: Expresion | null) {
@@ -29,5 +30,27 @@ export class Declaracion extends Instruccion {
                 }
             }
         }
+    }
+
+    public ast(): Nodo {
+        const nodo = new Nodo("Declaracion");
+        if (typeof this.id === 'string') {
+            nodo.pushHijo(new Nodo(this.id));
+        } else {
+            for (let i = 0; i < this.id.length; i++) {
+                nodo.pushHijo(new Nodo(this.id[i]));
+            }
+        }
+        if (typeof this.tipo === 'number') {
+            nodo.pushHijo(new Nodo(Tipo[this.tipo]));
+        } else {
+            for (let i = 0; i < this.tipo.length; i++) {
+                nodo.pushHijo(new Nodo(Tipo[this.tipo[i]]));
+            }
+        }
+        if (this.valor) {
+            nodo.pushHijo(this.valor.ast());
+        }
+        return nodo;
     }
 }

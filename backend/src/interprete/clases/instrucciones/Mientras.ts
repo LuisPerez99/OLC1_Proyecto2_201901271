@@ -3,6 +3,7 @@ import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { Entorno } from "../entorno/Entorno";
 import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
 import { Expresion } from "../abstractas/Expresion";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class Mientras extends Instruccion {
     constructor(linea: number, columna: number, private condicion: Expresion, private instrucciones: Instruccion[]) {
@@ -41,5 +42,21 @@ export class Mientras extends Instruccion {
                 }
             }
         }
+    }
+
+    public ast(): Nodo {
+        const nodo: Nodo = new Nodo("MIENTRAS");
+        const nodoCondicion: Nodo = new Nodo("CONDICION");
+        const nodoInstrucciones: Nodo = new Nodo("INSTRUCCIONES");
+
+        nodoCondicion.pushHijo(this.condicion.ast());
+        for (const instruccion of this.instrucciones) {
+            nodoInstrucciones.pushHijo(instruccion.ast());
+        }
+
+        nodo.pushHijo(nodoCondicion);
+        nodo.pushHijo(nodoInstrucciones);
+
+        return nodo;
     }
 }

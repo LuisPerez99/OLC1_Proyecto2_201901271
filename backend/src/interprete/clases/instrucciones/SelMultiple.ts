@@ -3,6 +3,7 @@ import { Expresion } from "../abstractas/Expresion";
 import { Entorno } from "../entorno/Entorno";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { TipoRetorno } from "../../utilidades/Tipo";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class SelMultiple extends Instruccion {
     constructor(
@@ -52,5 +53,29 @@ export class SelMultiple extends Instruccion {
                 instruccion.ejecutar(entornoLocal);
             }
         }
+    }
+
+    public ast(): Nodo {
+        const nodo: Nodo = new Nodo("SEL MULTIPLE");
+        const valorNodo: Nodo = new Nodo("VALOR");
+        valorNodo.setPadre(nodo);
+        nodo.pushHijo(valorNodo);
+        nodo.pushHijo(this.valor.ast());
+        
+        for (const caso of this.casos) {
+            const casoNodo: Nodo = new Nodo("CASO");
+            casoNodo.setPadre(nodo);
+            nodo.pushHijo(casoNodo);
+            if (caso.condicion) {
+                const condicionNodo: Nodo = new Nodo("CONDICION");
+                condicionNodo.setPadre(casoNodo);
+                casoNodo.pushHijo(condicionNodo);
+                casoNodo.pushHijo(caso.condicion.ast());
+            }
+            for (const instruccion of caso.instrucciones) {
+                casoNodo.pushHijo(instruccion.ast());
+            }
+        }
+        return nodo;
     }
 }

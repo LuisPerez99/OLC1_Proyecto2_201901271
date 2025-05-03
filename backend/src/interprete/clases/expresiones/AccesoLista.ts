@@ -2,6 +2,7 @@ import { Expresion } from "../abstractas/Expresion";
 import { Entorno } from "../entorno/Entorno";
 import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
 import { TipoExpresion } from "../../utilidades/TipoExpresion";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class AccesoLista extends Expresion {
     constructor(linea: number, columna: number, public id: string, public indice: Expresion) {
@@ -63,5 +64,14 @@ export class AccesoLista extends Expresion {
             return { valor: 'null', tipo: Tipo.NULL };
         }
         return { valor: 'null', tipo: Tipo.NULL };
+    }
+
+    public ast(): Nodo {
+        const nodo: Nodo = new Nodo("AccesoLista");
+        const idNodo: Nodo = new Nodo(this.id);
+        const indiceNodo: Nodo = this.indice.ast();
+        nodo.pushHijo(idNodo);
+        nodo.pushHijo(indiceNodo);
+        return nodo;
     }
 }

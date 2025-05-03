@@ -4,6 +4,7 @@ import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { salidasConsola } from "../../utilidades/Salida";
 import { Objeto } from "./Objeto";
 import { Simbolo } from "../entorno/Simbolo";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class InstObjeto extends Instruccion {
     constructor(linea: number, columna: number, private idObjeto: string, private id: string, private parametros: any[] | any) {
@@ -32,5 +33,22 @@ export class InstObjeto extends Instruccion {
             salidasConsola.push(`Error: El objeto ${this.idObjeto} no existe.`);
         }
         return undefined;
+    }
+
+    public ast(): Nodo {
+        const nodo: Nodo = new Nodo("INSTRUCCION_OBJETO");
+        const idObjeto: Nodo = new Nodo("ID_OBJETO", this.idObjeto);
+        const id: Nodo = new Nodo("ID", this.id);
+        nodo.pushHijo(idObjeto);
+        nodo.pushHijo(id);
+        if (this.parametros) {
+            const parametros: Nodo = new Nodo("PARAMETROS");
+            for (let i = 0; i < this.parametros.length; i++) {
+                const param: Nodo = new Nodo("PARAMETRO", this.parametros[i]);
+                parametros.pushHijo(param);
+            }
+            nodo.pushHijo(parametros);
+        }
+        return nodo;
     }
 }

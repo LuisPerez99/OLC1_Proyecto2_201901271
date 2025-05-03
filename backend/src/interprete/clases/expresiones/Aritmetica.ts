@@ -9,6 +9,7 @@ import {
     division,
     potencia,
     modulo } from "../../utilidades/OperacionDominante";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class Aritmetica extends Expresion {
     private tipo: Tipo = Tipo.NULL;
@@ -145,5 +146,19 @@ export class Aritmetica extends Expresion {
             }
         }
         return {valor: valor1.valor && valor2.valor, tipo: this.tipo};
+    }
+
+    public ast(): Nodo {
+        const nodo: Nodo = new Nodo('ARITMETICA');
+        const nodo1: Nodo = new Nodo('EXP1');
+        const nodo2: Nodo = new Nodo('SIGNO');
+        const nodo3: Nodo = new Nodo('EXP2');
+        nodo1.pushHijo(this.exp1.ast());
+        nodo2.pushHijo(new Nodo(this.signo));
+        nodo3.pushHijo(this.exp2.ast());
+        nodo.pushHijo(nodo1);
+        nodo.pushHijo(nodo2);
+        nodo.pushHijo(nodo3);
+        return nodo;
     }
 }

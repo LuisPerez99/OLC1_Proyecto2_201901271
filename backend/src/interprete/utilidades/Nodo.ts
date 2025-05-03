@@ -1,5 +1,6 @@
 export class Nodo {
     private hijos: Nodo[];
+    private padre: Nodo | null = null;
     constructor(etiqueta: string,terminal?: Object);
     constructor(private etiqueta: string, public terminal: Object) {
         this.hijos = [];
@@ -19,5 +20,12 @@ export class Nodo {
             dot += `\n\tnode_${etiqueta} -> node_${etiqueta + i};`
         }
         return dot;
+    }
+
+    public pushHijo(hijo: Nodo) {
+        this.hijos.push(hijo);
+    }
+    public setPadre(padre: Nodo) {
+        this.padre = padre;
     }
 }

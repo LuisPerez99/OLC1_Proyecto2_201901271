@@ -3,6 +3,7 @@ import { Expresion } from "../abstractas/Expresion";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { Entorno } from "../entorno/Entorno";
 import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class Si extends Instruccion {
     constructor(
@@ -62,5 +63,26 @@ export class Si extends Instruccion {
                 }
             }
         }
+    }
+
+    public ast(): Nodo {
+        const nodoSi: Nodo = new Nodo("Si");
+        const nodoCondicion: Nodo = new Nodo("Condicion", this.condicion.ast());
+        const nodoInstrucciones: Nodo = new Nodo("Instrucciones");
+        const nodoDelocontrario: Nodo = new Nodo("Delocontrario");
+
+        if (this.delocontrario !== null) {
+            nodoDelocontrario.pushHijo(this.delocontrario.ast());
+        }
+
+        for (const instruccion of (Array.isArray(this.instrucciones) ? this.instrucciones : [this.instrucciones])) {
+            nodoInstrucciones.pushHijo(instruccion.ast());
+        }
+
+        nodoSi.pushHijo(nodoCondicion);
+        nodoSi.pushHijo(nodoInstrucciones);
+        nodoSi.pushHijo(nodoDelocontrario);
+
+        return nodoSi;
     }
 }

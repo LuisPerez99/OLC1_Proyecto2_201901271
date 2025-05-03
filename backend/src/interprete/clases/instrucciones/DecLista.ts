@@ -3,6 +3,7 @@ import { Entorno } from "../entorno/Entorno";
 import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { Expresion } from "../abstractas/Expresion";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class DecLista extends Instruccion {
     constructor(linea: number,columna: number,public dimensiones: Expresion, public tipo: Tipo,public id: string,private expresiones: Expresion | null) {
@@ -55,5 +56,20 @@ export class DecLista extends Instruccion {
         } else {
             console.log(`contenido de la lista ${this.id}:`, entorno.getLista(this.id)?.getValor());
         }
+    }
+
+    public ast(): Nodo {
+        const nodo: Nodo = new Nodo("DEC_LISTA");
+        const nodoTipo: Nodo = new Nodo("TIPO");
+        nodoTipo.pushHijo(new Nodo(this.tipo.toString()));
+        nodo.pushHijo(nodoTipo);
+        nodo.pushHijo(new Nodo(this.id));
+        if (this.dimensiones) {
+            nodo.pushHijo(this.dimensiones.ast());
+        }
+        if (this.expresiones) {
+            nodo.pushHijo(this.expresiones.ast());
+        }
+        return nodo;
     }
 }

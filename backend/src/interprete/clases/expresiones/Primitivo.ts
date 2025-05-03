@@ -2,6 +2,7 @@ import { Expresion } from "../abstractas/Expresion";
 import { Entorno } from "../entorno/Entorno";
 import { TipoExpresion } from "../../utilidades/TipoExpresion";
 import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class Primitivo extends Expresion {
     constructor(linea: number, columna: number, public valor: any, public tipo: Tipo) {
@@ -23,5 +24,11 @@ export class Primitivo extends Expresion {
             default:
                 return { valor: this.valor, tipo: this.tipo };
         }
+    }
+
+    public ast(): Nodo {
+        let nodo = new Nodo("Primitivo");
+        nodo.pushHijo(this.valor.toString());
+        return nodo;
     }
 }

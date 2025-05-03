@@ -4,7 +4,12 @@ export enum TipoExpresion {
     RELACIONAL,
     LOGICO,
     ACCESO_ID,
-    FUNCION_NATIVA,
+    MINUSCULA,
+    MAYUSCULA,
+    LONGITUD,
+    TRUNCAR,
+    REDONDEAR,
+    TIPO,
     LISTA,
     CASTEO,
     RETORNO

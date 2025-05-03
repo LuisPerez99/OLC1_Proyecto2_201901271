@@ -2,6 +2,7 @@ import { Instruccion } from "../abstractas/Instruccion";
 import { Entorno } from "../entorno/Entorno";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { salidasConsola } from "../../utilidades/Salida";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class Objeto extends Instruccion {
     constructor(linea: number, columna: number, private id: string, private atributos: Instruccion[]) {
@@ -51,5 +52,18 @@ export class Objeto extends Instruccion {
     }
     public setEntornoObjeto(entornoObjeto: Entorno | null) {
         this.entornoObjeto = entornoObjeto;
+    }
+    public ast(): Nodo {
+        const nodo = new Nodo('Objeto');
+        const nodoId = new Nodo(this.id);
+        nodoId.setPadre(nodo);
+        nodo.pushHijo(nodoId);
+
+        for (const atributo of this.atributos) {
+            const nodoAtributo = atributo.ast();
+            nodoAtributo.setPadre(nodo);
+            nodo.pushHijo(nodoAtributo);
+        }
+        return nodo;
     }
 }

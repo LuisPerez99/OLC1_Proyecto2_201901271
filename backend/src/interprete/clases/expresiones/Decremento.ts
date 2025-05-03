@@ -3,6 +3,7 @@ import { Entorno } from "../entorno/Entorno";
 import { Tipo, TipoRetorno } from "../../utilidades/Tipo"
 import { Instruccion } from "../abstractas/Instruccion";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class Decremento extends Instruccion {
     constructor(linea: number, columna: number, public exp: Expresion) {
@@ -21,5 +22,12 @@ export class Decremento extends Instruccion {
         } else {
             throw new Error(`Error: No se puede incrementar el valor de tipo ${valor.tipo}`);
         }
+    }
+
+    public ast(): Nodo {
+        const nodo = new Nodo("DECREMENTO");
+        const nodoExp = this.exp.ast();
+        nodo.pushHijo(nodoExp);
+        return nodo;
     }
 }

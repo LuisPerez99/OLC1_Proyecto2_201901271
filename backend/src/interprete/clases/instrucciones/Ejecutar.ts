@@ -5,6 +5,7 @@ import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { salidasConsola } from "../../utilidades/Salida";
 import { TipoExpresion } from "../../utilidades/TipoExpresion";
 import { Expresion } from "../abstractas/Expresion";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class Ejecutar extends Instruccion {
     constructor(linea: number, columna: number, private idObjeto: string, private id: string, private parametros: any[] | any) {
@@ -133,5 +134,21 @@ export class Ejecutar extends Instruccion {
                 return;
             }
         }
+    }
+
+    public ast(): Nodo {
+        const nodo: Nodo = new Nodo("EJECUTAR");
+        const idNodo: Nodo = new Nodo(this.id);
+        const idObjetoNodo: Nodo = new Nodo(this.idObjeto);
+        nodo.pushHijo(idNodo);
+        nodo.pushHijo(idObjetoNodo);
+        if (this.parametros) {
+            const parametrosNodo: Nodo = new Nodo("PARAMETROS");
+            for (const parametro of this.parametros) {
+                parametrosNodo.pushHijo(parametro.ast());
+            }
+            nodo.pushHijo(parametrosNodo);
+        }
+        return nodo;
     }
 }

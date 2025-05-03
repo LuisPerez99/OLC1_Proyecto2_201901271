@@ -4,6 +4,7 @@ import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
 import { Entorno } from "../entorno/Entorno";
 import { Expresion } from "../abstractas/Expresion";
 import { Simbolo } from "../entorno/Simbolo";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class Para extends Instruccion {
     constructor(linea: number, columna: number, private valInicial: Instruccion, private valFinal: Expresion, private incremento: Instruccion, private inc: boolean, private instrucciones: Instruccion[]) {
@@ -103,4 +104,21 @@ export class Para extends Instruccion {
         }
     }
 
+    public ast(): Nodo {
+        const nodo: Nodo = new Nodo('INSTRUCCION');
+        const nodoPara: Nodo = new Nodo('PARA');
+        const nodoValInicial: Nodo = new Nodo('VALOR INICIAL');
+        const nodoValFinal: Nodo = new Nodo('VALOR FINAL');
+        const nodoIncremento: Nodo = new Nodo('INCREMENTO');
+        const nodoInstrucciones: Nodo = new Nodo('INSTRUCCIONES');
+
+        nodoPara.pushHijo(nodoValInicial);
+        nodoPara.pushHijo(nodoValFinal);
+        nodoPara.pushHijo(nodoIncremento);
+        nodoPara.pushHijo(nodoInstrucciones);
+
+        nodo.pushHijo(nodoPara);
+
+        return nodo;
+    }
 }

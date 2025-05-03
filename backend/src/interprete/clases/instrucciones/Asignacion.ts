@@ -1,8 +1,9 @@
 import { Instruccion } from "../abstractas/Instruccion";
 import { Entorno } from "../entorno/Entorno";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
-import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
+import { TipoRetorno } from "../../utilidades/Tipo";
 import { Expresion } from "../abstractas/Expresion";
+import { Nodo } from "../../utilidades/Nodo";
 
 export class Asignacion extends Instruccion {
     constructor(linea: number, columna: number, private id: string | string[], private valor: Expresion) {
@@ -27,5 +28,18 @@ export class Asignacion extends Instruccion {
                 }
             }
         }
+    }
+
+    public ast(): Nodo {
+        const nodo: Nodo = new Nodo("ASIGNACION");
+        if (typeof this.id === 'string') {
+            nodo.pushHijo(new Nodo(this.id));
+        } else {
+            for (let i = 0; i < this.id.length; i++) {
+                nodo.pushHijo(new Nodo(this.id[i]));
+            }
+        }
+        nodo.pushHijo(this.valor.ast());
+        return nodo;
     }
 }
