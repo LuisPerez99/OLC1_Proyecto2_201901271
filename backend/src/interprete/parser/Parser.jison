@@ -163,6 +163,9 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { Minuscula } = require('../clases/expresiones/Minuscula');
     const { Mayuscula } = require('../clases/expresiones/Mayuscula');
     const { Longitud } = require('../clases/expresiones/Longitud');
+    const { Truncar } = require('../clases/expresiones/Truncar');
+    const { Redondear } = require('../clases/expresiones/Redondear');
+    const { TipoDato } = require('../clases/expresiones/TipoDato');
 %}
 
 %left 'TK_OR'
@@ -500,13 +503,13 @@ LONGITUD :
     PR_LONGITUD TK_PARIZQ EXPRESION TK_PARDER { $$ = new Longitud(@1.first_line, @1.first_column, $3); }   ;
 
 TRUNCAR :
-    PR_TRUNCAR TK_PARIZQ EXPRESION TK_PARDER;
+    PR_TRUNCAR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Truncar(@1.first_line, @1.first_column, $3); }   ;
 
 REDONDEAR :
-    PR_REDONDEAR TK_PARIZQ EXPRESION TK_PARDER;
+    PR_REDONDEAR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Redondear(@1.first_line, @1.first_column, $3); }   ;
     
 TIPODATO :
-    PR_TIPO TK_PARIZQ EXPRESION TK_PARDER;
+    PR_TIPO TK_PARIZQ EXPRESION TK_PARDER { $$ = new TipoDato(@1.first_line, @1.first_column, $3); }   ;
 
 RELACIONALES :
     EXPRESION TK_IGUAL EXPRESION { $$ = new Relacional(@1.first_line, @1.first_column, $1, $2, $3); }   |
