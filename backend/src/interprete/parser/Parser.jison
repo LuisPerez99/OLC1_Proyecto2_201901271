@@ -160,6 +160,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
     const { Incremento } = require('../clases/expresiones/Incremento');
     const { Decremento } = require('../clases/expresiones/Decremento');
     const { Retorno } = require('../clases/expresiones/Retorno');
+    const { Minuscula } = require('../clases/expresiones/Minuscula');
 %}
 
 %left 'TK_OR'
@@ -488,7 +489,7 @@ ARITMETICAS :
 
 
 MINUSCULA :
-    PR_MINUSCULA TK_PARIZQ EXPRESION TK_PARDER;
+    PR_MINUSCULA TK_PARIZQ EXPRESION TK_PARDER { $$ = new Minuscula(@1.first_line, @1.first_column, $3); }   ;
 
 MAYUSCULA :
     PR_MAYUSCULA TK_PARIZQ EXPRESION TK_PARDER;
