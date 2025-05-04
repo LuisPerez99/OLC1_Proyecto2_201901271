@@ -13,15 +13,32 @@ interface EditorProps {
 function EditorComponent({ code, setCode, salida, setSalida }: EditorProps) {
 
     const ejecutar = () => {
+        localStorage.setItem('errores', JSON.stringify([]));
         console.log(code);
         axios.post('http://localhost:3000/api/ejecutar', {
             entrada: code,
         })
         .then((res) => {
-            setSalida(res.data.salida);
+            if (res.status === 200) {
+                console.log(res.data.salida);
+                console.log(res.data.errores);
+                localStorage.setItem('errores', JSON.stringify(res.data.errores));
+                setSalida(res.data.salida);
+            }
+            if (res.status === 500) {
+                console.log(res.data.salida);
+                console.log(res.data.errores);
+                localStorage.setItem('errores', JSON.stringify(res.data.errores));
+                setSalida(res.data.error);
+            }
         })
         .catch((err) => {
             console.log(err);
+            if (err.response) {
+                console.log(err.response.data.errores);
+                localStorage.setItem('errores', JSON.stringify(err.response.data.errores));
+                setSalida(err.response.data.error);
+            }
         });
     }
 

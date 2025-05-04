@@ -101,7 +101,7 @@ break;
 case 28:
  
         console.log("Error de sintaxis en la línea: ", this._$.first_line, "columna: ", this._$.first_column, "no se esperaba: ", yytext);
-        errores.push(new Error(`No se esperaba ${yytext}`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column)); 
+        errores.push(new Errores(`No se esperaba ${yytext}`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column));
     
 break;
 case 29: case 31:
@@ -736,7 +736,7 @@ _handle_error:
 }};
 
     let { errores } = require('../utilidades/Salida');
-    let { Error } = require('../error/Error');
+    let { Errores } = require('../error/Errores');
     let { TipoError } = require('../error/TipoError');
 
     const { Tipo } = require('../utilidades/Tipo');
@@ -1264,7 +1264,7 @@ case 78: return 39;
 break;
 case 79: return 72; 
 break;
-case 80: errores.push(new Error(`Caracter no reconocido ${yy_.yytext}`, TipoError.LEXICO, yy_.yylloc.first_line, yy_.yylloc.first_column)); 
+case 80: errores.push(new Errores(`Caracter no reconocido ${yy_.yytext}`, TipoError.LEXICO, yy_.yylloc.first_line, yy_.yylloc.first_column)); 
 break;
 case 81: return 5; 
 break;

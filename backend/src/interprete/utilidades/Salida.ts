@@ -1,7 +1,7 @@
-import { Error } from "../error/Error";
+import { Errores } from "../error/Errores";
 
 export var salidasConsola: string [] = [];
-export var errores: Error [] = [];
+export var errores: Errores [] = [];
 
 export function getSalida(): string {
     var salida = "";
@@ -29,7 +29,7 @@ export function getSalida(): string {
     return salida;
 }
 
-export function getErrores (): Error [] {
+export function getErrores (): Errores [] {
     return errores;
 } 
 

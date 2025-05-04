@@ -1,6 +1,6 @@
 import { TipoError } from "./TipoError";
 
-export class Error {
+export class Errores {
     constructor(
         public descripcion: string,
         public tipo: TipoError,

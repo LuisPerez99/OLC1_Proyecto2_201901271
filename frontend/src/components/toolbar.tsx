@@ -5,9 +5,11 @@ interface ToolBarProps {
     code: string;
     setCode: (code: string) => void;
     setSalida: (salida: string) => void;
+    setShowErrores: (estado: boolean) => void;
+    updateErrores: () => void;
 }
 
-function ToolBar({ code, setCode, setSalida }: ToolBarProps) {
+function ToolBar({ code, setCode, setSalida, setShowErrores, updateErrores }: ToolBarProps) {
 
     const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -43,6 +45,11 @@ function ToolBar({ code, setCode, setSalida }: ToolBarProps) {
         element.download = 'archivo.ci';
         document.body.appendChild(element);
         element.click();
+    }
+
+    const mostrarReporteErrores = () => {
+        updateErrores();
+       setShowErrores(true);
     }
 
     return (
@@ -113,6 +120,7 @@ function ToolBar({ code, setCode, setSalida }: ToolBarProps) {
                     <div className='py-1'>
                         <MenuItem>
                             <a
+                                onClick={mostrarReporteErrores}
                                 href="#"
                                 className="block px-4 py-2 text-sm text-gray-100 data-focus:bg-gray-100 data-focus:text-gray-900 data-focus:outline-hidden"
                             >

@@ -1,6 +1,6 @@
 %{
     let { errores } = require('../utilidades/Salida');
-    let { Error } = require('../error/Error');
+    let { Errores } = require('../error/Errores');
     let { TipoError } = require('../error/TipoError');
 %}
 
@@ -123,7 +123,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 ',' { return 'TK_COMA'; }
 '.' { return 'TK_PUNTO'; }
 
-.               { errores.push(new Error(`Caracter no reconocido ${yytext}`, TipoError.LEXICO, yylloc.first_line, yylloc.first_column)); }
+.               { errores.push(new Errores(`Caracter no reconocido ${yytext}`, TipoError.LEXICO, yylloc.first_line, yylloc.first_column)); }
 <<EOF>>         { return 'EOF'; }
 
 /lex
@@ -215,7 +215,7 @@ INSTRUCCION :
     DECREMENTO          { $$ = $1; }   |
     error               { 
         console.log("Error de sintaxis en la línea: ", this._$.first_line, "columna: ", this._$.first_column, "no se esperaba: ", yytext);
-        errores.push(new Error(`No se esperaba ${yytext}`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column)); 
+        errores.push(new Errores(`No se esperaba ${yytext}`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column));
     } 
     ;
 

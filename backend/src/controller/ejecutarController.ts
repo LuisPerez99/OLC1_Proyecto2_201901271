@@ -22,12 +22,18 @@ export const ejecutar = async (req: Request, res: Response) => {
         var salida: string = getSalida();
         console.log("Errores", errores);
         // console.log("dot", nodoInicial.getDot());
-        res.send({ salida: salida });
+        res.status(200).send({
+            salida: salida,
+            errores: errores,
+        });
     } catch (error) {
         if (errores.length > 0) {
             var salida: string = getSalida();
             console.log("Errores", errores);
-            res.status(500).send({ error: salida });
+            res.status(500).send({ 
+                error: salida,
+                errores: errores,
+            });
         }
     }
 };
