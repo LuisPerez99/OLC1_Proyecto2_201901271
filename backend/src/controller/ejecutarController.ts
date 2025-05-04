@@ -6,6 +6,7 @@ import { Nodo } from "../interprete/utilidades/Nodo";
 export const ejecutar = async (req: Request, res: Response) => {
     const parser = require("../interprete/parser/Parser");
     const { entrada } = req.body;
+    var errores = getErrores();
 
     try {
         limpiarSalidas();
@@ -19,12 +20,14 @@ export const ejecutar = async (req: Request, res: Response) => {
             // nodoInicial.pushHijo(instruccion.ast());
         }
         var salida: string = getSalida();
-        var errores = getErrores();
         console.log("Errores", errores);
         // console.log("dot", nodoInicial.getDot());
         res.send({ salida: salida });
     } catch (error) {
-        console.error("Error al ejecutar el código:", error);
-        res.status(500).send({ error: "Error al ejecutar el código" });
+        if (errores.length > 0) {
+            var salida: string = getSalida();
+            console.log("Errores", errores);
+            res.status(500).send({ error: salida });
+        }
     }
 };
