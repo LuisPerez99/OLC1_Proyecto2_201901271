@@ -7,11 +7,12 @@ import { Procedimiento } from "../instrucciones/Procedimiento";
 import { InstObjeto } from "../instrucciones/InstObjeto";
 import { tablaSimbolos } from "./Tabla";
 import { SimboloTabla } from "./SimboloTabla";
+import { Metodo } from "../instrucciones/Metodo";
 
 export class Entorno {
     public listaId: Map<string, Simbolo> = new Map<string, Simbolo>();
     public listas: Map<string, any> = new Map<string, Simbolo>();
-    public listaFunciones: Map<string, Funcion | Procedimiento> = new Map<string, Funcion | Procedimiento>();
+    public listaFunciones: Map<string, Funcion | Procedimiento | Metodo> = new Map<string, Funcion | Procedimiento>();
     public listaObjetos: Map<string, Objeto> = new Map<string, Objeto>();
     public instanciasObjetos: Map<string, InstObjeto> = new Map<string, InstObjeto>();
 
@@ -85,21 +86,24 @@ export class Entorno {
         }
     }
 
-    public guardarFuncion(id: string, funcion: Funcion | Procedimiento) {
+    public guardarFuncion(id: string, funcion: Funcion | Procedimiento | Metodo) {
         let entorno: Entorno = this;
         
         if (!entorno.listaFunciones.has(id)) {
             entorno.listaFunciones.set(id, funcion);
             if (funcion instanceof Funcion) {
-                tablaSimbolos.push(new SimboloTabla(funcion.linea, funcion.columna, false, false, null, funcion.getTipo(), id, entorno.nombre));
+                tablaSimbolos.push(new SimboloTabla(funcion.linea, funcion.columna, false, false, 'Funcion', funcion.getTipo(), id, entorno.nombre));
             }
             if (funcion instanceof Procedimiento) {
-                tablaSimbolos.push(new SimboloTabla(funcion.linea, funcion.columna, false, false, null, Tipo.NULL, id, entorno.nombre));
+                tablaSimbolos.push(new SimboloTabla(funcion.linea, funcion.columna, false, false, 'Procedimiento', Tipo.NULL, id, entorno.nombre));
+            }
+            if (funcion instanceof Metodo) {
+                tablaSimbolos.push(new SimboloTabla(funcion.linea, funcion.columna, false, false, 'Metodo', Tipo.NULL, id, entorno.nombre));
             }
         }
     }
 
-    public getFuncion(id: string): Funcion | Procedimiento | null {
+    public getFuncion(id: string): Funcion | Procedimiento | Metodo | null {
         let entorno: Entorno | null = this;
         while (entorno != null) {
             if (entorno.listaFunciones.has(id)) {

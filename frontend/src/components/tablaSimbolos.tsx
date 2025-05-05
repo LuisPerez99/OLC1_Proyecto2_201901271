@@ -77,12 +77,21 @@ export default function TablaSimbolos({ showSimbolos, setShowSimbolos, simbolos 
                                             <td className="px-4 py-2 text-black">{index + 1}</td>
                                             <td className="px-4 py-2 text-black">{simbolo.id}</td>
                                             <td className="px-4 py-2 text-black">{getTipo(simbolo.tipo)}</td>
-                                            <td className="px-4 py-2 text-black">{simbolo.valor}</td>
+                                            <td className="px-4 py-2 text-black">{
+                                                simbolo.valor === 'Funcion' ? '' :
+                                                simbolo.valor === 'Procedimiento' ? '' :
+                                                simbolo.valor === 'Metodo' ? '' :
+                                                simbolo.valor === true ? 'verdadero' :
+                                                simbolo.valor === false ? 'falso' :
+                                                simbolo.valor
+                                            }</td>
                                             <td className="px-4 py-2 text-black">{simbolo.nombreEntorno}</td>
                                             <td className="px-4 py-2 text-black">{
-                                                !simbolo.isVariable && !simbolo.isPrimitive && simbolo.tipo === 5 ? "Procedimiento" :
-                                                !simbolo.isVariable && !simbolo.isPrimitive ? "Funcion" :
-                                                "Variable" 
+                                                simbolo.isVariable ? "Variable" :
+                                                simbolo.isPrimitive ? "Primitivo" : 
+                                                simbolo.valor === 'Funcion' ? "Funcion" :
+                                                simbolo.valor === 'Procedimiento' ? "Procedimiento" :
+                                                simbolo.valor === 'Metodo' ? "Metodo" : "Desconocido"
                                             }</td>
                                             <td className="px-4 py-2 text-black">{simbolo.linea}</td>
                                             <td className="px-4 py-2 text-black">{simbolo.columna}</td>
