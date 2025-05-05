@@ -77,15 +77,15 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 'funcion'       { return 'PR_FUNCION'; }
 'parametros'    { return 'PR_PARAMETROS'; }
 'procedimiento' { return 'PR_PROCEDIMIENTO'; }
-'ejecutar'      { return 'PR_EJECUTAR'; }
-'objeto'        { return 'PR_OBJETO'; }
-'metodo'        { return 'PR_METODO'; }
 'minuscula'     { return 'PR_MINUSCULA'; }
 'mayuscula'     { return 'PR_MAYUSCULA'; }
 'longitud'      { return 'PR_LONGITUD'; }
 'truncar'       { return 'PR_TRUNCAR'; }
 'redondear'     { return 'PR_REDONDEAR'; }
-'Tipo'          { return 'PR_TIPO'; }
+'tipo'          { return 'PR_TIPO'; }
+'ejecutar'      { return 'PR_EJECUTAR'; }
+'objeto'        { return 'PR_OBJETO'; }
+'metodo'        { return 'PR_METODO'; }
 
 'fin'               { return 'PR_FIN'; }
 
@@ -123,7 +123,7 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 ',' { return 'TK_COMA'; }
 '.' { return 'TK_PUNTO'; }
 
-.               { errores.push(new Errores(`Caracter no reconocido ${yytext}`, TipoError.LEXICO, yylloc.first_line, yylloc.first_column)); }
+.               { errores.push(new Errores(`Caracter no reconocido "${yytext}"`, TipoError.LEXICO, yylloc.first_line, yylloc.first_column)); }
 <<EOF>>         { return 'EOF'; }
 
 /lex
@@ -215,7 +215,7 @@ INSTRUCCION :
     DECREMENTO          { $$ = $1; }   |
     error               { 
         console.log("Error de sintaxis en la línea: ", this._$.first_line, "columna: ", this._$.first_column, "no se esperaba: ", yytext);
-        errores.push(new Errores(`No se esperaba ${yytext}`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column));
+        errores.push(new Errores(`No se esperaba "${yytext}"`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column));
     } 
     ;
 
@@ -460,6 +460,7 @@ DECREMENTO :
     } ;
 
 EXPRESION :
+    EJECUTAR                        { $$ = $1; }                                                                    |
     ARITMETICAS                     { $$ = $1; }                                                                    |
     RELACIONALES                    { $$ = $1; }                                                                    |
     LOGICOS                         { $$ = $1; }                                                                    |
@@ -480,7 +481,6 @@ EXPRESION :
     TK_DECIMAL                      { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.DECIMAL); }       |
     TK_ENTERO                       { $$ = new Primitivo(@1.first_line, @1.first_column, $1, Tipo.ENTERO); }        |
     TK_PARIZQ EXPRESION TK_PARDER   { $$ = $2; }                                                                    |
-    EJECUTAR                        { $$ = $1; }                                                                    |
     RETORNO                         { $$ = $1; }                                                                    ;
 
 ARITMETICAS :
@@ -492,6 +492,13 @@ ARITMETICAS :
     EXPRESION TK_MODULO EXPRESION   { $$ = new Aritmetica(@1.first_line, @1.first_column, $1, '%', $3); } |
     TK_MENOS EXPRESION %prec TK_NEGACIONUNARIA  { $$ = new Aritmetica(@1.first_line, @1.first_column, undefined, $1, $2); } ;
 
+EJECUTAR :
+    PR_EJECUTAR TK_IDENTIFICADOR TK_PUNTO TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $2, $4, $6); }   |
+    PR_EJECUTAR TK_IDENTIFICADOR TK_PUNTO TK_IDENTIFICADOR TK_PARIZQ TK_PARDER  { $$ = new Ejecutar(@1.first_line, @1.first_column, $2, $4, null); }   |
+    PR_EJECUTAR TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, null, $2, $4); }   |
+    PR_EJECUTAR TK_IDENTIFICADOR TK_PARIZQ TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, null, $2, null); }   |
+    TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, null, $1, $3); }   |
+    TK_IDENTIFICADOR TK_PARIZQ TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, null, $1, null); }   ;
 
 MINUSCULA :
     PR_MINUSCULA TK_PARIZQ EXPRESION TK_PARDER { $$ = new Minuscula(@1.first_line, @1.first_column, $3); }   ;
@@ -544,13 +551,6 @@ FUNCION :
 
     }   ;
 
-EJECUTAR :
-    PR_EJECUTAR TK_IDENTIFICADOR TK_PUNTO TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, $2, $4, $6); }   |
-    PR_EJECUTAR TK_IDENTIFICADOR TK_PUNTO TK_IDENTIFICADOR TK_PARIZQ TK_PARDER  { $$ = new Ejecutar(@1.first_line, @1.first_column, $2, $4, null); }   |
-    PR_EJECUTAR TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, null, $2, $4); }   |
-    PR_EJECUTAR TK_IDENTIFICADOR TK_PARIZQ TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, null, $2, null); }   |
-    TK_IDENTIFICADOR TK_PARIZQ EXPRESION TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, null, $1, $3); }   |
-    TK_IDENTIFICADOR TK_PARIZQ TK_PARDER { $$ = new Ejecutar(@1.first_line, @1.first_column, null, $1, null); }   ;
 
 ACCESO_LISTA :
     TK_IDENTIFICADOR INDICES { console.log($2); $$ = new AccesoLista(@1.first_line, @1.first_column, $1, $2) }   ;

@@ -12,7 +12,6 @@ export function getSalida(): string {
             salida += String(salidasConsola[i]);
         }
     }
-    console.log("Salida consola: ", salida);
     if (errores.length > 0) {
         if (salida != "") {
             salida += "\n\n---------------ERRORES-------------\n";

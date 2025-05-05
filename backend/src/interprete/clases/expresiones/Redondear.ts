@@ -12,14 +12,10 @@ export class Redondear extends Expresion {
 
     public ejecutar(entorno: Entorno): TipoRetorno {
         const valor: TipoRetorno = this.expresion.ejecutar(entorno);
-        if (valor instanceof Error) {
-            return valor;
-        }
 
         if (typeof valor.valor === "number" && valor.tipo === Tipo.DECIMAL) {
             return { valor: Math.round(valor.valor), tipo: Tipo.ENTERO };
         }
-        salidasConsola.push("Error: La expresión no es un número");
         return { valor: null, tipo: Tipo.NULL };
     }
 

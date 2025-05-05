@@ -1,11 +1,11 @@
 import { Instruccion } from "../abstractas/Instruccion";
 import { Entorno } from "../entorno/Entorno";
-import { Tipo, TipoRetorno } from "../../utilidades/Tipo";
+import { TipoRetorno } from "../../utilidades/Tipo";
 import { TipoInstruccion } from "../../utilidades/TipoInstruccion";
 import { salidasConsola } from "../../utilidades/Salida";
-import { TipoExpresion } from "../../utilidades/TipoExpresion";
-import { Expresion } from "../abstractas/Expresion";
 import { Nodo } from "../../utilidades/Nodo";
+import { Funcion } from "./Funcion";
+import { Procedimiento } from "./Procedimiento";
 
 export class Ejecutar extends Instruccion {
     constructor(linea: number, columna: number, private idObjeto: string, private id: string, private parametros: any[] | any) {
@@ -110,13 +110,14 @@ export class Ejecutar extends Instruccion {
         }
     }
 
-    saveParams(entorno: Entorno, funcion: any) {
+    saveParams(entorno: Entorno, funcion: Funcion | Procedimiento) {
+        console.log("saveparams")
         if (funcion.getParametros().length > 1) {
             for (let i = 0; i < funcion.getParametros().length; i++) {
                 const parametro = funcion.getParametros()[i];
                 const valorParametro: TipoRetorno = this.parametros[i].ejecutar(entorno);
                 if (valorParametro.tipo === parametro.tipo) {
-                    entorno.guardarVariable(parametro.id, valorParametro.valor, valorParametro.tipo);
+                    entorno.guardarVariable(parametro.id, valorParametro.valor, valorParametro.tipo, funcion.linea, funcion.columna);
                     console.log('Valor del parametro: ', entorno.getVariable(parametro.id));
                 } else {
                     salidasConsola.push(`Error: El tipo de dato del parametro ${parametro.id} no es valido`);
@@ -127,7 +128,7 @@ export class Ejecutar extends Instruccion {
             const parametro = funcion.getParametros()[0];
             const valorParametro: TipoRetorno = this.parametros.ejecutar(entorno);
             if (valorParametro.tipo === parametro.tipo) {
-                entorno.guardarVariable(parametro.id, valorParametro.valor, valorParametro.tipo);
+                entorno.guardarVariable(parametro.id, valorParametro.valor, valorParametro.tipo, funcion.linea, funcion.columna);
                 console.log('Valor del parametro: ', entorno.getVariable(parametro.id));
             } else {
                 salidasConsola.push(`Error: El tipo de dato del parametro ${parametro.id} no es valido`);

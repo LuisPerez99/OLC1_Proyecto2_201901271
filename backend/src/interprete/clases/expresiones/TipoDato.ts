@@ -11,7 +11,7 @@ export class TipoDato extends Expresion {
 
     public ejecutar(entorno: Entorno): TipoRetorno {
         const valor: TipoRetorno = this.expresion.ejecutar(entorno);
-
+        console.log("Valor de la expresión:", valor);
         if (valor.tipo === Tipo.ENTERO) {
             return { valor: "entero", tipo: Tipo.CADENA };
         } 

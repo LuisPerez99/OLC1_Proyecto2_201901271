@@ -1,12 +1,12 @@
 import { Simbolo } from "./Simbolo";
-import { Console } from "console";
 import { Tipo } from "../../utilidades/Tipo";
 import { salidasConsola } from "../../utilidades/Salida";
-import { Instruccion } from "../abstractas/Instruccion";
 import { Funcion } from "../instrucciones/Funcion";
 import { Objeto } from "../instrucciones/Objeto";
 import { Procedimiento } from "../instrucciones/Procedimiento";
 import { InstObjeto } from "../instrucciones/InstObjeto";
+import { tablaSimbolos } from "./Tabla";
+import { SimboloTabla } from "./SimboloTabla";
 
 export class Entorno {
     public listaId: Map<string, Simbolo> = new Map<string, Simbolo>();
@@ -17,10 +17,11 @@ export class Entorno {
 
     constructor(private anterior: Entorno | null, public nombre: string) {}
 
-    public guardarVariable(id: string, valor: any, tipo: Tipo) {
+    public guardarVariable(id: string, valor: any, tipo: Tipo, linea: number, columna: number) {
         let entorno: Entorno = this;
         if (!entorno.listaId.has(id)) {
             entorno.listaId.set(id, new Simbolo(valor, id, tipo));
+            tablaSimbolos.push(new SimboloTabla(linea, columna, true, true, valor, tipo, id, entorno.nombre));
         }
     }
 
@@ -86,8 +87,15 @@ export class Entorno {
 
     public guardarFuncion(id: string, funcion: Funcion | Procedimiento) {
         let entorno: Entorno = this;
+        
         if (!entorno.listaFunciones.has(id)) {
             entorno.listaFunciones.set(id, funcion);
+            if (funcion instanceof Funcion) {
+                tablaSimbolos.push(new SimboloTabla(funcion.linea, funcion.columna, false, false, null, funcion.getTipo(), id, entorno.nombre));
+            }
+            if (funcion instanceof Procedimiento) {
+                tablaSimbolos.push(new SimboloTabla(funcion.linea, funcion.columna, false, false, null, Tipo.NULL, id, entorno.nombre));
+            }
         }
     }
 

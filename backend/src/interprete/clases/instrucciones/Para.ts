@@ -38,9 +38,6 @@ export class Para extends Instruccion {
     }
 
     incrementar( valor: number, valorFinal: number, entorno: Entorno, id: string) {
-        console.log('valor inicial: ', valor);
-        console.log('valor final: ', valorFinal);
-        console.log('id: ', id);
         for (let i = valor; i <= valorFinal; i++) {
             for (const instruccion of this.instrucciones) {
                 try {
@@ -53,7 +50,6 @@ export class Para extends Instruccion {
                             this.incremento.ejecutar(entorno);
                             valor = entorno.getVariable(id)?.valor;
                             entorno.setVariable(id, valor, Tipo.ENTERO);
-                            console.log("Valor incrementado: ", valor);
                             continue;
                         }
                         return resultado;
@@ -82,7 +78,6 @@ export class Para extends Instruccion {
                             return resultado;
                         }
                         if (resultado.valor === 'Continuar') {
-                            console.log("Se ha continuado la ejecución");
                             this.incremento.ejecutar(entorno);
                             valor = entorno.getVariable(id)?.valor;
                             entorno.setVariable(id, valor, Tipo.ENTERO);

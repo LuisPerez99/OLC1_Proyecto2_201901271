@@ -1,15 +1,35 @@
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
+import axios from 'axios';
 import { useRef } from 'react';
 
+interface Errores {
+    descripcion: string;
+    tipo: string;
+    linea: number;
+    columna: number;
+}
+interface Simbolo {
+    id: string;
+    tipo: number;
+    valor: number | string | boolean | null;
+    isVariable: boolean;
+    isPrimitive: boolean;
+    nombreEntorno: string;
+    tipoDato: string;
+    linea: number;
+    columna: number;
+}
 interface ToolBarProps {
     code: string;
     setCode: (code: string) => void;
     setSalida: (salida: string) => void;
     setShowErrores: (estado: boolean) => void;
-    updateErrores: () => void;
+    setErrores: (errores: Errores[]) => void;
+    setSimbolos: (simbolos: Simbolo[]) => void;
+    setShowSimbolos: (estado: boolean) => void;
 }
 
-function ToolBar({ code, setCode, setSalida, setShowErrores, updateErrores }: ToolBarProps) {
+function ToolBar({ code, setCode, setSalida, setShowErrores, setErrores, setSimbolos, setShowSimbolos}: ToolBarProps) {
 
     const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -47,9 +67,45 @@ function ToolBar({ code, setCode, setSalida, setShowErrores, updateErrores }: To
         element.click();
     }
 
-    const mostrarReporteErrores = () => {
-        updateErrores();
+    const mostrarReporteErrores = async () => {
+        try {
+            const res = await axios.get('http://localhost:3000/api/errores', {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            if (res.status === 200) {
+                const erroresData = res.data.errores;
+                console.log('Errores:', res);
+                setErrores(erroresData);
+            } else {
+                console.error('Error al obtener los errores');
+            }
+        } catch (error) {
+            console.error('Error al obtener los errores:', error);
+        }
+
        setShowErrores(true);
+    }
+
+    const mostrarTablaSimbolos = async () => {
+        try {
+            const res = await axios.get('http://localhost:3000/api/simbolos', {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            if (res.status === 200) {
+                const simbolosData = res.data.simbolos;
+                console.log('Simbolos:', simbolosData);
+                setSimbolos(simbolosData);
+            } else {
+                console.error('Error al obtener los símbolos');
+            }
+        } catch (error) {
+            console.error('Error al obtener los símbolos:', error);
+        }
+        setShowSimbolos(true);
     }
 
     return (
@@ -137,6 +193,7 @@ function ToolBar({ code, setCode, setSalida, setShowErrores, updateErrores }: To
                         </MenuItem>
                         <MenuItem>
                             <a
+                                onClick={mostrarTablaSimbolos}
                                 href="#"
                                 className="block px-4 py-2 text-sm text-gray-100 data-focus:bg-gray-100 data-focus:text-gray-900 data-focus:outline-hidden"
                             >

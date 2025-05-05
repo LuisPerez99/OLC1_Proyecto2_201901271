@@ -2,11 +2,11 @@ import { Request, Response } from "express";
 import { Entorno } from "../interprete/clases/entorno/Entorno";
 import { getErrores, getSalida, limpiarSalidas, salidasConsola } from "../interprete/utilidades/Salida";
 import { Nodo } from "../interprete/utilidades/Nodo";
+import { get } from "http";
 
 export const ejecutar = async (req: Request, res: Response) => {
     const parser = require("../interprete/parser/Parser");
     const { entrada } = req.body;
-    var errores = getErrores();
 
     try {
         limpiarSalidas();
@@ -20,20 +20,17 @@ export const ejecutar = async (req: Request, res: Response) => {
             // nodoInicial.pushHijo(instruccion.ast());
         }
         var salida: string = getSalida();
-        console.log("Errores", errores);
         // console.log("dot", nodoInicial.getDot());
+        // console.log("Salida:", salida);
         res.status(200).send({
             salida: salida,
-            errores: errores,
         });
     } catch (error) {
-        if (errores.length > 0) {
-            var salida: string = getSalida();
-            console.log("Errores", errores);
-            res.status(500).send({ 
-                error: salida,
-                errores: errores,
-            });
-        }
+        var salida: string = getSalida();
+        console.log("Error:", error);
+        res.status(500).send({
+            error: getErrores(),
+            salida: salida,
+        });
     }
 };

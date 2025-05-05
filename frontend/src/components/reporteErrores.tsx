@@ -1,28 +1,18 @@
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react';
-import { useEffect, useState } from 'react';
 
-interface Error {
+interface Errores {
     descripcion: string;
     tipo: string;
     linea: number;
     columna: number;
 }
-
 interface ReporteErroresProps {
     showErrores: boolean;
     setShowErrores: (show: boolean) => void;
+    errores: Errores[];
 }
 
-export default function ReporteErrores({ showErrores, setShowErrores }: ReporteErroresProps) {
-    const [errores, setErrores] = useState<Error[]>([]);
-
-    useEffect(() => {
-        const erroresGuardados = localStorage.getItem('errores');
-        if (erroresGuardados) {
-            setErrores(JSON.parse(erroresGuardados));
-        }
-    }, []);
-
+export default function ReporteErrores({ showErrores, setShowErrores, errores }: ReporteErroresProps) {
     return (
         <Dialog open={showErrores} onClose={() => setShowErrores(false)} transition className={"relative z-50"}>
             <DialogBackdrop className="fixed inset-0 bg-black opacity-30" />
@@ -38,11 +28,13 @@ export default function ReporteErrores({ showErrores, setShowErrores }: ReporteE
                     </button>
                     <DialogTitle className="text-lg font-semibold text-gray-100">Reporte de Errores</DialogTitle>
                     <div className="mt-4 overflow-y-auto max-h-96">
-                        {errores.length > 0 ? (
+                        {errores ? (
                             <table className="min-w-full divide-y divide-gray-700 bg-white">
                                 <thead>
                                     <tr>
+                                        <th className="px-4 py-2 text-left text-black">#</th>
                                         <th className="px-4 py-2 text-left text-black">Descripción</th>
+                                        <th className="px-4 py-2 text-left text-black">Tipo</th>
                                         <th className="px-4 py-2 text-left text-black">Línea</th>
                                         <th className="px-4 py-2 text-left text-black">Columna</th>
                                     </tr>
@@ -50,7 +42,9 @@ export default function ReporteErrores({ showErrores, setShowErrores }: ReporteE
                                 <tbody className="divide-y divide-gray-700">
                                     {errores.map((error, index) => (
                                         <tr key={index}>
+                                            <td className="px-4 py-2 text-black">{index + 1}</td>
                                             <td className="px-4 py-2 text-black">{error.descripcion}</td>
+                                            <td className="px-4 py-2 text-black">{error.tipo}</td>
                                             <td className="px-4 py-2 text-black">{error.linea}</td>
                                             <td className="px-4 py-2 text-black">{error.columna}</td>
                                         </tr>

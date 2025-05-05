@@ -13,7 +13,6 @@ export class Asignacion extends Instruccion {
     public ejecutar(entorno: Entorno): any {
         if (typeof this.id === 'string') {
             const valor: TipoRetorno = this.valor.ejecutar(entorno);
-
             if (valor.tipo === entorno.getVariable(this.id)?.tipo) {
                 entorno.getVariable(this.id)?.setValor(valor.valor);
             }
