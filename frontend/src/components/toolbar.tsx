@@ -40,16 +40,15 @@ function ToolBar({ code, setCode, setSalida, setShowErrores, setErrores, setSimb
 
     const abrirArchivo = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
-
         if (!file) {
             return;
         }
-    
+        
         if (file.name.split('.').pop() !== 'ci') {
             alert('Debe ser un archivo .ci');
             return;
         }
-
+        
         const reader = new FileReader();
         reader.onload = async (e) => {
             const text = e.target?.result as string;

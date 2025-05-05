@@ -192,6 +192,8 @@ INSTRUCCIONES :
 INSTRUCCION :
     DECLARACION         { $$ = $1; }   |
     ASIGNACION          { $$ = $1; }   |
+    INCREMENTO          { $$ = $1; }   |
+    DECREMENTO          { $$ = $1; }   |
     SI                  { $$ = $1; }   |
     SEL_MULTIPLE        { $$ = $1; }   |
     PARA                { $$ = $1; }   |
@@ -211,8 +213,6 @@ INSTRUCCION :
     DEC_LISTA           { $$ = $1; }   |
     ACCESO_LISTA        { $$ = $1; }   |
     MOD_LISTA           { $$ = $1; }   |
-    INCREMENTO          { $$ = $1; }   |
-    DECREMENTO          { $$ = $1; }   |
     error               { 
         console.log("Error de sintaxis en la línea: ", this._$.first_line, "columna: ", this._$.first_column, "no se esperaba: ", yytext);
         errores.push(new Errores(`No se esperaba "${yytext}"`, TipoError.SINTACTICO, this._$.first_line, this._$.first_column));

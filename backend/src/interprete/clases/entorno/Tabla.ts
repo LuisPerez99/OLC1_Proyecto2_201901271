@@ -46,4 +46,8 @@ class Tabla {
     }
 }
 
+export function limpiarSimbolos() {
+    tablaSimbolos.splice();
+}
+
 export var tablaSimbolos: Tabla = new Tabla();

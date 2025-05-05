@@ -36,3 +36,7 @@ export function limpiarSalidas() {
     salidasConsola.splice(0, salidasConsola.length);
     errores.splice(0, errores.length);
 }
+
+export function limpiarErrores() {
+    errores.splice(0, errores.length);
+}
