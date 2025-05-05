@@ -73,7 +73,7 @@ function EditorComponent({ code, setCode, salida, setSalida }: EditorProps) {
                 </Button>
             </div>
         </>
-    )
+    );
 }
 
 export default EditorComponent;
