@@ -1,5 +1,3 @@
-# Gramatica
-
 ## Terminales
 
 PR_INGRESAR ::= "ingresar"

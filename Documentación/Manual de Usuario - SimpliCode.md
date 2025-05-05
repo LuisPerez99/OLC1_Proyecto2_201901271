@@ -1,5 +1,3 @@
-# Manual de Usuario
-
 ## Información del Sistema
 
 El proyecto **SimpliCode** consiste en desarrollar un **intérprete** para un lenguaje de programación personalizado, utilizando los conocimientos de análisis léxico y sintáctico adquiridos en el curso de Organización de Lenguajes y Compiladores 1. La aplicación se implementó con una arquitectura **cliente-servidor**, con un frontend en el que el usuario puede escribir código que luego es enviado al backend donde un intérprete se va a encargar de procesarlo y mostrar tanto los resultados en consola como reportes de errores y la tabla de símbolos generada con dicho código.
