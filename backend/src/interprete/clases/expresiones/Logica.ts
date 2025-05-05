@@ -57,11 +57,13 @@ export class Logica extends Expresion {
 
     public ast(): Nodo {
         const nodo = new Nodo('LOGICA');
-        const nodoExp1 = this.exp1.ast();
+        if (this.exp1) {
+            const nodoExp1 = this.exp1.ast();
+            nodo.pushHijo(nodoExp1);
+        }
         const nodoOperador = new Nodo(this.operador);
         const nodoExp2 = this.exp2.ast();
 
-        nodo.pushHijo(nodoExp1);
         nodo.pushHijo(nodoOperador);
         nodo.pushHijo(nodoExp2);
 

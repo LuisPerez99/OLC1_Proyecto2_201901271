@@ -67,8 +67,16 @@ export class DecLista extends Instruccion {
         if (this.dimensiones) {
             nodo.pushHijo(this.dimensiones.ast());
         }
-        if (this.expresiones) {
-            nodo.pushHijo(this.expresiones.ast());
+        if (this.expresiones && Array.isArray(this.expresiones)) {
+            for (const exp of this.expresiones) {
+                const nodoExp: Nodo = new Nodo("EXPRESION");
+                nodoExp.pushHijo(exp.ast());
+                nodo.pushHijo(nodoExp);
+            }
+        } else {
+            const nodoExp: Nodo = new Nodo("EXPRESION");
+            nodoExp.pushHijo(new Nodo("null"));
+            nodo.pushHijo(nodoExp);
         }
         return nodo;
     }

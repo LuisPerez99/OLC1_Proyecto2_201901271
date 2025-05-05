@@ -8,10 +8,10 @@ export const ejecutar = async (req: Request, res: Response) => {
     const parser = require("../interprete/parser/Parser");
     const { entrada } = req.body;
 
+    let nodoInicial = new Nodo("INICIO");
     try {
         limpiarSalidas();
 
-        let nodoInicial = new Nodo("INICIO");
         let instrucciones = parser.parse(entrada);
         const global: Entorno = new Entorno(null, "global");
         
