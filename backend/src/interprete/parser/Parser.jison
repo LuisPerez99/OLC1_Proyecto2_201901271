@@ -35,11 +35,11 @@ COMMENTMULTI    [/][*][^*]*[*]+([^/*][^*]*[*]+)*[/]
 'con'       { return 'PR_CON'; }
 'valor'     { return 'PR_VALOR'; }
 
-'entero'    { return 'PR_ENTERO'; }
-'decimal'   { return 'PR_DECIMAL'; }
-'booleano'  { return 'PR_BOOLEANO'; }
-'caracter'  { return 'PR_CARACTER'; }
-'cadena'    { return 'PR_CADENA'; }
+'entero'    { yytext = yytext.toLowerCase(); return 'PR_ENTERO'; }
+'decimal'   { yytext = yytext.toLowerCase(); return 'PR_DECIMAL'; }
+'booleano'  { yytext = yytext.toLowerCase(); return 'PR_BOOLEANO'; }
+'caracter'  { yytext = yytext.toLowerCase(); return 'PR_CARACTER'; }
+'cadena'    { yytext = yytext.toLowerCase(); return 'PR_CADENA'; }
 
 'Lista'     { return 'PR_LISTA'; }
 
@@ -296,8 +296,8 @@ LISTA_VARIABLES :
     TK_IDENTIFICADOR { $$ = [$1]; } ;
 
 DEC_LISTA :
-    PR_INGRESAR PR_LISTA TK_PARIZQ EXPRESION TK_COMA TIPO TK_PARDER TK_IDENTIFICADOR TK_ASIGN TK_PARIZQ EXPRESION TK_PARDER {
-        $$ = new DecLista(@1.first_line, @1.first_column, $4, $6, $8, $11);
+    PR_INGRESAR PR_LISTA TK_PARIZQ EXPRESION TK_COMA TIPO TK_PARDER TK_IDENTIFICADOR TK_ASIGN EXPRESION {
+        $$ = new DecLista(@1.first_line, @1.first_column, $4, $6, $8, $10);
     }   ;
 
 MOD_LISTA :
